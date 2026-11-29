@@ -80,7 +80,7 @@ python3 scripts/run_case.py --case /input/case.json --out /app/output \
 - `examples/sample_paper.txt` is a synthetic paper; `examples/assertions.json`
   is a **20-assertion** example against it; `examples/example_output/` is the
   actual pipeline output (text files only, marked `EXAMPLE ONLY`).
-- `reference/relations.tsv` is a controlled relation vocabulary; unknown
+- `reference/relations.txt` is a controlled relation vocabulary; unknown
   predicates map to `related_to` and are flagged, never silently classified.
 - `reference/schema.md` is the field dictionary enforced by `validate.py`.
 

@@ -1,6 +1,6 @@
 ---
 name: nanopub-assertions
-description: Turn a scientific paper into nanopublications: split the text into atomic, independently verifiable assertions, bind each to a minimal quoted evidence span with page and paragraph location, record source metadata and provenance, run mechanical quality checks, and export machine-readable JSON, RDF TriG, TSV and an editable evidence report. Use when a case supplies a paper PDF/text plus a task asking to extract, decompose, verify or structure claims with traceable evidence.
+description: Turn a scientific paper into nanopublications: split the text into atomic, independently verifiable assertions, bind each to a minimal quoted evidence span with page and paragraph location, record source metadata and provenance, run mechanical quality checks, and export machine-readable JSON, RDF TriG, a flat table and an editable evidence report. Use when a case supplies a paper PDF or text plus a task asking to extract, decompose, verify or structure claims with traceable evidence.
 ---
 
 # nanopub-assertions
@@ -15,39 +15,50 @@ It never invents a fact, a number, an author, a DOI or an evidence quote. If the
 source does not state something, the assertion is marked `unverifiable` or the
 gap is reported instead of being filled.
 
+## 工作方式（先读这一节）
+
+本 Skill 有两条等价路径，**保证任何情况下都有产出**：
+
+- **自动路径（可选）**：`/skills/weekly-skill/scripts/run_case.py` 一键完成
+  “抽取 → 校验 → 质检 → 导出”。脚本内部使用自身绝对路径，与当前工作目录无关。
+- **手工路径（保底）**：如果脚本不存在、无法执行或中途报错，**不要停下**——
+  直接按下面各节规则手工完成，并把结果写入 `/app/output/result.json`。
+
+无论走哪条路径，最终都必须产出 `/app/output/result.json`：覆盖 `case.json` 的
+`output_contract` 全部字段，并带上 `case_id`、`status`、`sources`、
+`uncertainty`、`change_log`。断言本体写入 `/app/output/nanopublications.json`。
+
 ## Inputs
 
-`/input/case.json` and `/input/task.md` are provided at runtime. The paper is a
-PDF (normally with a text layer) or a `.txt`/`.md`/`.tex` file under `/input`.
-Case keys are only hints; read the actual files.
+`/input/case.json` 和 `/input/task.md` 在运行时提供。论文是一个 PDF（通常有文本层）
+或 `/input` 下的 `.txt`/`.md`/`.tex` 文件。case 里的键只是提示；要读实际文件。
+把中间文件放在 `/app/work`，最终产物放在 `/app/output`。
 
-Run the pipeline under `/app/work`; write final artifacts to `/app/output`.
+## Step 1 — 抽取原文（先做）
 
-## Step 1 — extract the source (always first)
+读论文，得到：
+
+- 全文 `paper_text.md`；
+- 按页、按段落、按句的结构（`page`、`paragraph`、`sentence_index`、字符偏移、`text`）；
+- 论文元数据（标题/作者/年份/DOI/版本，**只来自 case.json**，缺失就留空）。
+
+自动路径（可选）：
 
 ```bash
-python3 scripts/extract.py --case /input/case.json --out /app/output
-python3 scripts/seed.py --extraction /app/output/extraction --out /app/output
+python3 /skills/weekly-skill/scripts/extract.py --case /input/case.json --out /app/output
+python3 /skills/weekly-skill/scripts/seed.py --extraction /app/output/extraction --out /app/output
 ```
 
-`/app/output/extraction/` now contains:
+产物在 `/app/output/extraction/`：`pages.json`、`paragraphs.json`、`sentences.json`、
+`paper_text.md`、`metadata.json`、`candidates.json`。
 
-- `pages.json` — one record per page with `page`, `text`;
-- `paragraphs.json` — `page`, `paragraph`, `start_char`, `end_char`, `text`;
-- `sentences.json` — `page`, `paragraph`, `sentence_index`, offsets, `text`;
-- `paper_text.md` — the full text for reading;
-- `metadata.json` — paper metadata from case.json only (`null`/empty if unknown);
-- `candidates.md`, `candidates.json` — sentence-level starting points.
+若 PDF 无文本层（`text_layer: false`），读渲染页图片（如有），在 `uncertainty` 里写
+`OCR_required`，不要臆造文字。
 
-If `extraction.json → text_layer` is `false`, the PDF has little or no text
-layer. Read the rendered pages in `extraction/pages/*.png` if available; state
-`OCR_required` in `uncertainty` and do not guess the text.
+## Step 2 — 产出 assertions.json（手工路径的核心）
 
-## Step 2 — produce `assertions.json`
-
-Read `paper_text.md` and `sentences.json`. Write a JSON list to
-`/app/work/assertions.json` (create the directory first). Each item is exactly
-this shape:
+手工路径：读 `paper_text.md` 和 `sentences.json`，把断言列表写到
+`/app/work/assertions.json`。每条断言是下面的形状：
 
 ```json
 {
@@ -83,124 +94,116 @@ this shape:
 }
 ```
 
-Field rules:
+字段规则：
 
-- `id` — unique, stable (`a1`, `a2`, ...).
-- `status` — `accepted` (evidence found), `needs_review` (uncertain), or
-  `unverifiable` (source does not state it).
-- `subject.text` / `object.text` — full noun phrases, never a bare pronoun
-  (`it`, `this`, `they`). Resolve pronouns to the entity.
-- `predicate.relation` — one label from `reference/relations.tsv`. Map the
-  surface wording to the closest label; if none fits use `related_to` and add
-  the flag `unmapped_relation`.
-- `polarity` — `positive` or `negative`.
-- `modality` — `asserted`, `reported`, `hypothesized`, `predicted`,
-  `recommended`, or `unknown`.
-- `confidence.basis` — why the evidence supports the assertion, in one clause.
-- `evidence[].span` — **copy the exact wording from the source**. It must appear
-  verbatim in `pages.json` (the validator checks this).
-- `evidence[].page` / `paragraph` / `sentence_index` — the location from
-  `sentences.json`/`paragraphs.json`; `start_char`/`end_char` are offsets within
-  that page's text.
+- `id` — 唯一、稳定（`a1`, `a2`, …）。
+- `status` — `accepted`（有证据）、`needs_review`（不确定）、`unverifiable`（原文未说）。
+- `subject.text` / `object.text` — 完整名词短语，不要用代词（`it/this/they`），代词要还原成实体。
+- `predicate.relation` — 从 `reference/relations.txt` 里选最接近的标签；都不合适用 `related_to` 并加 `unmapped_relation` 标记。
+- `polarity` — `positive` 或 `negative`。
+- `modality` — `asserted` / `reported` / `hypothesized` / `predicted` / `recommended` / `unknown`。
+- `confidence.basis` — 一句话说明证据为何支持该断言。
+- `evidence[].span` — **逐字复制原文**，必须能在 `pages.json` 里原样找到。
+- `evidence[].page` / `paragraph` / `sentence_index` — 来自 `sentences.json`/`paragraphs.json`；`start_char`/`end_char` 是该页文本内的偏移。
 
-### Atomicity rules
+### 拆得细（原子性）
 
-- One assertion = one independently true/false claim.
-- Split coordinated clauses that share a subject: "X increased A and decreased B"
-  becomes two assertions.
-- Keep a condition or population as a `qualifier`, not a separate vague claim.
-- Numbers, percentages, p-values and effect directions must be copied exactly;
-  do not round or paraphrase them.
-- Do not put a whole abstract or paragraph into one `object`.
+- 一条断言 = 一个可独立判断真假的命题。
+- 并列从句拆开："X increased A and decreased B" → 两条。
+- 条件/人群/单位放进 `qualifier`，不要单独造一条空泛断言。
+- 数字、百分比、p 值、效应方向**逐字复制**，不四舍五入、不转述。
+- 不要把整段摘要或整段塞进一个 `object`。
 
-### Evidence binding rules
+### 对得上（证据绑定）
 
-- Quote the **minimal sufficient** span that supports the assertion; prefer one
-  clause over a whole sentence when the clause is enough.
-- `evidence_type`: `direct` (the span states the claim), `inference` (the claim
-  follows from more than one span — then list each span and set
-  `sufficiency` to `sufficient` only when they jointly support it), or
-  `context` (background).
-- If no span supports the assertion, set `status: unverifiable` and leave
-  `evidence: []`; never invent a quote.
-- Do not change a "may/could/suggests" statement into a definitive `asserted`
-  claim; keep the hedge and set `modality` accordingly.
+- 引用**最小充分**证据片段；一个从句够用就不要引整句。
+- `evidence_type`：`direct`（片段直接陈述该断言）、`inference`（由多个片段联合推出——列出每个片段，联合成立才设 `sufficiency: sufficient`）、`context`（背景）。
+- 找不到支撑片段就 `status: unverifiable` 且 `evidence: []`，绝不编造引用。
+- 不要把 "may/could/suggests" 写成定论；保留限定词并相应设置 `modality`。
 
-## Step 3 — validate and quality-check
+## Step 3 — 校验与质检
+
+自动路径（可选）：
 
 ```bash
-python3 scripts/validate.py --assertions /app/work/assertions.json \
+python3 /skills/weekly-skill/scripts/validate.py --assertions /app/work/assertions.json \
   --extraction /app/output/extraction --out /app/output
-python3 scripts/quality.py --assertions /app/work/assertions.json \
+python3 /skills/weekly-skill/scripts/quality.py --assertions /app/work/assertions.json \
   --metadata /app/output/extraction/metadata.json --out /app/output
 ```
 
-`validate.py` checks the schema, uniqueness, and that every evidence span is
-verbatim present in the extracted text. Read `validation_report.json`; fix every
-`errors` item and re-run. `warnings` are review prompts, not failures.
+手工路径：自己逐条核对——每条 `evidence.span` 是否在原文逐字出现？`id` 是否唯一？
+字段是否齐全？主体/关系方向是否准确？把发现写进 `result.json` 的 `uncertainty` 与 `change_log`。
 
-## Step 4 — export and finalise
+`validate.py` 检查 schema、唯一性、证据片段逐字命中。读 `validation_report.json`，
+修掉所有 `errors` 再跑；`warnings` 是复核提示，不是失败。
+
+## Step 4 — 导出与 result.json
+
+自动路径（可选）：
 
 ```bash
-python3 scripts/run_case.py --case /input/case.json --task /input/task.md \
+python3 /skills/weekly-skill/scripts/run_case.py --case /input/case.json --task /input/task.md \
   --out /app/output --assertions /app/work/assertions.json
 ```
 
-This writes to `/app/output`:
+这会写入 `/app/output`：`result.json`、`nanopublications.json`、
+`nanopublications.trig`（RDF TriG：assertion/provenance/pubinfo/head 四张命名图）、
+`assertions.tsv`（扁平表）、`evidence_report.md`、`validation_report.json`、`quality_report.json`。
 
-| file | content |
-| --- | --- |
-| `result.json` | case id, status, paper, assertions, evidence, quality, uncertainty, contract fields |
-| `nanopublications.json` | full structured nanopublication set |
-| `nanopublications.trig` | RDF TriG: assertion/provenance/pubinfo/head named graphs |
-| `assertions.tsv` | flat table for reuse |
-| `evidence_report.md` | human-readable evidence report |
-| `evidence_report.docx` | editable Office report (when python-docx present) |
-| `report_preview-*.png` | rendered preview of the report |
-| `validation_report.json`, `quality_report.json` | checks |
+手工路径：如果脚本跑不起来，至少自己写入下面两个文件：
 
-## Budget and failure handling
+1. `/app/output/nanopublications.json` — 断言数组（同 Step 2 的 schema）。
+2. `/app/output/result.json` — 如下结构：
 
-- **Save early.** Write `/app/work/assertions.json` after the first 10–15
-  assertions, then extend it. If time is running out, finalise what exists; a
-  partial set with honest status beats nothing.
-- Work in batches of one page or one section per model turn; do not regenerate
-  the whole paper.
-- If the paper is a scanned image with no text layer, report `OCR_required` and
-  produce what you can from the rendered pages; do not fabricate text.
-- If a claim is ambiguous or two sources conflict, mark `needs_review` and put
-  the reason in `flags` and `uncertainty`.
-- If metadata (title/authors/year/DOI) is missing, leave it empty and record it
-  in `uncertainty`; never guess a DOI or author list.
+```json
+{
+  "case_id": "<case.json 的 case_id>",
+  "status": "success | partial | failed",
+  "paper": {"title": "...", "authors": ["..."], "year": 2020, "doi": "..."},
+  "assertions": [ "<断言数组>", "..." ],
+  "summary": {"total": 20, "accepted": 18, "needs_review": 2, "unverifiable": 0},
+  "sources": {"file": "paper.pdf", "page_range": [1, 8]},
+  "uncertainty": ["<未解决/缺失/需人工确认项>"],
+  "change_log": ["<记录做了什么>"],
+  "output_contract": {"<原字段名>": "<值>", "...": "..."}
+}
+```
+
+`output_contract` 必须覆盖 `case.json.output_contract` 声明的每个字段；找不到对应就写
+`null` 并在 `uncertainty` 说明。不新增材料外事实。
+
+## Budget 与失败处理
+
+- **先存后改**：写出前 10–15 条断言就先落盘 `assertions.json`，再续；时间不够就定稿现有部分，诚实的 partial 好过空手。
+- 按页/按节分批，不要整篇重来。
+- 扫描版无文本层 → `OCR_required` + `partial`，不编造。
+- 断言歧义或来源冲突 → `needs_review`，原因写进 `flags` 和 `uncertainty`。
+- 元数据缺失 → 留空 + 记 `uncertainty`，不猜 DOI/作者。
 
 ## Status
 
-- `success` — extraction has a text layer, at least one `accepted` assertion,
-  and zero validation errors.
-- `partial` — some assertions exist but there are validation errors, quality
-  flags, or a missing text layer.
-- `failed` — no paper found, no assertions, or export failed.
+- `success` — 有文本层、至少一条 `accepted` 断言、零校验错误。
+- `partial` — 有部分断言但存在校验错误、质检标记或文本层缺失。
+- `failed` — 没找到论文、没有断言或导出失败。
 
 ## Minimal example
 
 ```bash
-python3 scripts/run_case.py --case examples/case.json --out /tmp/np_example
+python3 /skills/weekly-skill/scripts/run_case.py --case examples/case.json --out /tmp/np_example
 cat /tmp/np_example/result.json
 ```
 
-The example is synthetic and is marked as such; it is not an official case.
+示例是合成的，已标注 EXAMPLE；`examples/example_output/` 里的文本产物（含
+`assertions.txt`，对应运行期的 `assertions.tsv`）仅为示意，不是正式案例答案。
 
 ## Dependencies
 
-Python 3.9+ standard library; `pdftotext`, `pdfinfo`, `pdftoppm` for PDFs;
-optional `python-docx` and LibreOffice for the DOCX report and preview. No
-network or model call is made by the scripts themselves.
+Python 3.9+ 标准库；`pdftotext`、`pdfinfo`、`pdftoppm` 处理 PDF；可选 `python-docx`
+和 LibreOffice 生成 DOCX 报告与预览。脚本本身不联网、不调用模型。
 
 ## Limits
 
-- Assertion decomposition itself is done by the calling model following the
-  rules above; the scripts enforce structure and evidence, not semantic truth.
-- External entity IRIs (gene IDs, ontology terms) are filled only when the paper
-  or case supplies them; otherwise local IRIs are used and never invented.
-- A scanned PDF without a text layer cannot be reliably verified by the scripts;
-  it is reported as `partial` with `OCR_required`.
+- 断言拆解由调用方模型按上述规则完成；脚本只强制结构与证据，不做语义判断。
+- 外部实体 IRI（基因 ID、本体术语）只在论文或 case 提供时填写，否则用本地 IRI，不编造。
+- 无文本层的扫描 PDF 无法被脚本可靠校验，标记 `partial` + `OCR_required`。

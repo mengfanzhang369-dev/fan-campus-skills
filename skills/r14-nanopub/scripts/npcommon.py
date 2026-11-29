@@ -209,7 +209,7 @@ def render_pages(pdf: str, out_dir: str, pages: list[int], dpi: int = 140) -> li
 def load_relations(path: str | None = None) -> dict[str, dict[str, Any]]:
     if path is None:
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            "..", "reference", "relations.tsv")
+                            "..", "reference", "relations.txt")
     rels: dict[str, dict[str, Any]] = {}
     if not os.path.isfile(path):
         return rels
