@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0",
+  "segment_count": 9,
+  "translated": 8,
+  "skipped": 1,
+  "coverage": 1.0,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "flag_counts": {},
+  "rates": {
+    "term_consistency": 1.0,
+    "number_retention": 1.0,
+    "citation_retention": 1.0,
+    "negation_retention": 1.0
+  },
+  "totals": {
+    "term_total": 34,
+    "term_hits": 34,
+    "number_total": 31,
+    "number_hits": 31,
+    "citation_total": 4,
+    "citation_hits": 4,
+    "formula_total": 1,
+    "formula_hits": 1,
+    "negation_total": 4,
+    "negation_hits": 4
+  },
+  "glossary_entries": 20,
+  "segments": [
+    {
+      "id": "p1.b1.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 3,
+      "term_hits": 3,
+      "number_total": 1,
+      "number_hits": 1,
+      "citation_total": 0,
+      "citation_hits": 0,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 0,
+      "negation_hits": 0,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.333
+    },
+    {
+      "id": "p1.b2.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 6,
+      "term_hits": 6,
+      "number_total": 2,
+      "number_hits": 2,
+      "citation_total": 1,
+      "citation_hits": 1,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 0,
+      "negation_hits": 0,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "MACE",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "major adverse cardiovascular events",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.363
+    },
+    {
+      "id": "p1.b3.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 6,
+      "term_hits": 6,
+      "number_total": 8,
+      "number_hits": 8,
+      "citation_total": 1,
+      "citation_hits": 1,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 0,
+      "negation_hits": 0,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "glycated hemoglobin",
+          "target": "糖化血红蛋白",
+          "present": true
+        },
+        {
+          "source": "randomized controlled trial",
+          "target": "随机对照试验",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.439
+    },
+    {
+      "id": "p1.b4.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 9,
+      "term_hits": 9,
+      "number_total": 15,
+      "number_hits": 15,
+      "citation_total": 0,
+      "citation_hits": 0,
+      "formula_total": 1,
+      "formula_hits": 1,
+      "negation_total": 1,
+      "negation_hits": 1,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "all-cause mortality",
+          "target": "全因死亡率",
+          "present": true
+        },
+        {
+          "source": "body weight",
+          "target": "体重",
+          "present": true
+        },
+        {
+          "source": "CI",
+          "target": "置信区间",
+          "present": true
+        },
+        {
+          "source": "HR",
+          "target": "风险比",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.525
+    },
+    {
+      "id": "p1.b5.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 6,
+      "term_hits": 6,
+      "number_total": 3,
+      "number_hits": 3,
+      "citation_total": 2,
+      "citation_hits": 2,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 1,
+      "negation_hits": 1,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "hepatic glucose production",
+          "target": "肝葡萄糖生成",
+          "present": true
+        },
+        {
+          "source": "lactic acidosis",
+          "target": "乳酸酸中毒",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.346
+    },
+    {
+      "id": "p1.b6.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 4,
+      "term_hits": 4,
+      "number_total": 0,
+      "number_hits": 0,
+      "citation_total": 0,
+      "citation_hits": 0,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 1,
+      "negation_hits": 1,
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "length_ratio": 0.35
+    },
+    {
+      "id": "p1.b7.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 0,
+      "term_hits": 0,
+      "number_total": 2,
+      "number_hits": 2,
+      "citation_total": 0,
+      "citation_hits": 0,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 1,
+      "negation_hits": 1,
+      "terms": [],
+      "length_ratio": 0.348
+    },
+    {
+      "id": "p1.b8.1",
+      "status": "translated",
+      "flags": [],
+      "page": 1,
+      "paragraph": 1,
+      "term_total": 0,
+      "term_hits": 0,
+      "number_total": 0,
+      "number_hits": 0,
+      "citation_total": 0,
+      "citation_hits": 0,
+      "formula_total": 0,
+      "formula_hits": 0,
+      "negation_total": 0,
+      "negation_hits": 0,
+      "terms": [],
+      "length_ratio": 0.4
+    },
+    {
+      "id": "p1.b9.1",
+      "status": "skipped",
+      "skip_reason": "reference list: keep bibliographic entries in original format for citation lookup",
+      "flags": [
+        "skipped"
+      ]
+    }
+  ],
+  "status": "success"
+}

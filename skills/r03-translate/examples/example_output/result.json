@@ -1,0 +1,1669 @@
+{
+  "case_id": "synthetic-translation-01",
+  "status": "success",
+  "schema_version": "1.0",
+  "paper": {
+    "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+    "authors": [
+      "Jane Smith",
+      "Alex Doe"
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.metformin",
+    "venue": "Example Journal of Clinical Trials",
+    "source_lang": "en",
+    "target_lang": "zh",
+    "metadata_source": "case_json"
+  },
+  "languages": {
+    "source": "en",
+    "target": "zh"
+  },
+  "translation": [
+    {
+      "id": "p1.b1.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+      "target": "二甲双胍与2型糖尿病心血管结局：一项随机试验",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        }
+      ],
+      "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
+    },
+    {
+      "id": "p1.b2.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1].",
+      "target": "背景：二甲双胍被推荐为2型糖尿病的一线治疗。然而，其对主要不良心血管事件（MACE）的影响仍不确定[1]。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "MACE",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "major adverse cardiovascular events",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        }
+      ],
+      "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
+    },
+    {
+      "id": "p1.b3.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1).",
+      "target": "方法：我们开展了一项双盲、随机对照试验，纳入12个中心。共有1,204例2型糖尿病患者被随机分配至二甲双胍组（n=602）或安慰剂组（n=602）。主要终点为糖化血红蛋白（HbA1c）从基线至第24周的变化（图1）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "glycated hemoglobin",
+          "target": "糖化血红蛋白",
+          "present": true
+        },
+        {
+          "source": "randomized controlled trial",
+          "target": "随机对照试验",
+          "present": true
+        }
+      ],
+      "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
+    },
+    {
+      "id": "p1.b4.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38).",
+      "target": "结果：与安慰剂相比，二甲双胍使HbA1c降低0.9%（95%置信区间0.7至1.1；$p < 0.001$）。二甲双胍组体重下降2.1 kg，安慰剂组下降0.4 kg。接受二甲双胍治疗的患者中严重不良事件发生率为3.2%，接受安慰剂的患者为3.4%。全因死亡率无显著差异（风险比（HR）0.94，95%置信区间0.82至1.08；p=0.38）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "all-cause mortality",
+          "target": "全因死亡率",
+          "present": true
+        },
+        {
+          "source": "body weight",
+          "target": "体重",
+          "present": true
+        },
+        {
+          "source": "CI",
+          "target": "置信区间",
+          "present": true
+        },
+        {
+          "source": "HR",
+          "target": "风险比",
+          "present": true
+        }
+      ],
+      "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
+    },
+    {
+      "id": "p1.b5.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}.",
+      "target": "讨论：HbA1c的降低可能归因于肝葡萄糖生成减少。二甲双胍未增加乳酸酸中毒风险。这些发现提示，二甲双胍仍是一线治疗的合理选择，尽管随访时间相对较短（表1）。这些发现与既往研究一致\\cite{smith2020}。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "hepatic glucose production",
+          "target": "肝葡萄糖生成",
+          "present": true
+        },
+        {
+          "source": "lactic acidosis",
+          "target": "乳酸酸中毒",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
+    },
+    {
+      "id": "p1.b6.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed.",
+      "target": "结论：二甲双胍改善了血糖控制，且未增加严重不良事件。仍需开展随访时间更长的进一步试验。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "without increasing 译为“未增加”，保留否定关系。"
+    },
+    {
+      "id": "p1.b7.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study.",
+      "target": "致谢：我们感谢研究协调员和参与者。本研究得到一项研究资助（资助号2024-001）。资助方在研究设计中没有作用。",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "资助号原样保留；“no role”译为“没有作用”。"
+    },
+    {
+      "id": "p1.b8.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "References",
+      "target": "参考文献",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "章节标题。"
+    },
+    {
+      "id": "p1.b9.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145",
+      "target": "",
+      "status": "skipped",
+      "flags": [
+        "skipped"
+      ],
+      "terms": [],
+      "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
+    }
+  ],
+  "bilingual": [
+    {
+      "id": "p1.b1.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+      "target": "二甲双胍与2型糖尿病心血管结局：一项随机试验",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        }
+      ],
+      "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
+    },
+    {
+      "id": "p1.b2.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1].",
+      "target": "背景：二甲双胍被推荐为2型糖尿病的一线治疗。然而，其对主要不良心血管事件（MACE）的影响仍不确定[1]。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "MACE",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "major adverse cardiovascular events",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        }
+      ],
+      "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
+    },
+    {
+      "id": "p1.b3.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1).",
+      "target": "方法：我们开展了一项双盲、随机对照试验，纳入12个中心。共有1,204例2型糖尿病患者被随机分配至二甲双胍组（n=602）或安慰剂组（n=602）。主要终点为糖化血红蛋白（HbA1c）从基线至第24周的变化（图1）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "glycated hemoglobin",
+          "target": "糖化血红蛋白",
+          "present": true
+        },
+        {
+          "source": "randomized controlled trial",
+          "target": "随机对照试验",
+          "present": true
+        }
+      ],
+      "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
+    },
+    {
+      "id": "p1.b4.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38).",
+      "target": "结果：与安慰剂相比，二甲双胍使HbA1c降低0.9%（95%置信区间0.7至1.1；$p < 0.001$）。二甲双胍组体重下降2.1 kg，安慰剂组下降0.4 kg。接受二甲双胍治疗的患者中严重不良事件发生率为3.2%，接受安慰剂的患者为3.4%。全因死亡率无显著差异（风险比（HR）0.94，95%置信区间0.82至1.08；p=0.38）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "all-cause mortality",
+          "target": "全因死亡率",
+          "present": true
+        },
+        {
+          "source": "body weight",
+          "target": "体重",
+          "present": true
+        },
+        {
+          "source": "CI",
+          "target": "置信区间",
+          "present": true
+        },
+        {
+          "source": "HR",
+          "target": "风险比",
+          "present": true
+        }
+      ],
+      "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
+    },
+    {
+      "id": "p1.b5.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}.",
+      "target": "讨论：HbA1c的降低可能归因于肝葡萄糖生成减少。二甲双胍未增加乳酸酸中毒风险。这些发现提示，二甲双胍仍是一线治疗的合理选择，尽管随访时间相对较短（表1）。这些发现与既往研究一致\\cite{smith2020}。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "hepatic glucose production",
+          "target": "肝葡萄糖生成",
+          "present": true
+        },
+        {
+          "source": "lactic acidosis",
+          "target": "乳酸酸中毒",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
+    },
+    {
+      "id": "p1.b6.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed.",
+      "target": "结论：二甲双胍改善了血糖控制，且未增加严重不良事件。仍需开展随访时间更长的进一步试验。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "without increasing 译为“未增加”，保留否定关系。"
+    },
+    {
+      "id": "p1.b7.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study.",
+      "target": "致谢：我们感谢研究协调员和参与者。本研究得到一项研究资助（资助号2024-001）。资助方在研究设计中没有作用。",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "资助号原样保留；“no role”译为“没有作用”。"
+    },
+    {
+      "id": "p1.b8.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "References",
+      "target": "参考文献",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "章节标题。"
+    },
+    {
+      "id": "p1.b9.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145",
+      "target": "",
+      "status": "skipped",
+      "flags": [
+        "skipped"
+      ],
+      "terms": [],
+      "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
+    }
+  ],
+  "segments": [
+    {
+      "id": "p1.b1.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+      "target": "二甲双胍与2型糖尿病心血管结局：一项随机试验",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        }
+      ],
+      "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
+    },
+    {
+      "id": "p1.b2.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1].",
+      "target": "背景：二甲双胍被推荐为2型糖尿病的一线治疗。然而，其对主要不良心血管事件（MACE）的影响仍不确定[1]。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "MACE",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "major adverse cardiovascular events",
+          "target": "主要不良心血管事件",
+          "present": true
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        }
+      ],
+      "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
+    },
+    {
+      "id": "p1.b3.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1).",
+      "target": "方法：我们开展了一项双盲、随机对照试验，纳入12个中心。共有1,204例2型糖尿病患者被随机分配至二甲双胍组（n=602）或安慰剂组（n=602）。主要终点为糖化血红蛋白（HbA1c）从基线至第24周的变化（图1）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "glycated hemoglobin",
+          "target": "糖化血红蛋白",
+          "present": true
+        },
+        {
+          "source": "randomized controlled trial",
+          "target": "随机对照试验",
+          "present": true
+        }
+      ],
+      "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
+    },
+    {
+      "id": "p1.b4.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38).",
+      "target": "结果：与安慰剂相比，二甲双胍使HbA1c降低0.9%（95%置信区间0.7至1.1；$p < 0.001$）。二甲双胍组体重下降2.1 kg，安慰剂组下降0.4 kg。接受二甲双胍治疗的患者中严重不良事件发生率为3.2%，接受安慰剂的患者为3.4%。全因死亡率无显著差异（风险比（HR）0.94，95%置信区间0.82至1.08；p=0.38）。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "all-cause mortality",
+          "target": "全因死亡率",
+          "present": true
+        },
+        {
+          "source": "body weight",
+          "target": "体重",
+          "present": true
+        },
+        {
+          "source": "CI",
+          "target": "置信区间",
+          "present": true
+        },
+        {
+          "source": "HR",
+          "target": "风险比",
+          "present": true
+        }
+      ],
+      "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
+    },
+    {
+      "id": "p1.b5.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}.",
+      "target": "讨论：HbA1c的降低可能归因于肝葡萄糖生成减少。二甲双胍未增加乳酸酸中毒风险。这些发现提示，二甲双胍仍是一线治疗的合理选择，尽管随访时间相对较短（表1）。这些发现与既往研究一致\\cite{smith2020}。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "present": true
+        },
+        {
+          "source": "hepatic glucose production",
+          "target": "肝葡萄糖生成",
+          "present": true
+        },
+        {
+          "source": "lactic acidosis",
+          "target": "乳酸酸中毒",
+          "present": true
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
+    },
+    {
+      "id": "p1.b6.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed.",
+      "target": "结论：二甲双胍改善了血糖控制，且未增加严重不良事件。仍需开展随访时间更长的进一步试验。",
+      "status": "translated",
+      "flags": [],
+      "terms": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "present": true
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "present": true
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "present": true
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "present": true
+        }
+      ],
+      "notes": "without increasing 译为“未增加”，保留否定关系。"
+    },
+    {
+      "id": "p1.b7.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study.",
+      "target": "致谢：我们感谢研究协调员和参与者。本研究得到一项研究资助（资助号2024-001）。资助方在研究设计中没有作用。",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "资助号原样保留；“no role”译为“没有作用”。"
+    },
+    {
+      "id": "p1.b8.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "References",
+      "target": "参考文献",
+      "status": "translated",
+      "flags": [],
+      "terms": [],
+      "notes": "章节标题。"
+    },
+    {
+      "id": "p1.b9.1",
+      "page": 1,
+      "paragraph": 1,
+      "column": "full",
+      "source": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145",
+      "target": "",
+      "status": "skipped",
+      "flags": [
+        "skipped"
+      ],
+      "terms": [],
+      "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
+    }
+  ],
+  "glossary": [
+    {
+      "source": "metformin",
+      "target": "二甲双胍",
+      "category": "drug",
+      "note": "干预药物"
+    },
+    {
+      "source": "placebo",
+      "target": "安慰剂",
+      "category": "control",
+      "note": "对照"
+    },
+    {
+      "source": "type 2 diabetes",
+      "target": "2型糖尿病",
+      "category": "disease",
+      "note": "疾病名"
+    },
+    {
+      "source": "HbA1c",
+      "target": "HbA1c",
+      "category": "biomarker",
+      "note": "缩写保留原文"
+    },
+    {
+      "source": "glycated hemoglobin",
+      "target": "糖化血红蛋白",
+      "category": "biomarker",
+      "note": "HbA1c 全称"
+    },
+    {
+      "source": "MACE",
+      "target": "主要不良心血管事件",
+      "category": "abbreviation",
+      "note": "首次出现括注原文"
+    },
+    {
+      "source": "major adverse cardiovascular events",
+      "target": "主要不良心血管事件",
+      "category": "outcome",
+      "note": "MACE 全称"
+    },
+    {
+      "source": "cardiovascular",
+      "target": "心血管",
+      "category": "adjective",
+      "note": "修饰 events/outcomes"
+    },
+    {
+      "source": "adverse events",
+      "target": "不良事件",
+      "category": "safety",
+      "note": "安全性结局"
+    },
+    {
+      "source": "serious adverse events",
+      "target": "严重不良事件",
+      "category": "safety",
+      "note": "SAE"
+    },
+    {
+      "source": "all-cause mortality",
+      "target": "全因死亡率",
+      "category": "outcome",
+      "note": "生存结局"
+    },
+    {
+      "source": "hepatic glucose production",
+      "target": "肝葡萄糖生成",
+      "category": "mechanism",
+      "note": "机制"
+    },
+    {
+      "source": "lactic acidosis",
+      "target": "乳酸酸中毒",
+      "category": "safety",
+      "note": "安全性"
+    },
+    {
+      "source": "first-line",
+      "target": "一线",
+      "category": "treatment",
+      "note": "治疗定位"
+    },
+    {
+      "source": "randomized controlled trial",
+      "target": "随机对照试验",
+      "category": "design",
+      "note": "研究设计"
+    },
+    {
+      "source": "body weight",
+      "target": "体重",
+      "category": "measurement",
+      "note": "体重"
+    },
+    {
+      "source": "confidence interval",
+      "target": "置信区间",
+      "category": "statistics",
+      "note": "统计"
+    },
+    {
+      "source": "CI",
+      "target": "置信区间",
+      "category": "abbreviation",
+      "note": "统计缩写"
+    },
+    {
+      "source": "HR",
+      "target": "风险比",
+      "category": "statistics",
+      "note": "风险比"
+    },
+    {
+      "source": "follow-up",
+      "target": "随访",
+      "category": "design",
+      "note": "随访"
+    }
+  ],
+  "evidence": [
+    {
+      "segment_id": "p1.b1.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial"
+    },
+    {
+      "segment_id": "p1.b2.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1]."
+    },
+    {
+      "segment_id": "p1.b3.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1)."
+    },
+    {
+      "segment_id": "p1.b4.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38)."
+    },
+    {
+      "segment_id": "p1.b5.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}."
+    },
+    {
+      "segment_id": "p1.b6.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed."
+    },
+    {
+      "segment_id": "p1.b7.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study."
+    },
+    {
+      "segment_id": "p1.b8.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "References"
+    },
+    {
+      "segment_id": "p1.b9.1",
+      "page": 1,
+      "paragraph": 1,
+      "source_span": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145"
+    }
+  ],
+  "quality": {
+    "summary": {
+      "segments": 9,
+      "translated": 8,
+      "skipped": 1,
+      "coverage": 1.0,
+      "term_consistency": 1.0,
+      "number_retention": 1.0,
+      "citation_retention": 1.0,
+      "negation_retention": 1.0,
+      "validation_errors": 0,
+      "flagged_segments": 0,
+      "glossary_entries": 20
+    },
+    "local_quality_index": 100.0,
+    "report": {
+      "schema_version": "1.0",
+      "local_quality_index": 100.0,
+      "note": "local heuristic for regression only; not an official score",
+      "checks": [
+        {
+          "name": "paragraph_coverage",
+          "value": 1.0,
+          "target": 0.999,
+          "pass": true
+        },
+        {
+          "name": "term_consistency",
+          "value": 1.0,
+          "target": 0.999,
+          "pass": true
+        },
+        {
+          "name": "number_retention",
+          "value": 1.0,
+          "target": 0.999,
+          "pass": true
+        },
+        {
+          "name": "citation_retention",
+          "value": 1.0,
+          "target": 0.999,
+          "pass": true
+        },
+        {
+          "name": "negation_retention",
+          "value": 1.0,
+          "target": 0.999,
+          "pass": true
+        },
+        {
+          "name": "glossary_present",
+          "value": 20,
+          "target": 1,
+          "pass": true
+        }
+      ],
+      "flag_counts": {},
+      "error_count": 0,
+      "warning_count": 0,
+      "status": "success"
+    }
+  },
+  "validation": {
+    "status": "success",
+    "errors": 0,
+    "warnings": 0,
+    "rates": {
+      "term_consistency": 1.0,
+      "number_retention": 1.0,
+      "citation_retention": 1.0,
+      "negation_retention": 1.0
+    }
+  },
+  "uncertainty": [
+    {
+      "item": "skipped_segments",
+      "detail": "1 segments marked skipped with reasons"
+    }
+  ],
+  "changes": [
+    {
+      "action": "extracted",
+      "segments": 9
+    },
+    {
+      "action": "glossary_locked",
+      "entries": 20
+    },
+    {
+      "action": "validated",
+      "coverage": 1.0
+    },
+    {
+      "action": "exported",
+      "at": "2026-11-29T11:24:20.724971+00:00"
+    }
+  ],
+  "artifacts": {
+    "translation_json": "translation.json",
+    "bilingual_md": "bilingual.md",
+    "bilingual_tsv": "bilingual.tsv",
+    "glossary_tsv": "glossary.tsv",
+    "report_md": "translation_report.md",
+    "docx": "bilingual_report.docx",
+    "previews": [
+      "report_preview-1.png",
+      "report_preview-2.png"
+    ],
+    "pdf": "bilingual_report.pdf"
+  },
+  "runtime": {
+    "seconds": 2.22,
+    "model_calls": 0,
+    "generated_at": "2026-11-29T11:24:22.947796+00:00"
+  },
+  "output_contract": {
+    "declared": {
+      "case_id": "案例编号",
+      "translation": "段落级双语译文",
+      "glossary": "术语表",
+      "evidence": "页码与段落定位",
+      "status": "运行状态",
+      "uncertainty": "不确定性"
+    },
+    "filled": {
+      "case_id": "synthetic-translation-01",
+      "translation": [
+        {
+          "id": "p1.b1.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+          "target": "二甲双胍与2型糖尿病心血管结局：一项随机试验",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "type 2 diabetes",
+              "target": "2型糖尿病",
+              "present": true
+            },
+            {
+              "source": "cardiovascular",
+              "target": "心血管",
+              "present": true
+            }
+          ],
+          "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
+        },
+        {
+          "id": "p1.b2.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1].",
+          "target": "背景：二甲双胍被推荐为2型糖尿病的一线治疗。然而，其对主要不良心血管事件（MACE）的影响仍不确定[1]。",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "type 2 diabetes",
+              "target": "2型糖尿病",
+              "present": true
+            },
+            {
+              "source": "MACE",
+              "target": "主要不良心血管事件",
+              "present": true
+            },
+            {
+              "source": "major adverse cardiovascular events",
+              "target": "主要不良心血管事件",
+              "present": true
+            },
+            {
+              "source": "cardiovascular",
+              "target": "心血管",
+              "present": true
+            },
+            {
+              "source": "first-line",
+              "target": "一线",
+              "present": true
+            }
+          ],
+          "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
+        },
+        {
+          "id": "p1.b3.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1).",
+          "target": "方法：我们开展了一项双盲、随机对照试验，纳入12个中心。共有1,204例2型糖尿病患者被随机分配至二甲双胍组（n=602）或安慰剂组（n=602）。主要终点为糖化血红蛋白（HbA1c）从基线至第24周的变化（图1）。",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "placebo",
+              "target": "安慰剂",
+              "present": true
+            },
+            {
+              "source": "type 2 diabetes",
+              "target": "2型糖尿病",
+              "present": true
+            },
+            {
+              "source": "HbA1c",
+              "target": "HbA1c",
+              "present": true
+            },
+            {
+              "source": "glycated hemoglobin",
+              "target": "糖化血红蛋白",
+              "present": true
+            },
+            {
+              "source": "randomized controlled trial",
+              "target": "随机对照试验",
+              "present": true
+            }
+          ],
+          "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
+        },
+        {
+          "id": "p1.b4.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38).",
+          "target": "结果：与安慰剂相比，二甲双胍使HbA1c降低0.9%（95%置信区间0.7至1.1；$p < 0.001$）。二甲双胍组体重下降2.1 kg，安慰剂组下降0.4 kg。接受二甲双胍治疗的患者中严重不良事件发生率为3.2%，接受安慰剂的患者为3.4%。全因死亡率无显著差异（风险比（HR）0.94，95%置信区间0.82至1.08；p=0.38）。",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "placebo",
+              "target": "安慰剂",
+              "present": true
+            },
+            {
+              "source": "HbA1c",
+              "target": "HbA1c",
+              "present": true
+            },
+            {
+              "source": "adverse events",
+              "target": "不良事件",
+              "present": true
+            },
+            {
+              "source": "serious adverse events",
+              "target": "严重不良事件",
+              "present": true
+            },
+            {
+              "source": "all-cause mortality",
+              "target": "全因死亡率",
+              "present": true
+            },
+            {
+              "source": "body weight",
+              "target": "体重",
+              "present": true
+            },
+            {
+              "source": "CI",
+              "target": "置信区间",
+              "present": true
+            },
+            {
+              "source": "HR",
+              "target": "风险比",
+              "present": true
+            }
+          ],
+          "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
+        },
+        {
+          "id": "p1.b5.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}.",
+          "target": "讨论：HbA1c的降低可能归因于肝葡萄糖生成减少。二甲双胍未增加乳酸酸中毒风险。这些发现提示，二甲双胍仍是一线治疗的合理选择，尽管随访时间相对较短（表1）。这些发现与既往研究一致\\cite{smith2020}。",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "HbA1c",
+              "target": "HbA1c",
+              "present": true
+            },
+            {
+              "source": "hepatic glucose production",
+              "target": "肝葡萄糖生成",
+              "present": true
+            },
+            {
+              "source": "lactic acidosis",
+              "target": "乳酸酸中毒",
+              "present": true
+            },
+            {
+              "source": "first-line",
+              "target": "一线",
+              "present": true
+            },
+            {
+              "source": "follow-up",
+              "target": "随访",
+              "present": true
+            }
+          ],
+          "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
+        },
+        {
+          "id": "p1.b6.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed.",
+          "target": "结论：二甲双胍改善了血糖控制，且未增加严重不良事件。仍需开展随访时间更长的进一步试验。",
+          "status": "translated",
+          "flags": [],
+          "terms": [
+            {
+              "source": "metformin",
+              "target": "二甲双胍",
+              "present": true
+            },
+            {
+              "source": "adverse events",
+              "target": "不良事件",
+              "present": true
+            },
+            {
+              "source": "serious adverse events",
+              "target": "严重不良事件",
+              "present": true
+            },
+            {
+              "source": "follow-up",
+              "target": "随访",
+              "present": true
+            }
+          ],
+          "notes": "without increasing 译为“未增加”，保留否定关系。"
+        },
+        {
+          "id": "p1.b7.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study.",
+          "target": "致谢：我们感谢研究协调员和参与者。本研究得到一项研究资助（资助号2024-001）。资助方在研究设计中没有作用。",
+          "status": "translated",
+          "flags": [],
+          "terms": [],
+          "notes": "资助号原样保留；“no role”译为“没有作用”。"
+        },
+        {
+          "id": "p1.b8.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "References",
+          "target": "参考文献",
+          "status": "translated",
+          "flags": [],
+          "terms": [],
+          "notes": "章节标题。"
+        },
+        {
+          "id": "p1.b9.1",
+          "page": 1,
+          "paragraph": 1,
+          "column": "full",
+          "source": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145",
+          "target": "",
+          "status": "skipped",
+          "flags": [
+            "skipped"
+          ],
+          "terms": [],
+          "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
+        }
+      ],
+      "glossary": [
+        {
+          "source": "metformin",
+          "target": "二甲双胍",
+          "category": "drug",
+          "note": "干预药物"
+        },
+        {
+          "source": "placebo",
+          "target": "安慰剂",
+          "category": "control",
+          "note": "对照"
+        },
+        {
+          "source": "type 2 diabetes",
+          "target": "2型糖尿病",
+          "category": "disease",
+          "note": "疾病名"
+        },
+        {
+          "source": "HbA1c",
+          "target": "HbA1c",
+          "category": "biomarker",
+          "note": "缩写保留原文"
+        },
+        {
+          "source": "glycated hemoglobin",
+          "target": "糖化血红蛋白",
+          "category": "biomarker",
+          "note": "HbA1c 全称"
+        },
+        {
+          "source": "MACE",
+          "target": "主要不良心血管事件",
+          "category": "abbreviation",
+          "note": "首次出现括注原文"
+        },
+        {
+          "source": "major adverse cardiovascular events",
+          "target": "主要不良心血管事件",
+          "category": "outcome",
+          "note": "MACE 全称"
+        },
+        {
+          "source": "cardiovascular",
+          "target": "心血管",
+          "category": "adjective",
+          "note": "修饰 events/outcomes"
+        },
+        {
+          "source": "adverse events",
+          "target": "不良事件",
+          "category": "safety",
+          "note": "安全性结局"
+        },
+        {
+          "source": "serious adverse events",
+          "target": "严重不良事件",
+          "category": "safety",
+          "note": "SAE"
+        },
+        {
+          "source": "all-cause mortality",
+          "target": "全因死亡率",
+          "category": "outcome",
+          "note": "生存结局"
+        },
+        {
+          "source": "hepatic glucose production",
+          "target": "肝葡萄糖生成",
+          "category": "mechanism",
+          "note": "机制"
+        },
+        {
+          "source": "lactic acidosis",
+          "target": "乳酸酸中毒",
+          "category": "safety",
+          "note": "安全性"
+        },
+        {
+          "source": "first-line",
+          "target": "一线",
+          "category": "treatment",
+          "note": "治疗定位"
+        },
+        {
+          "source": "randomized controlled trial",
+          "target": "随机对照试验",
+          "category": "design",
+          "note": "研究设计"
+        },
+        {
+          "source": "body weight",
+          "target": "体重",
+          "category": "measurement",
+          "note": "体重"
+        },
+        {
+          "source": "confidence interval",
+          "target": "置信区间",
+          "category": "statistics",
+          "note": "统计"
+        },
+        {
+          "source": "CI",
+          "target": "置信区间",
+          "category": "abbreviation",
+          "note": "统计缩写"
+        },
+        {
+          "source": "HR",
+          "target": "风险比",
+          "category": "statistics",
+          "note": "风险比"
+        },
+        {
+          "source": "follow-up",
+          "target": "随访",
+          "category": "design",
+          "note": "随访"
+        }
+      ],
+      "evidence": [
+        {
+          "segment_id": "p1.b1.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial"
+        },
+        {
+          "segment_id": "p1.b2.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1]."
+        },
+        {
+          "segment_id": "p1.b3.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1)."
+        },
+        {
+          "segment_id": "p1.b4.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38)."
+        },
+        {
+          "segment_id": "p1.b5.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}."
+        },
+        {
+          "segment_id": "p1.b6.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed."
+        },
+        {
+          "segment_id": "p1.b7.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study."
+        },
+        {
+          "segment_id": "p1.b8.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "References"
+        },
+        {
+          "segment_id": "p1.b9.1",
+          "page": 1,
+          "paragraph": 1,
+          "source_span": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145"
+        }
+      ],
+      "status": "success",
+      "uncertainty": [
+        {
+          "item": "skipped_segments",
+          "detail": "1 segments marked skipped with reasons"
+        }
+      ]
+    },
+    "unmapped": []
+  },
+  "_note": "EXAMPLE ONLY: output on the synthetic paper examples/sample_paper.txt. Not an official case, answer or score.",
+  "artifacts_note": "bilingual_report.docx/.pdf and report_preview-*.png were generated locally but are omitted from this text-only Skill resource; the runtime output directory retains them."
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "page": 1,
+    "width": 0,
+    "height": 0,
+    "text": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial\n\nBackground: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1].\n\nMethods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1).\n\nResults: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38).\n\nDiscussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}.\n\nConclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed.\n\nAcknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study.\n\nReferences\n\n[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145",
+    "chars": 1763,
+    "nonblank_chars": 1493,
+    "segment_count": 9
+  }
+]

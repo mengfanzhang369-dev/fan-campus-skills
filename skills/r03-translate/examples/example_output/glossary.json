@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "entry_count": 20,
+  "entries": [
+    {
+      "source": "metformin",
+      "target": "二甲双胍",
+      "category": "drug",
+      "note": "干预药物"
+    },
+    {
+      "source": "placebo",
+      "target": "安慰剂",
+      "category": "control",
+      "note": "对照"
+    },
+    {
+      "source": "type 2 diabetes",
+      "target": "2型糖尿病",
+      "category": "disease",
+      "note": "疾病名"
+    },
+    {
+      "source": "HbA1c",
+      "target": "HbA1c",
+      "category": "biomarker",
+      "note": "缩写保留原文"
+    },
+    {
+      "source": "glycated hemoglobin",
+      "target": "糖化血红蛋白",
+      "category": "biomarker",
+      "note": "HbA1c 全称"
+    },
+    {
+      "source": "MACE",
+      "target": "主要不良心血管事件",
+      "category": "abbreviation",
+      "note": "首次出现括注原文"
+    },
+    {
+      "source": "major adverse cardiovascular events",
+      "target": "主要不良心血管事件",
+      "category": "outcome",
+      "note": "MACE 全称"
+    },
+    {
+      "source": "cardiovascular",
+      "target": "心血管",
+      "category": "adjective",
+      "note": "修饰 events/outcomes"
+    },
+    {
+      "source": "adverse events",
+      "target": "不良事件",
+      "category": "safety",
+      "note": "安全性结局"
+    },
+    {
+      "source": "serious adverse events",
+      "target": "严重不良事件",
+      "category": "safety",
+      "note": "SAE"
+    },
+    {
+      "source": "all-cause mortality",
+      "target": "全因死亡率",
+      "category": "outcome",
+      "note": "生存结局"
+    },
+    {
+      "source": "hepatic glucose production",
+      "target": "肝葡萄糖生成",
+      "category": "mechanism",
+      "note": "机制"
+    },
+    {
+      "source": "lactic acidosis",
+      "target": "乳酸酸中毒",
+      "category": "safety",
+      "note": "安全性"
+    },
+    {
+      "source": "first-line",
+      "target": "一线",
+      "category": "treatment",
+      "note": "治疗定位"
+    },
+    {
+      "source": "randomized controlled trial",
+      "target": "随机对照试验",
+      "category": "design",
+      "note": "研究设计"
+    },
+    {
+      "source": "body weight",
+      "target": "体重",
+      "category": "measurement",
+      "note": "体重"
+    },
+    {
+      "source": "confidence interval",
+      "target": "置信区间",
+      "category": "statistics",
+      "note": "统计"
+    },
+    {
+      "source": "CI",
+      "target": "置信区间",
+      "category": "abbreviation",
+      "note": "统计缩写"
+    },
+    {
+      "source": "HR",
+      "target": "风险比",
+      "category": "statistics",
+      "note": "风险比"
+    },
+    {
+      "source": "follow-up",
+      "target": "随访",
+      "category": "design",
+      "note": "随访"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "error_count": 0,
+  "warning_count": 0,
+  "status": "success"
+}

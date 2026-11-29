@@ -1,0 +1,30 @@
+{
+  "pages": 1,
+  "pages_extracted": 1,
+  "text_layer": true,
+  "total_nonblank_chars": 1493,
+  "empty_pages": 0,
+  "column_aware": false,
+  "case_id": "synthetic-translation-01",
+  "source": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/sample_paper.txt",
+  "metadata": {
+    "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial",
+    "authors": [
+      "Jane Smith",
+      "Alex Doe"
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.metformin",
+    "venue": "Example Journal of Clinical Trials",
+    "source_lang": "en",
+    "target_lang": "zh",
+    "metadata_source": "case_json"
+  },
+  "elapsed_s": 0.05,
+  "source_files": [
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/twocolumn.tex",
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/sample_paper.txt"
+  ],
+  "segments": 9,
+  "sentences": 23
+}

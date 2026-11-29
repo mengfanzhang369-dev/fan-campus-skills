@@ -1,0 +1,21 @@
+source	target	category	note
+metformin	二甲双胍	drug	干预药物
+placebo	安慰剂	control	对照
+type 2 diabetes	2型糖尿病	disease	疾病名
+HbA1c	HbA1c	biomarker	缩写保留原文
+glycated hemoglobin	糖化血红蛋白	biomarker	HbA1c 全称
+MACE	主要不良心血管事件	abbreviation	首次出现括注原文
+major adverse cardiovascular events	主要不良心血管事件	outcome	MACE 全称
+cardiovascular	心血管	adjective	修饰 events/outcomes
+adverse events	不良事件	safety	安全性结局
+serious adverse events	严重不良事件	safety	SAE
+all-cause mortality	全因死亡率	outcome	生存结局
+hepatic glucose production	肝葡萄糖生成	mechanism	机制
+lactic acidosis	乳酸酸中毒	safety	安全性
+first-line	一线	treatment	治疗定位
+randomized controlled trial	随机对照试验	design	研究设计
+body weight	体重	measurement	体重
+confidence interval	置信区间	statistics	统计
+CI	置信区间	abbreviation	统计缩写
+HR	风险比	statistics	风险比
+follow-up	随访	design	随访
