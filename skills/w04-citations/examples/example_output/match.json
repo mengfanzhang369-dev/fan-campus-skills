@@ -1,0 +1,277 @@
+{
+  "citation_count": 12,
+  "matched": 12,
+  "missing_count": 0,
+  "ambiguous_count": 0,
+  "uncited_count": 1,
+  "records": [
+    {
+      "citation_id": "c003.1",
+      "paragraph_id": "m003",
+      "section": "Introduction",
+      "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1].",
+      "raw": "[1]",
+      "kind": "numeric",
+      "targets": [
+        "r001"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r001",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "doi": "10.1000/a"
+        }
+      ]
+    },
+    {
+      "citation_id": "c003.2",
+      "paragraph_id": "m003",
+      "section": "Introduction",
+      "sentence": "Cardiovascular benefit remains uncertain in unselected patients [2,3].",
+      "raw": "[2,3]",
+      "kind": "numeric",
+      "targets": [
+        "r002",
+        "r003"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r002",
+          "title": "Exercise training and cardiovascular risk",
+          "doi": "10.1000/b"
+        },
+        {
+          "id": "r003",
+          "title": "Dietary patterns and glycemic control",
+          "doi": "10.1000/c"
+        }
+      ]
+    },
+    {
+      "citation_id": "c003.3",
+      "paragraph_id": "m003",
+      "section": "Introduction",
+      "sentence": "A duplicate database export is cited here to test merge behavior [4].",
+      "raw": "[4]",
+      "kind": "numeric",
+      "targets": [
+        "r001"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r001",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "doi": "10.1000/a"
+        }
+      ]
+    },
+    {
+      "citation_id": "c005.1",
+      "paragraph_id": "m005",
+      "section": "Methods",
+      "sentence": "We conducted a randomized controlled trial across 12 centers [2].",
+      "raw": "[2]",
+      "kind": "numeric",
+      "targets": [
+        "r002"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r002",
+          "title": "Exercise training and cardiovascular risk",
+          "doi": "10.1000/b"
+        }
+      ]
+    },
+    {
+      "citation_id": "c005.2",
+      "paragraph_id": "m005",
+      "section": "Methods",
+      "sentence": "The primary endpoint was the change in glycated hemoglobin [1].",
+      "raw": "[1]",
+      "kind": "numeric",
+      "targets": [
+        "r001"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r001",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "doi": "10.1000/a"
+        }
+      ]
+    },
+    {
+      "citation_id": "c005.3",
+      "paragraph_id": "m005",
+      "section": "Methods",
+      "sentence": "Preprint and published versions of the same study were both retrieved [5,6].",
+      "raw": "[5,6]",
+      "kind": "numeric",
+      "targets": [
+        "r004"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r004",
+          "title": "Cardiovascular effects of metformin",
+          "doi": "10.1000/d"
+        }
+      ]
+    },
+    {
+      "citation_id": "c007.1",
+      "paragraph_id": "m007",
+      "section": "Results",
+      "sentence": "9% [1].",
+      "raw": "[1]",
+      "kind": "numeric",
+      "targets": [
+        "r001"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r001",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "doi": "10.1000/a"
+        }
+      ]
+    },
+    {
+      "citation_id": "c007.2",
+      "paragraph_id": "m007",
+      "section": "Results",
+      "sentence": "Biomarkers of glycemic variability were measured in a subset [7].",
+      "raw": "[7]",
+      "kind": "numeric",
+      "targets": [
+        "r005"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r005",
+          "title": "Biomarkers of glycemic variability",
+          "doi": "10.1000/e"
+        }
+      ]
+    },
+    {
+      "citation_id": "c007.3",
+      "paragraph_id": "m007",
+      "section": "Results",
+      "sentence": "Adverse events were similar between groups [3].",
+      "raw": "[3]",
+      "kind": "numeric",
+      "targets": [
+        "r003"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r003",
+          "title": "Dietary patterns and glycemic control",
+          "doi": "10.1000/c"
+        }
+      ]
+    },
+    {
+      "citation_id": "c009.1",
+      "paragraph_id": "m009",
+      "section": "Discussion",
+      "sentence": "These findings are consistent with prior work on cardiovascular effects [5].",
+      "raw": "[5]",
+      "kind": "numeric",
+      "targets": [
+        "r004"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r004",
+          "title": "Cardiovascular effects of metformin",
+          "doi": "10.1000/d"
+        }
+      ]
+    },
+    {
+      "citation_id": "c009.2",
+      "paragraph_id": "m009",
+      "section": "Discussion",
+      "sentence": "The published version provides the final effect estimate [6].",
+      "raw": "[6]",
+      "kind": "numeric",
+      "targets": [
+        "r004"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r004",
+          "title": "Cardiovascular effects of metformin",
+          "doi": "10.1000/d"
+        }
+      ]
+    },
+    {
+      "citation_id": "c009.3",
+      "paragraph_id": "m009",
+      "section": "Discussion",
+      "sentence": "The duplicate export should resolve to the same record [4].",
+      "raw": "[4]",
+      "kind": "numeric",
+      "targets": [
+        "r001"
+      ],
+      "status": "matched",
+      "unresolved": [],
+      "ambiguous": [],
+      "evidence": [
+        {
+          "id": "r001",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "doi": "10.1000/a"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "ambiguous": [],
+  "uncited": [
+    {
+      "id": "r006",
+      "title": "Adherence to metformin therapy",
+      "doi": "10.1000/f"
+    }
+  ],
+  "record_count": 6
+}

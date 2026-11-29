@@ -1,0 +1,236 @@
+[
+  {
+    "key": "smith2020",
+    "type": "journal",
+    "note": "",
+    "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+    "authors": [
+      {
+        "family": "Smith",
+        "given": "John",
+        "raw": "Smith, John"
+      },
+      {
+        "family": "Doe",
+        "given": "Anna",
+        "raw": "Doe, Anna"
+      }
+    ],
+    "year": 2020,
+    "journal": "Journal of Clinical Trials",
+    "volume": "12",
+    "issue": "3",
+    "pages": "145-152",
+    "doi": "10.1000/a",
+    "publisher": "",
+    "url": "",
+    "abstract": "",
+    "language": "",
+    "source_format": "bibtex",
+    "orig_index": 1,
+    "id": "r001",
+    "orig_indices": [
+      1,
+      4
+    ],
+    "merged_from": [
+      "smith2020",
+      "smith2020dup"
+    ],
+    "merge_reason": [
+      "doi_exact"
+    ],
+    "merged_years": [
+      2020
+    ],
+    "number": 1,
+    "gbt": "Smith J, Doe A. Metformin and cardiovascular outcomes in type 2 diabetes[J]. Journal of Clinical Trials, 2020, 12(3): 145-152. DOI: 10.1000/a.",
+    "apa": "Smith, J., & Doe, A. (2020). Metformin and cardiovascular outcomes in type 2 diabetes. Journal of Clinical Trials, 12(3), 145–152. https://doi.org/10.1000/a",
+    "bibtex": "@article{smith2020,\n  author = {Smith, John and Doe, Anna},\n  title = {Metformin and cardiovascular outcomes in type 2 diabetes},\n  year = {2020},\n  journal = {Journal of Clinical Trials},\n  volume = {12},\n  number = {3},\n  pages = {145-152},\n  doi = {10.1000/a},\n}",
+    "ris": "TY  - JOUR\nAU  - Smith, John\nAU  - Doe, Anna\nTI  - Metformin and cardiovascular outcomes in type 2 diabetes\nJO  - Journal of Clinical Trials\nPY  - 2020\nVL  - 12\nIS  - 3\nSP  - 145\nEP  - 152\nDO  - 10.1000/a\nER  -"
+  },
+  {
+    "key": "doe2019",
+    "type": "journal",
+    "note": "",
+    "title": "Exercise training and cardiovascular risk",
+    "authors": [
+      {
+        "family": "Doe",
+        "given": "Anna",
+        "raw": "Doe, Anna"
+      },
+      {
+        "family": "Roe",
+        "given": "Brian",
+        "raw": "Roe, Brian"
+      }
+    ],
+    "year": 2019,
+    "journal": "Cardiology Review",
+    "volume": "8",
+    "issue": "2",
+    "pages": "77-85",
+    "doi": "10.1000/b",
+    "publisher": "",
+    "url": "",
+    "abstract": "",
+    "language": "",
+    "source_format": "bibtex",
+    "orig_index": 2,
+    "id": "r002",
+    "orig_indices": [
+      2
+    ],
+    "merged_from": [
+      "doe2019"
+    ],
+    "merge_reason": [],
+    "merged_years": [
+      2019
+    ],
+    "number": 2,
+    "gbt": "Doe A, Roe B. Exercise training and cardiovascular risk[J]. Cardiology Review, 2019, 8(2): 77-85. DOI: 10.1000/b.",
+    "apa": "Doe, A., & Roe, B. (2019). Exercise training and cardiovascular risk. Cardiology Review, 8(2), 77–85. https://doi.org/10.1000/b",
+    "bibtex": "@article{doe2019,\n  author = {Doe, Anna and Roe, Brian},\n  title = {Exercise training and cardiovascular risk},\n  year = {2019},\n  journal = {Cardiology Review},\n  volume = {8},\n  number = {2},\n  pages = {77-85},\n  doi = {10.1000/b},\n}",
+    "ris": "TY  - JOUR\nAU  - Doe, Anna\nAU  - Roe, Brian\nTI  - Exercise training and cardiovascular risk\nJO  - Cardiology Review\nPY  - 2019\nVL  - 8\nIS  - 2\nSP  - 77\nEP  - 85\nDO  - 10.1000/b\nER  -"
+  },
+  {
+    "key": "roe2021",
+    "type": "journal",
+    "note": "",
+    "title": "Dietary patterns and glycemic control",
+    "authors": [
+      {
+        "family": "Roe",
+        "given": "Brian",
+        "raw": "Roe, Brian"
+      },
+      {
+        "family": "Lee",
+        "given": "Chen",
+        "raw": "Lee, Chen"
+      }
+    ],
+    "year": 2021,
+    "journal": "Nutrition Research",
+    "volume": "5",
+    "issue": "1",
+    "pages": "1-10",
+    "doi": "10.1000/c",
+    "publisher": "",
+    "url": "",
+    "abstract": "",
+    "language": "",
+    "source_format": "bibtex",
+    "orig_index": 3,
+    "id": "r003",
+    "orig_indices": [
+      3
+    ],
+    "merged_from": [
+      "roe2021"
+    ],
+    "merge_reason": [],
+    "merged_years": [
+      2021
+    ],
+    "number": 3,
+    "gbt": "Roe B, Lee C. Dietary patterns and glycemic control[J]. Nutrition Research, 2021, 5(1): 1-10. DOI: 10.1000/c.",
+    "apa": "Roe, B., & Lee, C. (2021). Dietary patterns and glycemic control. Nutrition Research, 5(1), 1–10. https://doi.org/10.1000/c",
+    "bibtex": "@article{roe2021,\n  author = {Roe, Brian and Lee, Chen},\n  title = {Dietary patterns and glycemic control},\n  year = {2021},\n  journal = {Nutrition Research},\n  volume = {5},\n  number = {1},\n  pages = {1-10},\n  doi = {10.1000/c},\n}",
+    "ris": "TY  - JOUR\nAU  - Roe, Brian\nAU  - Lee, Chen\nTI  - Dietary patterns and glycemic control\nJO  - Nutrition Research\nPY  - 2021\nVL  - 5\nIS  - 1\nSP  - 1\nEP  - 10\nDO  - 10.1000/c\nER  -"
+  },
+  {
+    "key": "lee2019",
+    "type": "journal",
+    "note": "",
+    "title": "Cardiovascular effects of metformin",
+    "authors": [
+      {
+        "family": "Lee",
+        "given": "Chen",
+        "raw": "Lee, Chen"
+      },
+      {
+        "family": "Smith",
+        "given": "John",
+        "raw": "Smith, John"
+      }
+    ],
+    "year": 2019,
+    "journal": "Cardiovascular Diabetology",
+    "volume": "18",
+    "issue": "1",
+    "pages": "22-31",
+    "doi": "10.1000/d",
+    "publisher": "",
+    "url": "",
+    "abstract": "",
+    "language": "",
+    "source_format": "bibtex",
+    "orig_index": 6,
+    "id": "r004",
+    "orig_indices": [
+      6,
+      5
+    ],
+    "merged_from": [
+      "lee2019",
+      "lee2018preprint"
+    ],
+    "merge_reason": [
+      "title_author_year"
+    ],
+    "merged_years": [
+      2018,
+      2019
+    ],
+    "number": 4,
+    "gbt": "Lee C, Smith J. Cardiovascular effects of metformin[J]. Cardiovascular Diabetology, 2019, 18(1): 22-31. DOI: 10.1000/d.",
+    "apa": "Lee, C., & Smith, J. (2019). Cardiovascular effects of metformin. Cardiovascular Diabetology, 18(1), 22–31. https://doi.org/10.1000/d",
+    "bibtex": "@article{lee2019,\n  author = {Lee, Chen and Smith, John},\n  title = {Cardiovascular effects of metformin},\n  year = {2019},\n  journal = {Cardiovascular Diabetology},\n  volume = {18},\n  number = {1},\n  pages = {22-31},\n  doi = {10.1000/d},\n}",
+    "ris": "TY  - JOUR\nAU  - Lee, Chen\nAU  - Smith, John\nTI  - Cardiovascular effects of metformin\nJO  - Cardiovascular Diabetology\nPY  - 2019\nVL  - 18\nIS  - 1\nSP  - 22\nEP  - 31\nDO  - 10.1000/d\nER  -"
+  },
+  {
+    "key": "brown2017",
+    "type": "journal",
+    "note": "",
+    "title": "Biomarkers of glycemic variability",
+    "authors": [
+      {
+        "family": "Brown",
+        "given": "Emily",
+        "raw": "Brown, Emily"
+      }
+    ],
+    "year": 2017,
+    "journal": "Diabetes Metrics",
+    "volume": "3",
+    "issue": "4",
+    "pages": "200-210",
+    "doi": "10.1000/e",
+    "publisher": "",
+    "url": "",
+    "abstract": "",
+    "language": "",
+    "source_format": "bibtex",
+    "orig_index": 7,
+    "id": "r005",
+    "orig_indices": [
+      7
+    ],
+    "merged_from": [
+      "brown2017"
+    ],
+    "merge_reason": [],
+    "merged_years": [
+      2017
+    ],
+    "number": 5,
+    "gbt": "Brown E. Biomarkers of glycemic variability[J]. Diabetes Metrics, 2017, 3(4): 200-210. DOI: 10.1000/e.",
+    "apa": "Brown, E. (2017). Biomarkers of glycemic variability. Diabetes Metrics, 3(4), 200–210. https://doi.org/10.1000/e",
+    "bibtex": "@article{brown2017,\n  author = {Brown, Emily},\n  title = {Biomarkers of glycemic variability},\n  year = {2017},\n  journal = {Diabetes Metrics},\n  volume = {3},\n  number = {4},\n  pages = {200-210},\n  doi = {10.1000/e},\n}",
+    "ris": "TY  - JOUR\nAU  - Brown, Emily\nTI  - Biomarkers of glycemic variability\nJO  - Diabetes Metrics\nPY  - 2017\nVL  - 3\nIS  - 4\nSP  - 200\nEP  - 210\nDO  - 10.1000/e\nER  -"
+  }
+]

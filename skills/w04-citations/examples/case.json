@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-citation-01",
+  "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+  "authors": ["John Smith", "Anna Doe"],
+  "year": 2024,
+  "doi": "10.0000/example.citation",
+  "venue": "Example Journal of Clinical Trials",
+  "manuscript": "manuscript.md",
+  "bibliography": "library.txt",
+  "citation_style": "numeric",
+  "target_style": "gbt",
+  "output_contract": {
+    "case_id": "案例编号",
+    "manuscript": "改稿正文",
+    "citations": "引用映射",
+    "references": "同步参考文献表",
+    "numbering": "编号更新记录",
+    "duplicates": "去重记录",
+    "quality": "校验结果",
+    "status": "运行状态",
+    "uncertainty": "不确定性"
+  }
+}

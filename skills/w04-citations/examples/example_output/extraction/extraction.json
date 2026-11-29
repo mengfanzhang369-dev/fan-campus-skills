@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "source": "examples/manuscript.md",
+  "format": "md",
+  "paragraphs": 9,
+  "citations": 12,
+  "citation_kinds": {
+    "numeric": 12,
+    "latex": 0,
+    "author_year": 0
+  },
+  "case_id": "synthetic-citation-01"
+}

@@ -1,0 +1,1266 @@
+{
+  "case_id": "synthetic-citation-01",
+  "status": "success",
+  "schema_version": "1.0",
+  "paper": {
+    "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+    "authors": [
+      "John Smith",
+      "Anna Doe"
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.citation",
+    "venue": "Example Journal of Clinical Trials",
+    "metadata_source": "case_json"
+  },
+  "manuscript": "## Metformin and Cardiovascular Outcomes in Type 2 Diabetes\n\n## Introduction\n\nMetformin is recommended as first-line therapy for type 2 diabetes [1]. Cardiovascular benefit remains uncertain in unselected patients [2,3]. A duplicate database export is cited here to test merge behavior [1].\n\n## Methods\n\nWe conducted a randomized controlled trial across 12 centers [2]. The primary endpoint was the change in glycated hemoglobin [1]. Preprint and published versions of the same study were both retrieved [4].\n\n## Results\n\nMetformin reduced glycated hemoglobin by 0.9% [1]. Biomarkers of glycemic variability were measured in a subset [5]. Adverse events were similar between groups [3].\n\n## Discussion\n\nThese findings are consistent with prior work on cardiovascular effects [4]. The published version provides the final effect estimate [4]. The duplicate export should resolve to the same record [1].\n\n## References\n\n[1] Smith J, Doe A. Metformin and cardiovascular outcomes in type 2 diabetes[J]. Journal of Clinical Trials, 2020, 12(3): 145-152. DOI: 10.1000/a.\n[2] Doe A, Roe B. Exercise training and cardiovascular risk[J]. Cardiology Review, 2019, 8(2): 77-85. DOI: 10.1000/b.\n[3] Roe B, Lee C. Dietary patterns and glycemic control[J]. Nutrition Research, 2021, 5(1): 1-10. DOI: 10.1000/c.\n[4] Lee C, Smith J. Cardiovascular effects of metformin[J]. Cardiovascular Diabetology, 2019, 18(1): 22-31. DOI: 10.1000/d.\n[5] Brown E. Biomarkers of glycemic variability[J]. Diabetes Metrics, 2017, 3(4): 200-210. DOI: 10.1000/e.",
+  "citations": [
+    {
+      "citation_id": "c003.1",
+      "paragraph_id": "m003",
+      "raw": "[1]",
+      "status": "matched",
+      "targets": [
+        "r001"
+      ],
+      "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1]."
+    },
+    {
+      "citation_id": "c003.2",
+      "paragraph_id": "m003",
+      "raw": "[2,3]",
+      "status": "matched",
+      "targets": [
+        "r002",
+        "r003"
+      ],
+      "sentence": "Cardiovascular benefit remains uncertain in unselected patients [2,3]."
+    },
+    {
+      "citation_id": "c003.3",
+      "paragraph_id": "m003",
+      "raw": "[4]",
+      "status": "matched",
+      "targets": [
+        "r001"
+      ],
+      "sentence": "A duplicate database export is cited here to test merge behavior [4]."
+    },
+    {
+      "citation_id": "c005.1",
+      "paragraph_id": "m005",
+      "raw": "[2]",
+      "status": "matched",
+      "targets": [
+        "r002"
+      ],
+      "sentence": "We conducted a randomized controlled trial across 12 centers [2]."
+    },
+    {
+      "citation_id": "c005.2",
+      "paragraph_id": "m005",
+      "raw": "[1]",
+      "status": "matched",
+      "targets": [
+        "r001"
+      ],
+      "sentence": "The primary endpoint was the change in glycated hemoglobin [1]."
+    },
+    {
+      "citation_id": "c005.3",
+      "paragraph_id": "m005",
+      "raw": "[5,6]",
+      "status": "matched",
+      "targets": [
+        "r004"
+      ],
+      "sentence": "Preprint and published versions of the same study were both retrieved [5,6]."
+    },
+    {
+      "citation_id": "c007.1",
+      "paragraph_id": "m007",
+      "raw": "[1]",
+      "status": "matched",
+      "targets": [
+        "r001"
+      ],
+      "sentence": "9% [1]."
+    },
+    {
+      "citation_id": "c007.2",
+      "paragraph_id": "m007",
+      "raw": "[7]",
+      "status": "matched",
+      "targets": [
+        "r005"
+      ],
+      "sentence": "Biomarkers of glycemic variability were measured in a subset [7]."
+    },
+    {
+      "citation_id": "c007.3",
+      "paragraph_id": "m007",
+      "raw": "[3]",
+      "status": "matched",
+      "targets": [
+        "r003"
+      ],
+      "sentence": "Adverse events were similar between groups [3]."
+    },
+    {
+      "citation_id": "c009.1",
+      "paragraph_id": "m009",
+      "raw": "[5]",
+      "status": "matched",
+      "targets": [
+        "r004"
+      ],
+      "sentence": "These findings are consistent with prior work on cardiovascular effects [5]."
+    },
+    {
+      "citation_id": "c009.2",
+      "paragraph_id": "m009",
+      "raw": "[6]",
+      "status": "matched",
+      "targets": [
+        "r004"
+      ],
+      "sentence": "The published version provides the final effect estimate [6]."
+    },
+    {
+      "citation_id": "c009.3",
+      "paragraph_id": "m009",
+      "raw": "[4]",
+      "status": "matched",
+      "targets": [
+        "r001"
+      ],
+      "sentence": "The duplicate export should resolve to the same record [4]."
+    }
+  ],
+  "references": [
+    {
+      "key": "smith2020",
+      "type": "journal",
+      "note": "",
+      "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "John",
+          "raw": "Smith, John"
+        },
+        {
+          "family": "Doe",
+          "given": "Anna",
+          "raw": "Doe, Anna"
+        }
+      ],
+      "year": 2020,
+      "journal": "Journal of Clinical Trials",
+      "volume": "12",
+      "issue": "3",
+      "pages": "145-152",
+      "doi": "10.1000/a",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 1,
+      "id": "r001",
+      "orig_indices": [
+        1,
+        4
+      ],
+      "merged_from": [
+        "smith2020",
+        "smith2020dup"
+      ],
+      "merge_reason": [
+        "doi_exact"
+      ],
+      "merged_years": [
+        2020
+      ],
+      "number": 1,
+      "gbt": "Smith J, Doe A. Metformin and cardiovascular outcomes in type 2 diabetes[J]. Journal of Clinical Trials, 2020, 12(3): 145-152. DOI: 10.1000/a.",
+      "apa": "Smith, J., & Doe, A. (2020). Metformin and cardiovascular outcomes in type 2 diabetes. Journal of Clinical Trials, 12(3), 145–152. https://doi.org/10.1000/a",
+      "bibtex": "@article{smith2020,\n  author = {Smith, John and Doe, Anna},\n  title = {Metformin and cardiovascular outcomes in type 2 diabetes},\n  year = {2020},\n  journal = {Journal of Clinical Trials},\n  volume = {12},\n  number = {3},\n  pages = {145-152},\n  doi = {10.1000/a},\n}",
+      "ris": "TY  - JOUR\nAU  - Smith, John\nAU  - Doe, Anna\nTI  - Metformin and cardiovascular outcomes in type 2 diabetes\nJO  - Journal of Clinical Trials\nPY  - 2020\nVL  - 12\nIS  - 3\nSP  - 145\nEP  - 152\nDO  - 10.1000/a\nER  -"
+    },
+    {
+      "key": "doe2019",
+      "type": "journal",
+      "note": "",
+      "title": "Exercise training and cardiovascular risk",
+      "authors": [
+        {
+          "family": "Doe",
+          "given": "Anna",
+          "raw": "Doe, Anna"
+        },
+        {
+          "family": "Roe",
+          "given": "Brian",
+          "raw": "Roe, Brian"
+        }
+      ],
+      "year": 2019,
+      "journal": "Cardiology Review",
+      "volume": "8",
+      "issue": "2",
+      "pages": "77-85",
+      "doi": "10.1000/b",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 2,
+      "id": "r002",
+      "orig_indices": [
+        2
+      ],
+      "merged_from": [
+        "doe2019"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2019
+      ],
+      "number": 2,
+      "gbt": "Doe A, Roe B. Exercise training and cardiovascular risk[J]. Cardiology Review, 2019, 8(2): 77-85. DOI: 10.1000/b.",
+      "apa": "Doe, A., & Roe, B. (2019). Exercise training and cardiovascular risk. Cardiology Review, 8(2), 77–85. https://doi.org/10.1000/b",
+      "bibtex": "@article{doe2019,\n  author = {Doe, Anna and Roe, Brian},\n  title = {Exercise training and cardiovascular risk},\n  year = {2019},\n  journal = {Cardiology Review},\n  volume = {8},\n  number = {2},\n  pages = {77-85},\n  doi = {10.1000/b},\n}",
+      "ris": "TY  - JOUR\nAU  - Doe, Anna\nAU  - Roe, Brian\nTI  - Exercise training and cardiovascular risk\nJO  - Cardiology Review\nPY  - 2019\nVL  - 8\nIS  - 2\nSP  - 77\nEP  - 85\nDO  - 10.1000/b\nER  -"
+    },
+    {
+      "key": "roe2021",
+      "type": "journal",
+      "note": "",
+      "title": "Dietary patterns and glycemic control",
+      "authors": [
+        {
+          "family": "Roe",
+          "given": "Brian",
+          "raw": "Roe, Brian"
+        },
+        {
+          "family": "Lee",
+          "given": "Chen",
+          "raw": "Lee, Chen"
+        }
+      ],
+      "year": 2021,
+      "journal": "Nutrition Research",
+      "volume": "5",
+      "issue": "1",
+      "pages": "1-10",
+      "doi": "10.1000/c",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 3,
+      "id": "r003",
+      "orig_indices": [
+        3
+      ],
+      "merged_from": [
+        "roe2021"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2021
+      ],
+      "number": 3,
+      "gbt": "Roe B, Lee C. Dietary patterns and glycemic control[J]. Nutrition Research, 2021, 5(1): 1-10. DOI: 10.1000/c.",
+      "apa": "Roe, B., & Lee, C. (2021). Dietary patterns and glycemic control. Nutrition Research, 5(1), 1–10. https://doi.org/10.1000/c",
+      "bibtex": "@article{roe2021,\n  author = {Roe, Brian and Lee, Chen},\n  title = {Dietary patterns and glycemic control},\n  year = {2021},\n  journal = {Nutrition Research},\n  volume = {5},\n  number = {1},\n  pages = {1-10},\n  doi = {10.1000/c},\n}",
+      "ris": "TY  - JOUR\nAU  - Roe, Brian\nAU  - Lee, Chen\nTI  - Dietary patterns and glycemic control\nJO  - Nutrition Research\nPY  - 2021\nVL  - 5\nIS  - 1\nSP  - 1\nEP  - 10\nDO  - 10.1000/c\nER  -"
+    },
+    {
+      "key": "lee2019",
+      "type": "journal",
+      "note": "",
+      "title": "Cardiovascular effects of metformin",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "Chen",
+          "raw": "Lee, Chen"
+        },
+        {
+          "family": "Smith",
+          "given": "John",
+          "raw": "Smith, John"
+        }
+      ],
+      "year": 2019,
+      "journal": "Cardiovascular Diabetology",
+      "volume": "18",
+      "issue": "1",
+      "pages": "22-31",
+      "doi": "10.1000/d",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 6,
+      "id": "r004",
+      "orig_indices": [
+        6,
+        5
+      ],
+      "merged_from": [
+        "lee2019",
+        "lee2018preprint"
+      ],
+      "merge_reason": [
+        "title_author_year"
+      ],
+      "merged_years": [
+        2018,
+        2019
+      ],
+      "number": 4,
+      "gbt": "Lee C, Smith J. Cardiovascular effects of metformin[J]. Cardiovascular Diabetology, 2019, 18(1): 22-31. DOI: 10.1000/d.",
+      "apa": "Lee, C., & Smith, J. (2019). Cardiovascular effects of metformin. Cardiovascular Diabetology, 18(1), 22–31. https://doi.org/10.1000/d",
+      "bibtex": "@article{lee2019,\n  author = {Lee, Chen and Smith, John},\n  title = {Cardiovascular effects of metformin},\n  year = {2019},\n  journal = {Cardiovascular Diabetology},\n  volume = {18},\n  number = {1},\n  pages = {22-31},\n  doi = {10.1000/d},\n}",
+      "ris": "TY  - JOUR\nAU  - Lee, Chen\nAU  - Smith, John\nTI  - Cardiovascular effects of metformin\nJO  - Cardiovascular Diabetology\nPY  - 2019\nVL  - 18\nIS  - 1\nSP  - 22\nEP  - 31\nDO  - 10.1000/d\nER  -"
+    },
+    {
+      "key": "brown2017",
+      "type": "journal",
+      "note": "",
+      "title": "Biomarkers of glycemic variability",
+      "authors": [
+        {
+          "family": "Brown",
+          "given": "Emily",
+          "raw": "Brown, Emily"
+        }
+      ],
+      "year": 2017,
+      "journal": "Diabetes Metrics",
+      "volume": "3",
+      "issue": "4",
+      "pages": "200-210",
+      "doi": "10.1000/e",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 7,
+      "id": "r005",
+      "orig_indices": [
+        7
+      ],
+      "merged_from": [
+        "brown2017"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2017
+      ],
+      "number": 5,
+      "gbt": "Brown E. Biomarkers of glycemic variability[J]. Diabetes Metrics, 2017, 3(4): 200-210. DOI: 10.1000/e.",
+      "apa": "Brown, E. (2017). Biomarkers of glycemic variability. Diabetes Metrics, 3(4), 200–210. https://doi.org/10.1000/e",
+      "bibtex": "@article{brown2017,\n  author = {Brown, Emily},\n  title = {Biomarkers of glycemic variability},\n  year = {2017},\n  journal = {Diabetes Metrics},\n  volume = {3},\n  number = {4},\n  pages = {200-210},\n  doi = {10.1000/e},\n}",
+      "ris": "TY  - JOUR\nAU  - Brown, Emily\nTI  - Biomarkers of glycemic variability\nJO  - Diabetes Metrics\nPY  - 2017\nVL  - 3\nIS  - 4\nSP  - 200\nEP  - 210\nDO  - 10.1000/e\nER  -"
+    }
+  ],
+  "numbering": {
+    "style": "numeric",
+    "assigned": 5,
+    "max_number": 5,
+    "continuous": true,
+    "order": [
+      "r001",
+      "r002",
+      "r003",
+      "r004",
+      "r005"
+    ],
+    "old_to_new": {
+      "1": 1,
+      "4": 1,
+      "2": 2,
+      "3": 3,
+      "6": 4,
+      "5": 4,
+      "7": 5
+    },
+    "unresolved": [],
+    "records": [
+      {
+        "id": "r001",
+        "number": 1,
+        "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+      },
+      {
+        "id": "r002",
+        "number": 2,
+        "title": "Exercise training and cardiovascular risk"
+      },
+      {
+        "id": "r003",
+        "number": 3,
+        "title": "Dietary patterns and glycemic control"
+      },
+      {
+        "id": "r004",
+        "number": 4,
+        "title": "Cardiovascular effects of metformin"
+      },
+      {
+        "id": "r005",
+        "number": 5,
+        "title": "Biomarkers of glycemic variability"
+      }
+    ]
+  },
+  "duplicates": [
+    {
+      "canonical_id": "r001",
+      "members": [
+        "smith2020",
+        "smith2020dup"
+      ],
+      "reason": [
+        "doi_exact"
+      ],
+      "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+    },
+    {
+      "canonical_id": "r004",
+      "members": [
+        "lee2019",
+        "lee2018preprint"
+      ],
+      "reason": [
+        "title_author_year"
+      ],
+      "title": "Cardiovascular effects of metformin"
+    }
+  ],
+  "quality": {
+    "summary": {
+      "citations": 12,
+      "matched": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "references": 5,
+      "duplicates_merged": 2,
+      "numbering_continuous": true,
+      "metadata_completeness": 1.0,
+      "claim_support": 0.3333
+    },
+    "validation": {
+      "status": "success",
+      "citation_count": 12,
+      "matched": 12,
+      "missing_count": 0,
+      "ambiguous_count": 0,
+      "uncited_count": 1,
+      "record_count": 6,
+      "assigned_numbers": 5,
+      "numbering_continuous": true,
+      "rates": {
+        "citation_resolution": 1.0,
+        "numbering_integrity": 1.0,
+        "metadata_completeness": 1.0,
+        "claim_support": 0.3333
+      },
+      "errors": [],
+      "warnings": [
+        {
+          "citation_id": "c003.3",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "A duplicate database export is cited here to test merge behavior [4].",
+          "targets": [
+            "r001"
+          ]
+        },
+        {
+          "citation_id": "c005.1",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "We conducted a randomized controlled trial across 12 centers [2].",
+          "targets": [
+            "r002"
+          ]
+        },
+        {
+          "citation_id": "c005.2",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "The primary endpoint was the change in glycated hemoglobin [1].",
+          "targets": [
+            "r001"
+          ]
+        },
+        {
+          "citation_id": "c005.3",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "Preprint and published versions of the same study were both retrieved [5,6].",
+          "targets": [
+            "r004"
+          ]
+        },
+        {
+          "citation_id": "c007.1",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "9% [1].",
+          "targets": [
+            "r001"
+          ]
+        },
+        {
+          "citation_id": "c007.3",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "Adverse events were similar between groups [3].",
+          "targets": [
+            "r003"
+          ]
+        },
+        {
+          "citation_id": "c009.2",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "The published version provides the final effect estimate [6].",
+          "targets": [
+            "r004"
+          ]
+        },
+        {
+          "citation_id": "c009.3",
+          "warning": "weak_claim_match",
+          "score": 0.0,
+          "sentence": "The duplicate export should resolve to the same record [4].",
+          "targets": [
+            "r001"
+          ]
+        }
+      ],
+      "error_count": 0,
+      "warning_count": 8
+    }
+  },
+  "evidence": [
+    {
+      "citation_id": "c003.1",
+      "paragraph_id": "m003",
+      "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1].",
+      "targets": [
+        "r001"
+      ]
+    },
+    {
+      "citation_id": "c003.2",
+      "paragraph_id": "m003",
+      "sentence": "Cardiovascular benefit remains uncertain in unselected patients [2,3].",
+      "targets": [
+        "r002",
+        "r003"
+      ]
+    },
+    {
+      "citation_id": "c003.3",
+      "paragraph_id": "m003",
+      "sentence": "A duplicate database export is cited here to test merge behavior [4].",
+      "targets": [
+        "r001"
+      ]
+    },
+    {
+      "citation_id": "c005.1",
+      "paragraph_id": "m005",
+      "sentence": "We conducted a randomized controlled trial across 12 centers [2].",
+      "targets": [
+        "r002"
+      ]
+    },
+    {
+      "citation_id": "c005.2",
+      "paragraph_id": "m005",
+      "sentence": "The primary endpoint was the change in glycated hemoglobin [1].",
+      "targets": [
+        "r001"
+      ]
+    },
+    {
+      "citation_id": "c005.3",
+      "paragraph_id": "m005",
+      "sentence": "Preprint and published versions of the same study were both retrieved [5,6].",
+      "targets": [
+        "r004"
+      ]
+    },
+    {
+      "citation_id": "c007.1",
+      "paragraph_id": "m007",
+      "sentence": "9% [1].",
+      "targets": [
+        "r001"
+      ]
+    },
+    {
+      "citation_id": "c007.2",
+      "paragraph_id": "m007",
+      "sentence": "Biomarkers of glycemic variability were measured in a subset [7].",
+      "targets": [
+        "r005"
+      ]
+    },
+    {
+      "citation_id": "c007.3",
+      "paragraph_id": "m007",
+      "sentence": "Adverse events were similar between groups [3].",
+      "targets": [
+        "r003"
+      ]
+    },
+    {
+      "citation_id": "c009.1",
+      "paragraph_id": "m009",
+      "sentence": "These findings are consistent with prior work on cardiovascular effects [5].",
+      "targets": [
+        "r004"
+      ]
+    },
+    {
+      "citation_id": "c009.2",
+      "paragraph_id": "m009",
+      "sentence": "The published version provides the final effect estimate [6].",
+      "targets": [
+        "r004"
+      ]
+    },
+    {
+      "citation_id": "c009.3",
+      "paragraph_id": "m009",
+      "sentence": "The duplicate export should resolve to the same record [4].",
+      "targets": [
+        "r001"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "uncited_records",
+      "detail": "1 library records not cited"
+    },
+    {
+      "item": "weak_claim_match",
+      "detail": "8 citations have low lexical overlap"
+    }
+  ],
+  "changes": [
+    {
+      "action": "extracted",
+      "paragraphs": 9,
+      "citations": 12
+    },
+    {
+      "action": "deduped",
+      "input": 8,
+      "canonical": 6
+    },
+    {
+      "action": "renumbered",
+      "assigned": 5
+    }
+  ],
+  "artifacts": {
+    "docx": "manuscript_cited.docx",
+    "previews": [
+      "report_preview-1.png",
+      "report_preview-2.png"
+    ],
+    "pdf": "manuscript_cited.pdf"
+  },
+  "runtime": {
+    "seconds": 0,
+    "model_calls": 0,
+    "generated_at": "2026-11-29T12:21:09.622898+00:00"
+  },
+  "output_contract": {
+    "declared": {
+      "case_id": "案例编号",
+      "manuscript": "改稿正文",
+      "citations": "引用映射",
+      "references": "同步参考文献表",
+      "numbering": "编号更新记录",
+      "duplicates": "去重记录",
+      "quality": "校验结果",
+      "status": "运行状态",
+      "uncertainty": "不确定性"
+    },
+    "filled": {
+      "case_id": "synthetic-citation-01",
+      "manuscript": "## Metformin and Cardiovascular Outcomes in Type 2 Diabetes\n\n## Introduction\n\nMetformin is recommended as first-line therapy for type 2 diabetes [1]. Cardiovascular benefit remains uncertain in unselected patients [2,3]. A duplicate database export is cited here to test merge behavior [1].\n\n## Methods\n\nWe conducted a randomized controlled trial across 12 centers [2]. The primary endpoint was the change in glycated hemoglobin [1]. Preprint and published versions of the same study were both retrieved [4].\n\n## Results\n\nMetformin reduced glycated hemoglobin by 0.9% [1]. Biomarkers of glycemic variability were measured in a subset [5]. Adverse events were similar between groups [3].\n\n## Discussion\n\nThese findings are consistent with prior work on cardiovascular effects [4]. The published version provides the final effect estimate [4]. The duplicate export should resolve to the same record [1].\n\n## References\n\n[1] Smith J, Doe A. Metformin and cardiovascular outcomes in type 2 diabetes[J]. Journal of Clinical Trials, 2020, 12(3): 145-152. DOI: 10.1000/a.\n[2] Doe A, Roe B. Exercise training and cardiovascular risk[J]. Cardiology Review, 2019, 8(2): 77-85. DOI: 10.1000/b.\n[3] Roe B, Lee C. Dietary patterns and glycemic control[J]. Nutrition Research, 2021, 5(1): 1-10. DOI: 10.1000/c.\n[4] Lee C, Smith J. Cardiovascular effects of metformin[J]. Cardiovascular Diabetology, 2019, 18(1): 22-31. DOI: 10.1000/d.\n[5] Brown E. Biomarkers of glycemic variability[J]. Diabetes Metrics, 2017, 3(4): 200-210. DOI: 10.1000/e.",
+      "citations": [
+        {
+          "citation_id": "c003.1",
+          "paragraph_id": "m003",
+          "raw": "[1]",
+          "status": "matched",
+          "targets": [
+            "r001"
+          ],
+          "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1]."
+        },
+        {
+          "citation_id": "c003.2",
+          "paragraph_id": "m003",
+          "raw": "[2,3]",
+          "status": "matched",
+          "targets": [
+            "r002",
+            "r003"
+          ],
+          "sentence": "Cardiovascular benefit remains uncertain in unselected patients [2,3]."
+        },
+        {
+          "citation_id": "c003.3",
+          "paragraph_id": "m003",
+          "raw": "[4]",
+          "status": "matched",
+          "targets": [
+            "r001"
+          ],
+          "sentence": "A duplicate database export is cited here to test merge behavior [4]."
+        },
+        {
+          "citation_id": "c005.1",
+          "paragraph_id": "m005",
+          "raw": "[2]",
+          "status": "matched",
+          "targets": [
+            "r002"
+          ],
+          "sentence": "We conducted a randomized controlled trial across 12 centers [2]."
+        },
+        {
+          "citation_id": "c005.2",
+          "paragraph_id": "m005",
+          "raw": "[1]",
+          "status": "matched",
+          "targets": [
+            "r001"
+          ],
+          "sentence": "The primary endpoint was the change in glycated hemoglobin [1]."
+        },
+        {
+          "citation_id": "c005.3",
+          "paragraph_id": "m005",
+          "raw": "[5,6]",
+          "status": "matched",
+          "targets": [
+            "r004"
+          ],
+          "sentence": "Preprint and published versions of the same study were both retrieved [5,6]."
+        },
+        {
+          "citation_id": "c007.1",
+          "paragraph_id": "m007",
+          "raw": "[1]",
+          "status": "matched",
+          "targets": [
+            "r001"
+          ],
+          "sentence": "9% [1]."
+        },
+        {
+          "citation_id": "c007.2",
+          "paragraph_id": "m007",
+          "raw": "[7]",
+          "status": "matched",
+          "targets": [
+            "r005"
+          ],
+          "sentence": "Biomarkers of glycemic variability were measured in a subset [7]."
+        },
+        {
+          "citation_id": "c007.3",
+          "paragraph_id": "m007",
+          "raw": "[3]",
+          "status": "matched",
+          "targets": [
+            "r003"
+          ],
+          "sentence": "Adverse events were similar between groups [3]."
+        },
+        {
+          "citation_id": "c009.1",
+          "paragraph_id": "m009",
+          "raw": "[5]",
+          "status": "matched",
+          "targets": [
+            "r004"
+          ],
+          "sentence": "These findings are consistent with prior work on cardiovascular effects [5]."
+        },
+        {
+          "citation_id": "c009.2",
+          "paragraph_id": "m009",
+          "raw": "[6]",
+          "status": "matched",
+          "targets": [
+            "r004"
+          ],
+          "sentence": "The published version provides the final effect estimate [6]."
+        },
+        {
+          "citation_id": "c009.3",
+          "paragraph_id": "m009",
+          "raw": "[4]",
+          "status": "matched",
+          "targets": [
+            "r001"
+          ],
+          "sentence": "The duplicate export should resolve to the same record [4]."
+        }
+      ],
+      "references": [
+        {
+          "key": "smith2020",
+          "type": "journal",
+          "note": "",
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+          "authors": [
+            {
+              "family": "Smith",
+              "given": "John",
+              "raw": "Smith, John"
+            },
+            {
+              "family": "Doe",
+              "given": "Anna",
+              "raw": "Doe, Anna"
+            }
+          ],
+          "year": 2020,
+          "journal": "Journal of Clinical Trials",
+          "volume": "12",
+          "issue": "3",
+          "pages": "145-152",
+          "doi": "10.1000/a",
+          "publisher": "",
+          "url": "",
+          "abstract": "",
+          "language": "",
+          "source_format": "bibtex",
+          "orig_index": 1,
+          "id": "r001",
+          "orig_indices": [
+            1,
+            4
+          ],
+          "merged_from": [
+            "smith2020",
+            "smith2020dup"
+          ],
+          "merge_reason": [
+            "doi_exact"
+          ],
+          "merged_years": [
+            2020
+          ],
+          "number": 1,
+          "gbt": "Smith J, Doe A. Metformin and cardiovascular outcomes in type 2 diabetes[J]. Journal of Clinical Trials, 2020, 12(3): 145-152. DOI: 10.1000/a.",
+          "apa": "Smith, J., & Doe, A. (2020). Metformin and cardiovascular outcomes in type 2 diabetes. Journal of Clinical Trials, 12(3), 145–152. https://doi.org/10.1000/a",
+          "bibtex": "@article{smith2020,\n  author = {Smith, John and Doe, Anna},\n  title = {Metformin and cardiovascular outcomes in type 2 diabetes},\n  year = {2020},\n  journal = {Journal of Clinical Trials},\n  volume = {12},\n  number = {3},\n  pages = {145-152},\n  doi = {10.1000/a},\n}",
+          "ris": "TY  - JOUR\nAU  - Smith, John\nAU  - Doe, Anna\nTI  - Metformin and cardiovascular outcomes in type 2 diabetes\nJO  - Journal of Clinical Trials\nPY  - 2020\nVL  - 12\nIS  - 3\nSP  - 145\nEP  - 152\nDO  - 10.1000/a\nER  -"
+        },
+        {
+          "key": "doe2019",
+          "type": "journal",
+          "note": "",
+          "title": "Exercise training and cardiovascular risk",
+          "authors": [
+            {
+              "family": "Doe",
+              "given": "Anna",
+              "raw": "Doe, Anna"
+            },
+            {
+              "family": "Roe",
+              "given": "Brian",
+              "raw": "Roe, Brian"
+            }
+          ],
+          "year": 2019,
+          "journal": "Cardiology Review",
+          "volume": "8",
+          "issue": "2",
+          "pages": "77-85",
+          "doi": "10.1000/b",
+          "publisher": "",
+          "url": "",
+          "abstract": "",
+          "language": "",
+          "source_format": "bibtex",
+          "orig_index": 2,
+          "id": "r002",
+          "orig_indices": [
+            2
+          ],
+          "merged_from": [
+            "doe2019"
+          ],
+          "merge_reason": [],
+          "merged_years": [
+            2019
+          ],
+          "number": 2,
+          "gbt": "Doe A, Roe B. Exercise training and cardiovascular risk[J]. Cardiology Review, 2019, 8(2): 77-85. DOI: 10.1000/b.",
+          "apa": "Doe, A., & Roe, B. (2019). Exercise training and cardiovascular risk. Cardiology Review, 8(2), 77–85. https://doi.org/10.1000/b",
+          "bibtex": "@article{doe2019,\n  author = {Doe, Anna and Roe, Brian},\n  title = {Exercise training and cardiovascular risk},\n  year = {2019},\n  journal = {Cardiology Review},\n  volume = {8},\n  number = {2},\n  pages = {77-85},\n  doi = {10.1000/b},\n}",
+          "ris": "TY  - JOUR\nAU  - Doe, Anna\nAU  - Roe, Brian\nTI  - Exercise training and cardiovascular risk\nJO  - Cardiology Review\nPY  - 2019\nVL  - 8\nIS  - 2\nSP  - 77\nEP  - 85\nDO  - 10.1000/b\nER  -"
+        },
+        {
+          "key": "roe2021",
+          "type": "journal",
+          "note": "",
+          "title": "Dietary patterns and glycemic control",
+          "authors": [
+            {
+              "family": "Roe",
+              "given": "Brian",
+              "raw": "Roe, Brian"
+            },
+            {
+              "family": "Lee",
+              "given": "Chen",
+              "raw": "Lee, Chen"
+            }
+          ],
+          "year": 2021,
+          "journal": "Nutrition Research",
+          "volume": "5",
+          "issue": "1",
+          "pages": "1-10",
+          "doi": "10.1000/c",
+          "publisher": "",
+          "url": "",
+          "abstract": "",
+          "language": "",
+          "source_format": "bibtex",
+          "orig_index": 3,
+          "id": "r003",
+          "orig_indices": [
+            3
+          ],
+          "merged_from": [
+            "roe2021"
+          ],
+          "merge_reason": [],
+          "merged_years": [
+            2021
+          ],
+          "number": 3,
+          "gbt": "Roe B, Lee C. Dietary patterns and glycemic control[J]. Nutrition Research, 2021, 5(1): 1-10. DOI: 10.1000/c.",
+          "apa": "Roe, B., & Lee, C. (2021). Dietary patterns and glycemic control. Nutrition Research, 5(1), 1–10. https://doi.org/10.1000/c",
+          "bibtex": "@article{roe2021,\n  author = {Roe, Brian and Lee, Chen},\n  title = {Dietary patterns and glycemic control},\n  year = {2021},\n  journal = {Nutrition Research},\n  volume = {5},\n  number = {1},\n  pages = {1-10},\n  doi = {10.1000/c},\n}",
+          "ris": "TY  - JOUR\nAU  - Roe, Brian\nAU  - Lee, Chen\nTI  - Dietary patterns and glycemic control\nJO  - Nutrition Research\nPY  - 2021\nVL  - 5\nIS  - 1\nSP  - 1\nEP  - 10\nDO  - 10.1000/c\nER  -"
+        },
+        {
+          "key": "lee2019",
+          "type": "journal",
+          "note": "",
+          "title": "Cardiovascular effects of metformin",
+          "authors": [
+            {
+              "family": "Lee",
+              "given": "Chen",
+              "raw": "Lee, Chen"
+            },
+            {
+              "family": "Smith",
+              "given": "John",
+              "raw": "Smith, John"
+            }
+          ],
+          "year": 2019,
+          "journal": "Cardiovascular Diabetology",
+          "volume": "18",
+          "issue": "1",
+          "pages": "22-31",
+          "doi": "10.1000/d",
+          "publisher": "",
+          "url": "",
+          "abstract": "",
+          "language": "",
+          "source_format": "bibtex",
+          "orig_index": 6,
+          "id": "r004",
+          "orig_indices": [
+            6,
+            5
+          ],
+          "merged_from": [
+            "lee2019",
+            "lee2018preprint"
+          ],
+          "merge_reason": [
+            "title_author_year"
+          ],
+          "merged_years": [
+            2018,
+            2019
+          ],
+          "number": 4,
+          "gbt": "Lee C, Smith J. Cardiovascular effects of metformin[J]. Cardiovascular Diabetology, 2019, 18(1): 22-31. DOI: 10.1000/d.",
+          "apa": "Lee, C., & Smith, J. (2019). Cardiovascular effects of metformin. Cardiovascular Diabetology, 18(1), 22–31. https://doi.org/10.1000/d",
+          "bibtex": "@article{lee2019,\n  author = {Lee, Chen and Smith, John},\n  title = {Cardiovascular effects of metformin},\n  year = {2019},\n  journal = {Cardiovascular Diabetology},\n  volume = {18},\n  number = {1},\n  pages = {22-31},\n  doi = {10.1000/d},\n}",
+          "ris": "TY  - JOUR\nAU  - Lee, Chen\nAU  - Smith, John\nTI  - Cardiovascular effects of metformin\nJO  - Cardiovascular Diabetology\nPY  - 2019\nVL  - 18\nIS  - 1\nSP  - 22\nEP  - 31\nDO  - 10.1000/d\nER  -"
+        },
+        {
+          "key": "brown2017",
+          "type": "journal",
+          "note": "",
+          "title": "Biomarkers of glycemic variability",
+          "authors": [
+            {
+              "family": "Brown",
+              "given": "Emily",
+              "raw": "Brown, Emily"
+            }
+          ],
+          "year": 2017,
+          "journal": "Diabetes Metrics",
+          "volume": "3",
+          "issue": "4",
+          "pages": "200-210",
+          "doi": "10.1000/e",
+          "publisher": "",
+          "url": "",
+          "abstract": "",
+          "language": "",
+          "source_format": "bibtex",
+          "orig_index": 7,
+          "id": "r005",
+          "orig_indices": [
+            7
+          ],
+          "merged_from": [
+            "brown2017"
+          ],
+          "merge_reason": [],
+          "merged_years": [
+            2017
+          ],
+          "number": 5,
+          "gbt": "Brown E. Biomarkers of glycemic variability[J]. Diabetes Metrics, 2017, 3(4): 200-210. DOI: 10.1000/e.",
+          "apa": "Brown, E. (2017). Biomarkers of glycemic variability. Diabetes Metrics, 3(4), 200–210. https://doi.org/10.1000/e",
+          "bibtex": "@article{brown2017,\n  author = {Brown, Emily},\n  title = {Biomarkers of glycemic variability},\n  year = {2017},\n  journal = {Diabetes Metrics},\n  volume = {3},\n  number = {4},\n  pages = {200-210},\n  doi = {10.1000/e},\n}",
+          "ris": "TY  - JOUR\nAU  - Brown, Emily\nTI  - Biomarkers of glycemic variability\nJO  - Diabetes Metrics\nPY  - 2017\nVL  - 3\nIS  - 4\nSP  - 200\nEP  - 210\nDO  - 10.1000/e\nER  -"
+        }
+      ],
+      "numbering": {
+        "style": "numeric",
+        "assigned": 5,
+        "max_number": 5,
+        "continuous": true,
+        "order": [
+          "r001",
+          "r002",
+          "r003",
+          "r004",
+          "r005"
+        ],
+        "old_to_new": {
+          "1": 1,
+          "4": 1,
+          "2": 2,
+          "3": 3,
+          "6": 4,
+          "5": 4,
+          "7": 5
+        },
+        "unresolved": [],
+        "records": [
+          {
+            "id": "r001",
+            "number": 1,
+            "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+          },
+          {
+            "id": "r002",
+            "number": 2,
+            "title": "Exercise training and cardiovascular risk"
+          },
+          {
+            "id": "r003",
+            "number": 3,
+            "title": "Dietary patterns and glycemic control"
+          },
+          {
+            "id": "r004",
+            "number": 4,
+            "title": "Cardiovascular effects of metformin"
+          },
+          {
+            "id": "r005",
+            "number": 5,
+            "title": "Biomarkers of glycemic variability"
+          }
+        ]
+      },
+      "duplicates": [
+        {
+          "canonical_id": "r001",
+          "members": [
+            "smith2020",
+            "smith2020dup"
+          ],
+          "reason": [
+            "doi_exact"
+          ],
+          "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+        },
+        {
+          "canonical_id": "r004",
+          "members": [
+            "lee2019",
+            "lee2018preprint"
+          ],
+          "reason": [
+            "title_author_year"
+          ],
+          "title": "Cardiovascular effects of metformin"
+        }
+      ],
+      "quality": {
+        "summary": {
+          "citations": 12,
+          "matched": 12,
+          "missing": 0,
+          "ambiguous": 0,
+          "references": 5,
+          "duplicates_merged": 2,
+          "numbering_continuous": true,
+          "metadata_completeness": 1.0,
+          "claim_support": 0.3333
+        },
+        "validation": {
+          "status": "success",
+          "citation_count": 12,
+          "matched": 12,
+          "missing_count": 0,
+          "ambiguous_count": 0,
+          "uncited_count": 1,
+          "record_count": 6,
+          "assigned_numbers": 5,
+          "numbering_continuous": true,
+          "rates": {
+            "citation_resolution": 1.0,
+            "numbering_integrity": 1.0,
+            "metadata_completeness": 1.0,
+            "claim_support": 0.3333
+          },
+          "errors": [],
+          "warnings": [
+            {
+              "citation_id": "c003.3",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "A duplicate database export is cited here to test merge behavior [4].",
+              "targets": [
+                "r001"
+              ]
+            },
+            {
+              "citation_id": "c005.1",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "We conducted a randomized controlled trial across 12 centers [2].",
+              "targets": [
+                "r002"
+              ]
+            },
+            {
+              "citation_id": "c005.2",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "The primary endpoint was the change in glycated hemoglobin [1].",
+              "targets": [
+                "r001"
+              ]
+            },
+            {
+              "citation_id": "c005.3",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "Preprint and published versions of the same study were both retrieved [5,6].",
+              "targets": [
+                "r004"
+              ]
+            },
+            {
+              "citation_id": "c007.1",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "9% [1].",
+              "targets": [
+                "r001"
+              ]
+            },
+            {
+              "citation_id": "c007.3",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "Adverse events were similar between groups [3].",
+              "targets": [
+                "r003"
+              ]
+            },
+            {
+              "citation_id": "c009.2",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "The published version provides the final effect estimate [6].",
+              "targets": [
+                "r004"
+              ]
+            },
+            {
+              "citation_id": "c009.3",
+              "warning": "weak_claim_match",
+              "score": 0.0,
+              "sentence": "The duplicate export should resolve to the same record [4].",
+              "targets": [
+                "r001"
+              ]
+            }
+          ],
+          "error_count": 0,
+          "warning_count": 8
+        }
+      },
+      "status": "success",
+      "uncertainty": [
+        {
+          "item": "uncited_records",
+          "detail": "1 library records not cited"
+        },
+        {
+          "item": "weak_claim_match",
+          "detail": "8 citations have low lexical overlap"
+        }
+      ]
+    },
+    "unmapped": []
+  },
+  "_note": "EXAMPLE ONLY: output on the synthetic manuscript examples/manuscript.md and library examples/library.txt. Not an official case, answer or score.",
+  "artifacts_note": "manuscript_cited.docx/.pdf and report_preview-*.png were generated locally but are omitted from this text-only Skill resource; the runtime output directory retains them."
+}

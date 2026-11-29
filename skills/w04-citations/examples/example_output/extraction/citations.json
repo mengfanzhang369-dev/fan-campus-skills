@@ -1,0 +1,184 @@
+[
+  {
+    "id": "c003.1",
+    "paragraph_id": "m003",
+    "section": "Introduction",
+    "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1].",
+    "raw": "[1]",
+    "kind": "numeric",
+    "numbers": [
+      1
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 67,
+    "end": 70
+  },
+  {
+    "id": "c003.2",
+    "paragraph_id": "m003",
+    "section": "Introduction",
+    "sentence": "Cardiovascular benefit remains uncertain in unselected patients [2,3].",
+    "raw": "[2,3]",
+    "kind": "numeric",
+    "numbers": [
+      2,
+      3
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 136,
+    "end": 141
+  },
+  {
+    "id": "c003.3",
+    "paragraph_id": "m003",
+    "section": "Introduction",
+    "sentence": "A duplicate database export is cited here to test merge behavior [4].",
+    "raw": "[4]",
+    "kind": "numeric",
+    "numbers": [
+      4
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 208,
+    "end": 211
+  },
+  {
+    "id": "c005.1",
+    "paragraph_id": "m005",
+    "section": "Methods",
+    "sentence": "We conducted a randomized controlled trial across 12 centers [2].",
+    "raw": "[2]",
+    "kind": "numeric",
+    "numbers": [
+      2
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 61,
+    "end": 64
+  },
+  {
+    "id": "c005.2",
+    "paragraph_id": "m005",
+    "section": "Methods",
+    "sentence": "The primary endpoint was the change in glycated hemoglobin [1].",
+    "raw": "[1]",
+    "kind": "numeric",
+    "numbers": [
+      1
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 125,
+    "end": 128
+  },
+  {
+    "id": "c005.3",
+    "paragraph_id": "m005",
+    "section": "Methods",
+    "sentence": "Preprint and published versions of the same study were both retrieved [5,6].",
+    "raw": "[5,6]",
+    "kind": "numeric",
+    "numbers": [
+      5,
+      6
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 200,
+    "end": 205
+  },
+  {
+    "id": "c007.1",
+    "paragraph_id": "m007",
+    "section": "Results",
+    "sentence": "9% [1].",
+    "raw": "[1]",
+    "kind": "numeric",
+    "numbers": [
+      1
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 46,
+    "end": 49
+  },
+  {
+    "id": "c007.2",
+    "paragraph_id": "m007",
+    "section": "Results",
+    "sentence": "Biomarkers of glycemic variability were measured in a subset [7].",
+    "raw": "[7]",
+    "kind": "numeric",
+    "numbers": [
+      7
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 112,
+    "end": 115
+  },
+  {
+    "id": "c007.3",
+    "paragraph_id": "m007",
+    "section": "Results",
+    "sentence": "Adverse events were similar between groups [3].",
+    "raw": "[3]",
+    "kind": "numeric",
+    "numbers": [
+      3
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 160,
+    "end": 163
+  },
+  {
+    "id": "c009.1",
+    "paragraph_id": "m009",
+    "section": "Discussion",
+    "sentence": "These findings are consistent with prior work on cardiovascular effects [5].",
+    "raw": "[5]",
+    "kind": "numeric",
+    "numbers": [
+      5
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 72,
+    "end": 75
+  },
+  {
+    "id": "c009.2",
+    "paragraph_id": "m009",
+    "section": "Discussion",
+    "sentence": "The published version provides the final effect estimate [6].",
+    "raw": "[6]",
+    "kind": "numeric",
+    "numbers": [
+      6
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 134,
+    "end": 137
+  },
+  {
+    "id": "c009.3",
+    "paragraph_id": "m009",
+    "section": "Discussion",
+    "sentence": "The duplicate export should resolve to the same record [4].",
+    "raw": "[4]",
+    "kind": "numeric",
+    "numbers": [
+      4
+    ],
+    "keys": [],
+    "author_year": [],
+    "start": 194,
+    "end": 197
+  }
+]

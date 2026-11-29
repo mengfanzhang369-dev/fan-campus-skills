@@ -1,0 +1,289 @@
+{
+  "source": "examples/library.txt",
+  "format": "txt",
+  "records": [
+    {
+      "key": "smith2020",
+      "type": "journal",
+      "note": "",
+      "title": "Metformin and cardiovascular outcomes in type 2 diabetes",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "John",
+          "raw": "Smith, John"
+        },
+        {
+          "family": "Doe",
+          "given": "Anna",
+          "raw": "Doe, Anna"
+        }
+      ],
+      "year": 2020,
+      "journal": "Journal of Clinical Trials",
+      "volume": "12",
+      "issue": "3",
+      "pages": "145-152",
+      "doi": "10.1000/a",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 1,
+      "id": "r001",
+      "orig_indices": [
+        1,
+        4
+      ],
+      "merged_from": [
+        "smith2020",
+        "smith2020dup"
+      ],
+      "merge_reason": [
+        "doi_exact"
+      ],
+      "merged_years": [
+        2020
+      ]
+    },
+    {
+      "key": "doe2019",
+      "type": "journal",
+      "note": "",
+      "title": "Exercise training and cardiovascular risk",
+      "authors": [
+        {
+          "family": "Doe",
+          "given": "Anna",
+          "raw": "Doe, Anna"
+        },
+        {
+          "family": "Roe",
+          "given": "Brian",
+          "raw": "Roe, Brian"
+        }
+      ],
+      "year": 2019,
+      "journal": "Cardiology Review",
+      "volume": "8",
+      "issue": "2",
+      "pages": "77-85",
+      "doi": "10.1000/b",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 2,
+      "id": "r002",
+      "orig_indices": [
+        2
+      ],
+      "merged_from": [
+        "doe2019"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2019
+      ]
+    },
+    {
+      "key": "roe2021",
+      "type": "journal",
+      "note": "",
+      "title": "Dietary patterns and glycemic control",
+      "authors": [
+        {
+          "family": "Roe",
+          "given": "Brian",
+          "raw": "Roe, Brian"
+        },
+        {
+          "family": "Lee",
+          "given": "Chen",
+          "raw": "Lee, Chen"
+        }
+      ],
+      "year": 2021,
+      "journal": "Nutrition Research",
+      "volume": "5",
+      "issue": "1",
+      "pages": "1-10",
+      "doi": "10.1000/c",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 3,
+      "id": "r003",
+      "orig_indices": [
+        3
+      ],
+      "merged_from": [
+        "roe2021"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2021
+      ]
+    },
+    {
+      "key": "lee2019",
+      "type": "journal",
+      "note": "",
+      "title": "Cardiovascular effects of metformin",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "Chen",
+          "raw": "Lee, Chen"
+        },
+        {
+          "family": "Smith",
+          "given": "John",
+          "raw": "Smith, John"
+        }
+      ],
+      "year": 2019,
+      "journal": "Cardiovascular Diabetology",
+      "volume": "18",
+      "issue": "1",
+      "pages": "22-31",
+      "doi": "10.1000/d",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 6,
+      "id": "r004",
+      "orig_indices": [
+        6,
+        5
+      ],
+      "merged_from": [
+        "lee2019",
+        "lee2018preprint"
+      ],
+      "merge_reason": [
+        "title_author_year"
+      ],
+      "merged_years": [
+        2018,
+        2019
+      ]
+    },
+    {
+      "key": "brown2017",
+      "type": "journal",
+      "note": "",
+      "title": "Biomarkers of glycemic variability",
+      "authors": [
+        {
+          "family": "Brown",
+          "given": "Emily",
+          "raw": "Brown, Emily"
+        }
+      ],
+      "year": 2017,
+      "journal": "Diabetes Metrics",
+      "volume": "3",
+      "issue": "4",
+      "pages": "200-210",
+      "doi": "10.1000/e",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 7,
+      "id": "r005",
+      "orig_indices": [
+        7
+      ],
+      "merged_from": [
+        "brown2017"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2017
+      ]
+    },
+    {
+      "key": "young2016",
+      "type": "journal",
+      "note": "",
+      "title": "Adherence to metformin therapy",
+      "authors": [
+        {
+          "family": "Young",
+          "given": "David",
+          "raw": "Young, David"
+        }
+      ],
+      "year": 2016,
+      "journal": "Patient Care",
+      "volume": "2",
+      "issue": "2",
+      "pages": "50-58",
+      "doi": "10.1000/f",
+      "publisher": "",
+      "url": "",
+      "abstract": "",
+      "language": "",
+      "source_format": "bibtex",
+      "orig_index": 8,
+      "id": "r006",
+      "orig_indices": [
+        8
+      ],
+      "merged_from": [
+        "young2016"
+      ],
+      "merge_reason": [],
+      "merged_years": [
+        2016
+      ]
+    }
+  ],
+  "raw_count": 8,
+  "index_map": {
+    "1": "r001",
+    "4": "r001",
+    "2": "r002",
+    "3": "r003",
+    "6": "r004",
+    "5": "r004",
+    "7": "r005",
+    "8": "r006"
+  },
+  "clusters": [
+    {
+      "canonical_id": "r001",
+      "members": [
+        "smith2020",
+        "smith2020dup"
+      ],
+      "reason": [
+        "doi_exact"
+      ],
+      "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+    },
+    {
+      "canonical_id": "r004",
+      "members": [
+        "lee2019",
+        "lee2018preprint"
+      ],
+      "reason": [
+        "title_author_year"
+      ],
+      "title": "Cardiovascular effects of metformin"
+    }
+  ],
+  "input_count": 8,
+  "canonical_count": 6,
+  "duplicate_count": 2
+}

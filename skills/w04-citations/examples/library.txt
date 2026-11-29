@@ -1,0 +1,84 @@
+@article{smith2020,
+  author = {Smith, John and Doe, Anna},
+  title = {Metformin and cardiovascular outcomes in type 2 diabetes},
+  journal = {Journal of Clinical Trials},
+  year = {2020},
+  volume = {12},
+  number = {3},
+  pages = {145--152},
+  doi = {10.1000/a}
+}
+
+@article{doe2019,
+  author = {Doe, Anna and Roe, Brian},
+  title = {Exercise training and cardiovascular risk},
+  journal = {Cardiology Review},
+  year = {2019},
+  volume = {8},
+  number = {2},
+  pages = {77--85},
+  doi = {10.1000/b}
+}
+
+@article{roe2021,
+  author = {Roe, Brian and Lee, Chen},
+  title = {Dietary patterns and glycemic control},
+  journal = {Nutrition Research},
+  year = {2021},
+  volume = {5},
+  number = {1},
+  pages = {1--10},
+  doi = {10.1000/c}
+}
+
+@article{smith2020dup,
+  author = {Smith, John and Doe, Anna},
+  title = {Metformin and cardiovascular outcomes in type 2 diabetes},
+  journal = {Journal of Clinical Trials},
+  year = {2020},
+  volume = {12},
+  number = {3},
+  pages = {145--152},
+  doi = {10.1000/a}
+}
+
+@misc{lee2018preprint,
+  author = {Lee, Chen and Smith, John},
+  title = {Cardiovascular effects of metformin},
+  year = {2018},
+  doi = {10.1101/2018.001},
+  note = {Preprint}
+}
+
+@article{lee2019,
+  author = {Lee, Chen and Smith, John},
+  title = {Cardiovascular effects of metformin},
+  journal = {Cardiovascular Diabetology},
+  year = {2019},
+  volume = {18},
+  number = {1},
+  pages = {22--31},
+  doi = {10.1000/d}
+}
+
+@article{brown2017,
+  author = {Brown, Emily},
+  title = {Biomarkers of glycemic variability},
+  journal = {Diabetes Metrics},
+  year = {2017},
+  volume = {3},
+  number = {4},
+  pages = {200--210},
+  doi = {10.1000/e}
+}
+
+@article{young2016,
+  author = {Young, David},
+  title = {Adherence to metformin therapy},
+  journal = {Patient Care},
+  year = {2016},
+  volume = {2},
+  number = {2},
+  pages = {50--58},
+  doi = {10.1000/f}
+}

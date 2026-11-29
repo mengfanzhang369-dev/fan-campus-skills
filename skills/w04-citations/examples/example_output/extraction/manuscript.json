@@ -1,0 +1,81 @@
+[
+  {
+    "id": "m001",
+    "section": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+    "text": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+    "is_heading": true,
+    "citation_ids": []
+  },
+  {
+    "id": "m002",
+    "section": "Introduction",
+    "text": "Introduction",
+    "is_heading": true,
+    "citation_ids": []
+  },
+  {
+    "id": "m003",
+    "section": "Introduction",
+    "text": "Metformin is recommended as first-line therapy for type 2 diabetes [1]. Cardiovascular benefit remains uncertain in unselected patients [2,3]. A duplicate database export is cited here to test merge behavior [4].",
+    "is_heading": false,
+    "citation_ids": [
+      "c003.1",
+      "c003.2",
+      "c003.3"
+    ]
+  },
+  {
+    "id": "m004",
+    "section": "Methods",
+    "text": "Methods",
+    "is_heading": true,
+    "citation_ids": []
+  },
+  {
+    "id": "m005",
+    "section": "Methods",
+    "text": "We conducted a randomized controlled trial across 12 centers [2]. The primary endpoint was the change in glycated hemoglobin [1]. Preprint and published versions of the same study were both retrieved [5,6].",
+    "is_heading": false,
+    "citation_ids": [
+      "c005.1",
+      "c005.2",
+      "c005.3"
+    ]
+  },
+  {
+    "id": "m006",
+    "section": "Results",
+    "text": "Results",
+    "is_heading": true,
+    "citation_ids": []
+  },
+  {
+    "id": "m007",
+    "section": "Results",
+    "text": "Metformin reduced glycated hemoglobin by 0.9% [1]. Biomarkers of glycemic variability were measured in a subset [7]. Adverse events were similar between groups [3].",
+    "is_heading": false,
+    "citation_ids": [
+      "c007.1",
+      "c007.2",
+      "c007.3"
+    ]
+  },
+  {
+    "id": "m008",
+    "section": "Discussion",
+    "text": "Discussion",
+    "is_heading": true,
+    "citation_ids": []
+  },
+  {
+    "id": "m009",
+    "section": "Discussion",
+    "text": "These findings are consistent with prior work on cardiovascular effects [5]. The published version provides the final effect estimate [6]. The duplicate export should resolve to the same record [4].",
+    "is_heading": false,
+    "citation_ids": [
+      "c009.1",
+      "c009.2",
+      "c009.3"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+WARN  {"citation_id": "c003.3", "warning": "weak_claim_match", "score": 0.0, "sentence": "A duplicate database export is cited here to test merge behavior [4].", "targets": ["r001"]}
+WARN  {"citation_id": "c005.1", "warning": "weak_claim_match", "score": 0.0, "sentence": "We conducted a randomized controlled trial across 12 centers [2].", "targets": ["r002"]}
+WARN  {"citation_id": "c005.2", "warning": "weak_claim_match", "score": 0.0, "sentence": "The primary endpoint was the change in glycated hemoglobin [1].", "targets": ["r001"]}
+WARN  {"citation_id": "c005.3", "warning": "weak_claim_match", "score": 0.0, "sentence": "Preprint and published versions of the same study were both retrieved [5,6].", "targets": ["r004"]}
+WARN  {"citation_id": "c007.1", "warning": "weak_claim_match", "score": 0.0, "sentence": "9% [1].", "targets": ["r001"]}
+WARN  {"citation_id": "c007.3", "warning": "weak_claim_match", "score": 0.0, "sentence": "Adverse events were similar between groups [3].", "targets": ["r003"]}
+WARN  {"citation_id": "c009.2", "warning": "weak_claim_match", "score": 0.0, "sentence": "The published version provides the final effect estimate [6].", "targets": ["r004"]}
+WARN  {"citation_id": "c009.3", "warning": "weak_claim_match", "score": 0.0, "sentence": "The duplicate export should resolve to the same record [4].", "targets": ["r001"]}
+MERGE {"canonical_id": "r001", "members": ["smith2020", "smith2020dup"], "reason": ["doi_exact"], "title": "Metformin and cardiovascular outcomes in type 2 diabetes"}
+MERGE {"canonical_id": "r004", "members": ["lee2019", "lee2018preprint"], "reason": ["title_author_year"], "title": "Cardiovascular effects of metformin"}

@@ -1,0 +1,8 @@
+# Duplicate merge report
+
+input records: 8
+canonical records: 6
+merged duplicates: 2
+
+- r001: ['doi_exact'] | smith2020, smith2020dup | Metformin and cardiovascular outcomes in type 2 diabetes
+- r004: ['title_author_year'] | lee2019, lee2018preprint | Cardiovascular effects of metformin

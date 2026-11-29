@@ -1,0 +1,50 @@
+{
+  "style": "numeric",
+  "assigned": 5,
+  "max_number": 5,
+  "continuous": true,
+  "order": [
+    "r001",
+    "r002",
+    "r003",
+    "r004",
+    "r005"
+  ],
+  "old_to_new": {
+    "1": 1,
+    "4": 1,
+    "2": 2,
+    "3": 3,
+    "6": 4,
+    "5": 4,
+    "7": 5
+  },
+  "unresolved": [],
+  "records": [
+    {
+      "id": "r001",
+      "number": 1,
+      "title": "Metformin and cardiovascular outcomes in type 2 diabetes"
+    },
+    {
+      "id": "r002",
+      "number": 2,
+      "title": "Exercise training and cardiovascular risk"
+    },
+    {
+      "id": "r003",
+      "number": 3,
+      "title": "Dietary patterns and glycemic control"
+    },
+    {
+      "id": "r004",
+      "number": 4,
+      "title": "Cardiovascular effects of metformin"
+    },
+    {
+      "id": "r005",
+      "number": 5,
+      "title": "Biomarkers of glycemic variability"
+    }
+  ]
+}

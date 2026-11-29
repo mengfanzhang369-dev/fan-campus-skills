@@ -1,53 +1,214 @@
 ---
-name: citation-and-reference-management
-description: Manage citations and reference lists in an academic manuscript. Use this skill when the task is to insert/position citations, renumber after edits, deduplicate references across variants, convert between BibTeX/RIS/EndNote/CNKI and target styles (GB/T 7714, APA), or verify that each citation matches the claim it supports.
+name: citation-integrity-manager
+description: Manage references and in-text citations in a manuscript: extract citation markers, parse BibTeX/RIS/JSON libraries, merge duplicate records with explicit criteria, resolve citations to records, renumber numeric citations by first appearance, reformat to GB/T 7714-2015 or APA 7, and report unresolved citations, metadata gaps and claim-level overlap. Use when a case supplies a manuscript plus a bibliography and asks for citation insertion, numbering, deduplication, format conversion or source verification.
 ---
 
-# 参考文献与引用管理 Skill
+# Citation integrity manager
 
-目标：让引用"挂得对、编得顺、收得净、对得上"，正文编号与文末列表始终一致且可逐条核验。
+Turn a manuscript and a bibliography into a **synchronized, auditable citation
+set**: every marker maps to a record, numbering follows first appearance,
+duplicates are merged with a stated reason, and the reference list is formatted
+without inventing missing fields.
 
-## 一、读输入，定边界
+The Skill targets the four failure modes named in the task:
 
-1. 读取 `/input/case.json`（稿件、文献库、目标格式规范、`output_contract` 字段）和 `task.md`。
-2. 明确引用制式：顺序编码制 / 著者—出版年制 / 脚注；目标规范（GB/T 7714—2015 / APA 指定版本等）。
+1. **挂得对** — a marker must resolve to a real record; unresolved markers are
+   reported, not silently kept.
+2. **编得顺** — after insertion/deletion/merge, numbers are reassigned by first
+   appearance and the reference list is rebuilt in the same order.
+3. **收得净** — DOI, title+year, author+year and preprint/published duplicates
+   are clustered with an explicit merge reason.
+4. **对得上** — every citation keeps its sentence and target record; metadata
+   gaps, invalid DOIs and weak lexical claim overlap are listed for review.
 
-## 二、引用插入与定位（挂得对）
+## When to use
 
-1. 识别稿件中**真正需要来源支撑的论断句**，把引用插到那一句（或紧邻处），不是整段末尾或图表注附近。
-2. 处理一句多引、多句一引，选择合适的引用形式与位置。
+Use for: 引用插入与定位、编号更新、文献去重、BibTeX/RIS/EndNote/CNKI 转换、
+GB/T 7714—2015 或 APA 格式、正文—参考文献一致性、来源核验。
 
-## 三、编号更新与交叉引用（编得顺）
+Do not use for: writing a literature review from scratch without a manuscript or
+library; OCR of a scanned reference list (report the limitation instead).
 
-1. 插入、删除、调序、合并章节后**重排编号**，同步正文标记、文末列表序号、图表注与附录引用。
-2. 保证编号连续、上标/括号样式统一、交叉引用正确。
+## Inputs
 
-## 四、文献去重与归并（收得净）
+| input | requirement |
+| --- | --- |
+| `/input/case.json` | `case_id`; optional `manuscript`, `bibliography`, `citation_style`, `target_style`, metadata |
+| manuscript | `.docx`, `.md`, `.tex`, `.txt`, `.pdf`; paragraphs and in-text markers |
+| bibliography | `.bib`, `.ris`, `.json`, or `.txt` containing BibTeX/RIS |
+| optional | `output_contract` field names |
 
-1. 同一文献以中英文题名、预印本与正式版、期刊与会议版、不同数据库导出等形式重复出现时，**合并成一条**并给出合并判据。
-2. 避免误合并同名作者的不同文献；无法确定时保留为独立条目并标注。
+Citation styles: `numeric` (`[1]`, `[2,3]`, `[4-6]`, `\cite{key}`) and
+`author_year` (`(Smith, 2020)`, `(Doe, 2019; Roe, 2021)`).
 
-## 五、格式转换与字段补齐（编得全）
+## Outputs (under `/app/output`)
 
-1. 在 BibTeX / RIS / EndNote / CNKI 导出与目标规范之间转换。
-2. 保留 DOI、卷期页、文献类型标识等关键字段，处理中英文混排与标点差异。
+| file | content |
+| --- | --- |
+| `result.json` | contract fields, status, evidence, uncertainty, artifacts |
+| `manuscript_cited.md` | renumbered manuscript + synchronized reference list |
+| `manuscript_renumbered.md` / `.json` | renumbered text and paragraph ids |
+| `references.json` | canonical records with number, GB/T, APA, BibTeX, RIS |
+| `reference_list.txt` / `_gbt.txt` / `_apa.txt` | formatted reference lists |
+| `references_bib.txt` / `references_ris.txt` | exportable BibTeX/RIS text |
+| `citation_map.txt` | marker → paragraph → target → status → sentence |
+| `dedupe_report.txt` | duplicate clusters and merge reasons |
+| `issues.txt` | errors, warnings, merge records |
+| `report.md` | QA summary |
+| `manuscript_cited.docx` + `.pdf` + `report_preview-*.png` | editable manuscript with real preview |
+| `extraction/` | paragraphs, citation markers, extraction summary |
 
-## 六、来源核验与一致性（对得上）
+All Skill resources are `.md`, `.txt`, `.json` or `.py`; no `.tsv`.
 
-1. 通过 DOI、数据库检索或原文比对核验条目真实性，检出编造条目与元数据错配。
-2. 逐句判定正文论断与所引文献主题/结论是否对应，证据不足的句子显式标记。
+## Workflow
 
-## 七、结构化输出（result.json）
+### 1. Extract paragraphs and citation markers
 
-写入 `/app/output/result.json`：覆盖 `output_contract` 全部字段 + `case_id`；含 `status`、修订后的正文+文献列表、去重/合并记录、核验清单（每条文献真实性与对应关系）、`uncertainties`、`change_log`。
+```bash
+python3 scripts/extract.py --case /input/case.json --out /app/output
+```
 
-## 八、自检清单
+Read `extraction/extraction.json`. Paragraph ids are `m001`, `m002`, ...
+Citations get ids `c001.1`, ... with `paragraph_id`, `sentence`, `raw`, `kind`,
+numbers/keys/author-year, and character offsets.
 
-- 引用是否插到正确论断位置？
-- 增删调序后编号是否连续、交叉引用是否同步？
-- 重复文献是否合并且说明依据？
-- 每条文献是否真实、元数据准确、与论断对应？
+If `status: failed`, report the missing file; do not invent a manuscript.
 
-## 九、最小调用示例（示例，非正式答案）
+### 2. Parse and deduplicate the library
 
-输入稿件 + 文献库 → 输出：插入引用后的正文、重排后的文末列表（含去重记录）、逐条核验清单。
+```bash
+python3 scripts/bib.py --library /input/library.bib --out /app/output
+```
+
+`library.json` contains canonical records, `index_map` (old record number →
+canonical id), duplicate clusters and reasons. Merge criteria, in order:
+
+- same normalized DOI → `doi_exact`;
+- same normalized title and year → `title_year_exact`;
+- title similarity ≥ 0.90, same first-author surname, year within 2 →
+  `title_author_year`;
+- title similarity ≥ 0.85, same surname, at least one record is a preprint →
+  `preprint_published`.
+
+Do **not** merge records only because they share an author or a year. A
+Chinese/English title pair is not merged on translation alone; require a DOI or
+another identifier. When in doubt, leave separate and add a review note.
+
+### 3. Resolve citations
+
+```bash
+python3 scripts/match.py --extraction /app/output/extraction \
+  --library /app/output/library.json --out /app/output
+```
+
+- Numeric markers use the original library index (`index_map`), so a duplicate
+  export still points to the same canonical record.
+- `\cite{key}` matches the BibTeX key or a merged member key.
+- Author-year matches first-author surname and year; if several candidates
+  remain, sentence/title overlap may disambiguate, otherwise `ambiguous`.
+
+`match.json` lists `matched`, `missing`, `ambiguous`, `uncited` and per-marker
+evidence.
+
+### 4. Renumber and rebuild the manuscript
+
+```bash
+python3 scripts/renumber.py --extraction /app/output/extraction \
+  --match /app/output/match.json --library /app/output/library.json \
+  --out /app/output --style numeric
+```
+
+Numbers are assigned by **first appearance** in the manuscript. A merged
+duplicate keeps the number of its first occurrence. `[4]` and `[6]` that resolve
+to the same record both become the same new number. The reference list contains
+only cited canonical records, in the new numeric order.
+
+For `author_year`, markers are left unchanged and the reference list is sorted
+by first author and year; no numbers are printed.
+
+### 5. Format reference lists
+
+```bash
+python3 scripts/format_refs.py --library /app/output/library.json \
+  --renumber /app/output/renumber.json --out /app/output --style gbt
+```
+
+Supported: GB/T 7714—2015 (`gbt`) and APA 7 (`apa`), plus BibTeX/RIS text.
+Missing title/author/year/journal is rendered as a visible placeholder and
+flagged; never fabricate it.
+
+### 6. Validate
+
+```bash
+python3 scripts/validate.py --extraction /app/output/extraction \
+  --library /app/output/library.json --match /app/output/match.json \
+  --renumber /app/output/renumber.json --out /app/output
+```
+
+`validation_report.json` reports:
+
+- `citation_resolution`: matched / all markers;
+- `numbering_integrity`: 1.0 only if numbers are continuous 1..N;
+- `metadata_completeness`: required fields present;
+- `claim_support`: lexical overlap between the citing sentence and target
+  title/abstract (a review heuristic, not a truth judgment).
+
+Hard errors: unresolved/ambiguous citations, invalid DOI syntax, non-continuous
+numbering. Warnings: missing metadata, uncited records, weak claim overlap.
+
+### 7. Export
+
+```bash
+python3 scripts/export.py --case /input/case.json \
+  --extraction /app/output/extraction --library /app/output/library.json \
+  --match /app/output/match.json --renumber /app/output/renumber.json \
+  --validation /app/output/validation_report.json --out /app/output
+```
+
+Or run the whole pipeline:
+
+```bash
+python3 scripts/run_case.py --case /input/case.json --out /app/output \
+  --style numeric --target-style gbt
+```
+
+`run_case.py` also accepts `--manuscript` and `--library` when the case paths are
+ambiguous, and falls back to a numbered reference list embedded in the
+manuscript.
+
+## Status and uncertainty
+
+| status | meaning |
+| --- | --- |
+| `success` | all markers resolved, numbering continuous, metadata completeness ≥ 0.95, no hard errors |
+| `partial` | missing/ambiguous citations, invalid DOI, incomplete metadata, or no library |
+| `failed` | no manuscript, unreadable file, or no paragraphs |
+
+`uncertainty` must list unresolved citations, ambiguous matches, uncited records,
+metadata gaps, missing case metadata and weak claim-overlap cases. Never claim a
+DOI exists just because its syntax is valid.
+
+## Minimal example
+
+```bash
+python3 scripts/run_case.py --case examples/case.json --out /tmp/cite-demo \
+  --manuscript examples/manuscript.md --library examples/library.txt
+```
+
+Expected: 8 input records → 6 canonical, 2 duplicate clusters; 12 citation
+markers all resolved; 5 cited references, continuous numbering 1–5; `[4]` and
+`[6]` collapse to the same record. This is a **synthetic example**, not an
+official case result.
+
+## Limits
+
+- Deduplication is heuristic; title similarity can miss translated titles and
+  can over-merge very short titles. Review `dedupe_report.txt`.
+- DOI syntax is checked, not existence; external lookup is outside the
+  deterministic scripts.
+- Claim support uses lexical overlap only; semantic entailment needs a human or
+  a separate model judge.
+- Scanned reference lists and image-only tables have no text layer and are
+  reported, not guessed.
+- The Skill does not rewrite the scientific content; it manages citations,
+  numbering, metadata and format.

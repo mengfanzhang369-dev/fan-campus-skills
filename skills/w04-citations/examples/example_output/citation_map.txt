@@ -1,0 +1,13 @@
+citation_id	paragraph	raw	status	targets	sentence
+c003.1	m003	[1]	matched	r001	Metformin is recommended as first-line therapy for type 2 diabetes [1].
+c003.2	m003	[2,3]	matched	r002,r003	Cardiovascular benefit remains uncertain in unselected patients [2,3].
+c003.3	m003	[4]	matched	r001	A duplicate database export is cited here to test merge behavior [4].
+c005.1	m005	[2]	matched	r002	We conducted a randomized controlled trial across 12 centers [2].
+c005.2	m005	[1]	matched	r001	The primary endpoint was the change in glycated hemoglobin [1].
+c005.3	m005	[5,6]	matched	r004	Preprint and published versions of the same study were both retrieved [5,6].
+c007.1	m007	[1]	matched	r001	9% [1].
+c007.2	m007	[7]	matched	r005	Biomarkers of glycemic variability were measured in a subset [7].
+c007.3	m007	[3]	matched	r003	Adverse events were similar between groups [3].
+c009.1	m009	[5]	matched	r004	These findings are consistent with prior work on cardiovascular effects [5].
+c009.2	m009	[6]	matched	r004	The published version provides the final effect estimate [6].
+c009.3	m009	[4]	matched	r001	The duplicate export should resolve to the same record [4].

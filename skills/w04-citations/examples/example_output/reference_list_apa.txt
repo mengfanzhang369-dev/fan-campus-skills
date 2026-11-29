@@ -1,0 +1,5 @@
+Smith, J., & Doe, A. (2020). Metformin and cardiovascular outcomes in type 2 diabetes. Journal of Clinical Trials, 12(3), 145–152. https://doi.org/10.1000/a
+Doe, A., & Roe, B. (2019). Exercise training and cardiovascular risk. Cardiology Review, 8(2), 77–85. https://doi.org/10.1000/b
+Roe, B., & Lee, C. (2021). Dietary patterns and glycemic control. Nutrition Research, 5(1), 1–10. https://doi.org/10.1000/c
+Lee, C., & Smith, J. (2019). Cardiovascular effects of metformin. Cardiovascular Diabetology, 18(1), 22–31. https://doi.org/10.1000/d
+Brown, E. (2017). Biomarkers of glycemic variability. Diabetes Metrics, 3(4), 200–210. https://doi.org/10.1000/e

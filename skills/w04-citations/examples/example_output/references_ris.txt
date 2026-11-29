@@ -1,0 +1,63 @@
+TY  - JOUR
+AU  - Smith, John
+AU  - Doe, Anna
+TI  - Metformin and cardiovascular outcomes in type 2 diabetes
+JO  - Journal of Clinical Trials
+PY  - 2020
+VL  - 12
+IS  - 3
+SP  - 145
+EP  - 152
+DO  - 10.1000/a
+ER  -
+
+TY  - JOUR
+AU  - Doe, Anna
+AU  - Roe, Brian
+TI  - Exercise training and cardiovascular risk
+JO  - Cardiology Review
+PY  - 2019
+VL  - 8
+IS  - 2
+SP  - 77
+EP  - 85
+DO  - 10.1000/b
+ER  -
+
+TY  - JOUR
+AU  - Roe, Brian
+AU  - Lee, Chen
+TI  - Dietary patterns and glycemic control
+JO  - Nutrition Research
+PY  - 2021
+VL  - 5
+IS  - 1
+SP  - 1
+EP  - 10
+DO  - 10.1000/c
+ER  -
+
+TY  - JOUR
+AU  - Lee, Chen
+AU  - Smith, John
+TI  - Cardiovascular effects of metformin
+JO  - Cardiovascular Diabetology
+PY  - 2019
+VL  - 18
+IS  - 1
+SP  - 22
+EP  - 31
+DO  - 10.1000/d
+ER  -
+
+TY  - JOUR
+AU  - Brown, Emily
+TI  - Biomarkers of glycemic variability
+JO  - Diabetes Metrics
+PY  - 2017
+VL  - 3
+IS  - 4
+SP  - 200
+EP  - 210
+DO  - 10.1000/e
+ER  -
