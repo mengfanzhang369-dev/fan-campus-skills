@@ -1,0 +1,144 @@
+{
+  "case_id": "latex-good",
+  "status": "success",
+  "schema_version": "1.0",
+  "paper": {
+    "title": "A LaTeX Compilation Test",
+    "authors": [
+      "Test Author"
+    ],
+    "year": null,
+    "doi": null,
+    "venue": null,
+    "metadata_source": "case_json"
+  },
+  "main_tex": "main.tex",
+  "compiled_pdf": "paper.pdf",
+  "previews": [
+    "preview-1.png"
+  ],
+  "build": {
+    "engine": "pdflatex",
+    "commands": [
+      "pdflatex main.tex",
+      "bibtex",
+      "pdflatex main.tex",
+      "pdflatex main.tex"
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "command": "pdflatex main.tex",
+        "exit": 0
+      },
+      {
+        "round": "bibtex",
+        "command": "bibtex",
+        "exit": 0
+      },
+      {
+        "round": 2,
+        "command": "pdflatex main.tex",
+        "exit": 0
+      },
+      {
+        "round": 3,
+        "command": "pdflatex main.tex",
+        "exit": 0
+      }
+    ],
+    "pdf_exists": true,
+    "pages": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "changes": [],
+  "sources": {
+    "citations": [
+      "smith2020"
+    ],
+    "references": [
+      "eq:x"
+    ],
+    "labels": [
+      "eq:x"
+    ],
+    "bibliography": [
+      "refs"
+    ],
+    "files": {
+      "refs.bib": "a439c492404edbd5",
+      "main.tex": "c111fdf6ef838843"
+    }
+  },
+  "uncertainty": [],
+  "artifacts": {
+    "tex": "main.tex",
+    "zip": "latex_project.zip",
+    "pdf": "paper.pdf",
+    "previews": [
+      "preview-1.png"
+    ],
+    "build_info": "build_info.json",
+    "reproduce": "reproduce.txt",
+    "changes": "changes.txt",
+    "sources": "sources.json"
+  },
+  "runtime": {
+    "generated_at": "2026-11-29T12:38:57.745616+00:00",
+    "model_calls": 0
+  },
+  "output_contract": {
+    "declared": {
+      "case_id": "id",
+      "tex": "源码",
+      "pdf": "编译产物",
+      "build": "编译记录",
+      "status": "运行状态",
+      "errors": "诊断"
+    },
+    "filled": {
+      "case_id": "latex-good",
+      "tex": "main.tex",
+      "pdf": "paper.pdf",
+      "build": {
+        "engine": "pdflatex",
+        "commands": [
+          "pdflatex main.tex",
+          "bibtex",
+          "pdflatex main.tex",
+          "pdflatex main.tex"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "command": "pdflatex main.tex",
+            "exit": 0
+          },
+          {
+            "round": "bibtex",
+            "command": "bibtex",
+            "exit": 0
+          },
+          {
+            "round": 2,
+            "command": "pdflatex main.tex",
+            "exit": 0
+          },
+          {
+            "round": 3,
+            "command": "pdflatex main.tex",
+            "exit": 0
+          }
+        ],
+        "pdf_exists": true,
+        "pages": 1
+      },
+      "status": "success",
+      "errors": []
+    },
+    "unmapped": []
+  },
+  "_note": "EXAMPLE ONLY: synthetic LaTeX project output. Not an official case, answer or score.",
+  "artifacts_note": "compiled PDF, preview PNGs and latex_project.zip were generated locally but omitted from this text-only Skill resource; the runtime output directory retains them."
+}

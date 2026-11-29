@@ -1,0 +1,30 @@
+# LaTeX build · main.tex
+
+engine: pdflatex
+jobname: main
+pdf: yes (1 pages)
+rounds: 4 · errors: 0 · warnings: 0
+
+## Errors
+
+none
+
+## Missing files
+
+none
+
+## Undefined references
+
+none
+
+## Undefined citations
+
+none
+
+## Multiply-defined labels
+
+none
+
+## Overfull/underfull boxes
+
+none

@@ -1,0 +1,4 @@
+citations: smith2020
+references: eq:x
+labels: eq:x
+bibliography: refs

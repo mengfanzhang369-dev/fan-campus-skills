@@ -1,0 +1,1 @@
+@article{smith2020, author={Smith, John}, title={A test article}, journal={Journal of Tests}, year={2020}}

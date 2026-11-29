@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "pdf_exists": true,
+  "pages": 1,
+  "error_count": 0,
+  "warning_count": 0,
+  "rates": {
+    "compile_success": 1.0,
+    "reference_integrity": 1.0,
+    "citation_integrity": 1.0,
+    "structure_completeness": 1.0
+  },
+  "errors": [],
+  "warnings": []
+}

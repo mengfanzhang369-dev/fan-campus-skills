@@ -1,0 +1,12 @@
+\documentclass{article}
+\usepackage{amsmath}
+\title{A Fixed Document}
+\author{Author}
+\begin{document}
+\maketitle
+\section{Intro}
+Fixed text with cite \cite{smith2020} and ref \ref{eq:x}.
+\begin{equation}\label{eq:x} E = mc^2 \end{equation}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

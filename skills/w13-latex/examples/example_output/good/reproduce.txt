@@ -1,0 +1,12 @@
+engine: pdflatex
+jobname: main
+commands:
+  pdflatex main.tex
+  bibtex
+  pdflatex main.tex
+  pdflatex main.tex
+packages: amsmath, booktabs, graphicx
+documentclass: article
+files (sha256):
+  main.tex  489  c111fdf6ef83
+  refs.bib  107  a439c492404e

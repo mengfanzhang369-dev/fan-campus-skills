@@ -1,0 +1,14 @@
+{
+  "case_id": "demo-synthetic",
+  "title": "A LaTeX Compilation Test",
+  "authors": ["Test Author"],
+  "main_tex": "main.tex",
+  "output_contract": {
+    "case_id": "id",
+    "tex": "源码",
+    "pdf": "编译产物",
+    "build": "编译记录",
+    "status": "运行状态",
+    "errors": "诊断"
+  }
+}

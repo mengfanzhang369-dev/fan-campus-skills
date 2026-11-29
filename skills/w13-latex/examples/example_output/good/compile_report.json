@@ -1,0 +1,46 @@
+{
+  "main": "main.tex",
+  "engine": "pdflatex",
+  "jobname": "main",
+  "build_dir": "/tmp/latex_good_out/build",
+  "rounds": [
+    {
+      "round": 1,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    },
+    {
+      "round": "bibtex",
+      "command": "bibtex",
+      "exit": 0
+    },
+    {
+      "round": 2,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    },
+    {
+      "round": 3,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    }
+  ],
+  "commands": [
+    "pdflatex main.tex",
+    "bibtex",
+    "pdflatex main.tex",
+    "pdflatex main.tex"
+  ],
+  "pdf_exists": true,
+  "pages": 1,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings_summary": [],
+  "warning_types": {},
+  "missing_files": [],
+  "undefined_refs": [],
+  "undefined_cites": [],
+  "multiply_defined": [],
+  "status": "success"
+}

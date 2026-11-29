@@ -1,0 +1,30 @@
+# LaTeX build · main.tex
+
+engine: pdflatex
+jobname: main
+pdf: yes (1 pages)
+rounds: 1 · errors: 1 · warnings: 3
+
+## Errors
+
+- [undefined_command] main.tex:8  Undefined control sequence.
+
+## Missing files
+
+none
+
+## Undefined references
+
+eq:missing
+
+## Undefined citations
+
+missing
+
+## Multiply-defined labels
+
+none
+
+## Overfull/underfull boxes
+
+none

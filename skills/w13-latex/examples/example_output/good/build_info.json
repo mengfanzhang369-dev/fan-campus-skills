@@ -1,0 +1,49 @@
+{
+  "engine": "pdflatex",
+  "jobname": "main",
+  "commands": [
+    "pdflatex main.tex",
+    "bibtex",
+    "pdflatex main.tex",
+    "pdflatex main.tex"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    },
+    {
+      "round": "bibtex",
+      "command": "bibtex",
+      "exit": 0
+    },
+    {
+      "round": 2,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    },
+    {
+      "round": 3,
+      "command": "pdflatex main.tex",
+      "exit": 0
+    }
+  ],
+  "documentclass": "article",
+  "packages": [
+    "amsmath",
+    "booktabs",
+    "graphicx"
+  ],
+  "files": {
+    "refs.bib": {
+      "bytes": 107,
+      "sha256": "a439c492404edbd5314d26d1fcf7d3e1682d16ffdaa9dd7e925ea84f9c6a4336"
+    },
+    "main.tex": {
+      "bytes": 489,
+      "sha256": "c111fdf6ef8388439c08401fe67f32d95f3395d4693be32607d306b9d971165e"
+    }
+  },
+  "generated_at": "2026-11-29T12:38:57.745616+00:00"
+}

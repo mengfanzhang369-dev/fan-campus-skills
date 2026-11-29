@@ -1,0 +1,51 @@
+{
+  "status": "success",
+  "main": "main.tex",
+  "project": ".",
+  "documentclass": "article",
+  "packages": [
+    "amsmath",
+    "booktabs",
+    "graphicx"
+  ],
+  "bibliography": [
+    "refs"
+  ],
+  "bibliographystyle": "plain",
+  "inputs": [],
+  "graphics": [],
+  "citations": [
+    "smith2020"
+  ],
+  "references": [
+    "eq:x"
+  ],
+  "labels": [
+    "eq:x"
+  ],
+  "has_document_begin": true,
+  "has_document_end": true,
+  "has_title": true,
+  "has_author": true,
+  "missing": {
+    "cite_keys": [],
+    "refs": [],
+    "inputs": [],
+    "graphics": [],
+    "bibliography": [],
+    "documentclass_cls": [
+      "article"
+    ],
+    "duplicate_labels": []
+  },
+  "files": {
+    "refs.bib": {
+      "bytes": 107,
+      "sha256": "a439c492404edbd5314d26d1fcf7d3e1682d16ffdaa9dd7e925ea84f9c6a4336"
+    },
+    "main.tex": {
+      "bytes": 489,
+      "sha256": "c111fdf6ef8388439c08401fe67f32d95f3395d4693be32607d306b9d971165e"
+    }
+  }
+}

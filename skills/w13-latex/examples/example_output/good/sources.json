@@ -1,0 +1,18 @@
+{
+  "citations": [
+    "smith2020"
+  ],
+  "references": [
+    "eq:x"
+  ],
+  "labels": [
+    "eq:x"
+  ],
+  "bibliography": [
+    "refs"
+  ],
+  "files": {
+    "refs.bib": "a439c492404edbd5",
+    "main.tex": "c111fdf6ef838843"
+  }
+}

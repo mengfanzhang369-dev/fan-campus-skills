@@ -1,0 +1,8 @@
+engine: pdflatex
+jobname: main
+commands:
+  pdflatex main.tex
+packages: amsmath
+documentclass: article
+files (sha256):
+  main.tex  260  00ed63378baa

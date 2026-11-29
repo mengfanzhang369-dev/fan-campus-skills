@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,booktabs}
+\usepackage{graphicx}
+\title{A LaTeX Compilation Test}
+\author{Test Author}
+\begin{document}
+\maketitle
+\section{Introduction}
+We cite \cite{smith2020} and reference \ref{eq:x}.
+\begin{equation}\label{eq:x}
+  E = mc^2
+\end{equation}
+\begin{table}[h]
+\centering
+\begin{tabular}{cc}
+\toprule
+A & B\\
+\midrule
+1 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Test table}
+\end{table}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

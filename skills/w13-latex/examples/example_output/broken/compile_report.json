@@ -1,0 +1,41 @@
+{
+  "main": "main.tex",
+  "engine": "pdflatex",
+  "jobname": "main",
+  "build_dir": "/tmp/latex_broken_out/build",
+  "rounds": [
+    {
+      "round": 1,
+      "command": "pdflatex main.tex",
+      "exit": 1
+    }
+  ],
+  "commands": [
+    "pdflatex main.tex"
+  ],
+  "pdf_exists": true,
+  "pages": 1,
+  "error_count": 1,
+  "warning_count": 3,
+  "errors": [
+    {
+      "message": "Undefined control sequence.",
+      "file": "main.tex",
+      "line": 8,
+      "category": "undefined_command"
+    }
+  ],
+  "warnings_summary": [],
+  "warning_types": {
+    "warning": 3
+  },
+  "missing_files": [],
+  "undefined_refs": [
+    "eq:missing"
+  ],
+  "undefined_cites": [
+    "missing"
+  ],
+  "multiply_defined": [],
+  "status": "partial"
+}

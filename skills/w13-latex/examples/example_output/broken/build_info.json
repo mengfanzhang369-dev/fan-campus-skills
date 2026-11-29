@@ -1,0 +1,25 @@
+{
+  "engine": "pdflatex",
+  "jobname": "main",
+  "commands": [
+    "pdflatex main.tex"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "command": "pdflatex main.tex",
+      "exit": 1
+    }
+  ],
+  "documentclass": "article",
+  "packages": [
+    "amsmath"
+  ],
+  "files": {
+    "main.tex": {
+      "bytes": 260,
+      "sha256": "00ed63378baa2469f657ef11dbcec6f4eaf0e69b1a2d87d67057459a9baf5f73"
+    }
+  },
+  "generated_at": "2026-11-29T12:38:58.729805+00:00"
+}

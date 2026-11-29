@@ -1,0 +1,14 @@
+main: main.tex
+project: .
+documentclass: article
+packages: amsmath, booktabs, graphicx
+bibliography: refs
+citations: 1  references: 1  labels: 1
+
+missing:
+
+  documentclass_cls: article
+
+project files:
+  main.tex
+  refs.bib

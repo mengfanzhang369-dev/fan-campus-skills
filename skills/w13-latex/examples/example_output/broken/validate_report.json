@@ -1,0 +1,44 @@
+{
+  "status": "partial",
+  "pdf_exists": true,
+  "pages": 1,
+  "error_count": 5,
+  "warning_count": 0,
+  "rates": {
+    "compile_success": 0.0,
+    "reference_integrity": 0.0,
+    "citation_integrity": 0.0,
+    "structure_completeness": 1.0
+  },
+  "errors": [
+    {
+      "error": "compile_errors",
+      "count": 1
+    },
+    {
+      "error": "undefined_references",
+      "labels": [
+        "eq:missing"
+      ]
+    },
+    {
+      "error": "undefined_citations",
+      "keys": [
+        "missing"
+      ]
+    },
+    {
+      "error": "cite_key_not_in_bib",
+      "keys": [
+        "missing"
+      ]
+    },
+    {
+      "error": "ref_without_label",
+      "labels": [
+        "eq:missing"
+      ]
+    }
+  ],
+  "warnings": []
+}

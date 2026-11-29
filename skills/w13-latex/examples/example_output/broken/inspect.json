@@ -1,0 +1,45 @@
+{
+  "status": "success",
+  "main": "main.tex",
+  "project": ".",
+  "documentclass": "article",
+  "packages": [
+    "amsmath"
+  ],
+  "bibliography": [],
+  "bibliographystyle": "",
+  "inputs": [],
+  "graphics": [],
+  "citations": [
+    "missing"
+  ],
+  "references": [
+    "eq:missing"
+  ],
+  "labels": [],
+  "has_document_begin": true,
+  "has_document_end": true,
+  "has_title": true,
+  "has_author": true,
+  "missing": {
+    "cite_keys": [
+      "missing"
+    ],
+    "refs": [
+      "eq:missing"
+    ],
+    "inputs": [],
+    "graphics": [],
+    "bibliography": [],
+    "documentclass_cls": [
+      "article"
+    ],
+    "duplicate_labels": []
+  },
+  "files": {
+    "main.tex": {
+      "bytes": 260,
+      "sha256": "00ed63378baa2469f657ef11dbcec6f4eaf0e69b1a2d87d67057459a9baf5f73"
+    }
+  }
+}

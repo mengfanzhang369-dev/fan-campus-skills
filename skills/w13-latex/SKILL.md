@@ -1,50 +1,162 @@
 ---
-name: latex-writing-and-compilation
-description: Write, fix and reproducibly compile LaTeX manuscripts. Use this skill when the task is to draft LaTeX source, adapt it to a journal/conference/thesis template, fix math/tables/cross-references/bibliography, or diagnose compilation errors to a specific file, line and root cause, and produce a reproducible build.
+name: latex-build-doctor
+description: Compile, diagnose and repair a LaTeX manuscript project. Detect the main file, packages, citations, labels and missing resources; compile the required rounds (pdfLaTeX/XeLaTeX plus BibTeX/biber); parse errors to file, line and root-cause category; guide fixes; verify the repaired source compiles with no undefined references or citations; and export editable .tex, PDF, previews and a reproducible build record. Use when a case supplies a LaTeX project and asks for writing, compilation, template adaptation or error fixing.
 ---
 
-# LaTeX 写作与编译 Skill
+# LaTeX build doctor
 
-目标：让源码"编译得通、改得对、交得可用、复现得了"，交付可继续编辑的源码而非截图。
+Turn a LaTeX project into a **compiled, editable, reproducible** manuscript. The
+Skill does not stop at the first error: it runs the required compiler rounds,
+collects every diagnostic with file and line, and checks that the fixed source
+is structurally sound.
 
-## 一、读输入，定边界
+The workflow targets the four failure modes named in the task:
 
-1. 读取 `/input/case.json`（稿件内容、目标模板、`output_contract` 字段）和 `task.md`。
-2. 明确：新写还是迁入模板？目标模板类型（期刊/会议/学位论文）与 TeX 发行版？
+1. **编译得通** — compile the specified engine for the required rounds; locate
+   errors by file/line/root cause instead of showing only the first message.
+2. **改得对** — formulas, labels, citations, bibliography, figures and tables
+   must both follow the source intent and satisfy the template.
+3. **交得可用** — deliver editable `.tex` and the project files, not a PDF,
+   screenshot or an uncompilable fragment.
+4. **复现得了** — record engine, rounds, commands, packages and file checksums.
 
-## 二、源码结构与宏包
+## When to use
 
-1. 主文件/子文件划分清晰，导言区组织有序。
-2. 宏包选择与加载顺序正确，命令与环境用法正确，避免"加一个宏包坏另一处"。
+Use for: LaTeX 源码写作与修改、公式/表格/引用编辑、模板适配、编译错误定位与修复、
+可重复构建、交叉引用与参考文献收敛。
 
-## 三、数学公式与表格（改得对）
+Do not use for: editing a Word manuscript; OCR of a scanned PDF (report the
+limitation); summarising a paper instead of compiling it.
 
-1. 公式：多行对齐、编号与引用、符号上下标、单位与变量正斜体、定理证明环境，保证公式含义与正文一致。
-2. 表格：宽表跨页、列宽对齐、合并单元格、图表标题与位置、三线表样式，避免溢出裁切、不靠缩放掩盖。
-3. 交叉引用 `\cite/\ref` 解析与编号正确，`.bib` 条目与正文对应，多遍编译后收敛。
+## Inputs
 
-## 四、模板适配与编译（编译得通）
+| input | requirement |
+| --- | --- |
+| `/input/case.json` | `case_id`; optional `main_tex`, `compiler`/`engine`, `template`, metadata |
+| LaTeX project | `.tex` (with `\documentclass`), optional `.bib`, `.cls`, `.sty`, `.bst`, figures |
+| `/input/task.md` | target template/style or required fields when present |
 
-1. 迁入期刊/会议/学位模板时保持版式合规、必填项齐全。
-2. 定位编译错误到**具体文件、行号与根因**，不停在第一条错误信息上。
-3. 说明 TeX 发行版、宏包与字体版本依赖、编译命令与轮次，使构建可重复。
+Engines: `pdflatex` (default), `xelatex` (selected automatically when the source
+contains CJK), `lualatex`. Bibliography: `bibtex` for `\bibliography`, `biber`
+for `biblatex`.
 
-## 五、交付（交得可用）
+## Outputs (under `/app/output`)
 
-1. 交付结构清楚、可继续编辑维护的**源码**，不把 PDF、截图或无法编译的片段当结果。
-2. 同时给出编译成功的 PDF/PNG 预览以便检查。
+| file | content |
+| --- | --- |
+| `result.json` | contract fields, status, build, errors, changes, sources, uncertainty |
+| `main.tex` | editable repaired source |
+| `latex_project.zip` | full editable project (tex/bib/cls/sty) |
+| `paper.pdf` + `preview-*.png` | compiled product and rendered preview |
+| `compile_report.json` | engine, rounds, commands, parsed errors/warnings |
+| `error_report.txt` | human-readable diagnostics |
+| `validate_report.json` | compile/ref/citation/structure checks |
+| `build_info.json` + `reproduce.txt` | reproducible build record |
+| `changes.txt` | unified diff original → repaired source |
+| `sources.json` / `sources.txt` | citations, labels, bibliography and file checksums |
+| `project.txt` / `inspect.json` | project structure and missing files |
 
-## 六、结构化输出（result.json）
+## Workflow
 
-写入 `/app/output/result.json`：覆盖 `output_contract` 全部字段 + `case_id`；含 `status`、源码结构说明、编译命令与轮次、依赖版本、修复记录（文件/行号/根因/改法）、`uncertainties`、`change_log`。
+### 1. Inspect the project
 
-## 七、自检清单
+```bash
+python3 scripts/inspect.py --case /input/case.json --out /app/output
+```
 
-- 源码能否按预期轮次编译通过？
-- 公式/表格/交叉引用/参考文献是否正确？
-- 交付是否为可维护源码而非截图？
-- 他人能否按记录复现同一份产物？
+Read `project.txt` and `inspect.json`: main file, `\documentclass`, packages,
+`\bibliography`, `\input`/`\include`, graphics, `\cite` keys, `\label`/`\ref`,
+and missing files (inputs, graphics, `.bib`, non-standard `.cls`).
 
-## 八、最小调用示例（示例，非正式答案）
+### 2. Compile for the required rounds
 
-输入一份迁入某模板报错的 `.tex` → 输出：修复后的源码 + 编译命令与依赖说明 + 修复记录（文件/行号/根因）。
+```bash
+python3 scripts/compile.py --main /path/to/main.tex --out /app/output
+```
+
+`compile.py` runs the engine, then `bibtex`/`biber` when a bibliography exists,
+then the engine twice more, and parses the log into `error_report.txt`:
+
+- errors with file and line, grouped by root-cause category;
+- missing files, undefined references, undefined citations, multiply-defined
+  labels;
+- overfull/underfull boxes and package warnings.
+
+### 3. Fix the source
+
+Write the repaired file to `/app/work/main_fixed.tex`. Rules:
+
+- Do not invent content, numbers, references or citations. Preserve the source's
+  facts and `\label`/`\cite` keys.
+- Fix the root cause: an undefined command, a missing `$`/brace, a wrong
+  environment, a missing package, a bad `\ref`/`\cite` key, a missing file.
+- Keep `\documentclass`, template-required fields and the bibliography intact.
+- Split large changes into one pass at a time and recompile after each pass.
+
+Fix guidance per category is in `reference/ERROR_CATEGORIES.md`.
+
+### 4. Recompile the repaired source and verify
+
+```bash
+python3 scripts/run_case.py --case /input/case.json --out /app/output \
+  --fixed /app/work/main_fixed.tex
+```
+
+`run_case.py` re-inspects, compiles, validates and exports. `result.json.status`
+is `success` only when the PDF exists, there are no compile errors, and there are
+no undefined references or citations.
+
+### 5. Deliver
+
+Confirm `main.tex` (editable), `paper.pdf`, `preview-*.png` and
+`latex_project.zip` exist. `changes.txt` shows the source diff;
+`build_info.json` records the engine, commands and file checksums.
+
+## Error handling
+
+| situation | action |
+| --- | --- |
+| no main `.tex` | report the missing file; do not invent one |
+| `undefined_command` | find the misspelled command or missing `\usepackage` |
+| `missing_file` | add the file/package or correct the path |
+| `brace` / `math_mode` | balance `{}`, `$...$`, `\[...\]` |
+| `undefined_environment` | check `\begin`/`\end` names |
+| `package_option_clash` | resolve `\PassOptionsToPackage` or load once |
+| `undefined_cites` | check `\cite` keys against the `.bib` |
+| `undefined_refs` | check `\ref`/`\eqref` against `\label` |
+| missing font (XeLaTeX) | report the font; do not replace it with a fake one |
+| raster figure / scanned PDF | report `OCR_required`; do not transcribe |
+
+## Status and uncertainty
+
+| status | meaning |
+| --- | --- |
+| `success` | PDF produced, zero compile errors, no undefined refs/citations, structure complete |
+| `partial` | PDF or diagnostics exist but errors/undefined items remain |
+| `failed` | no main file, no PDF, or unreadable project |
+
+`uncertainty` must list remaining errors, undefined items, warnings and missing
+resources. Never report a compile as successful when the PDF is missing.
+
+## Minimal example
+
+```bash
+python3 scripts/demo.py --out /tmp/latex-demo
+```
+
+`demo.py` materialises the synthetic `.tex`/`.bib` from the text-only
+`examples/good/` and runs the full pipeline. This is an example only; see
+`examples/example_output/` for the diagnostics and results. It does not contain
+an official case answer.
+
+## Limits
+
+- Repair quality is the model's responsibility; the scripts compile, parse and
+  verify, they do not rewrite prose.
+- Engine selection is heuristic (CJK → XeLaTeX); an explicit `compiler` in
+  `case.json` wins.
+- `-file-line-error` output is parsed, but some package internals report line
+  `1`; treat those as approximate.
+- External package/font installation is outside the deterministic scripts; a
+  missing package is reported, not fabricated.
+- The local validation rates are regression diagnostics, not official scores.

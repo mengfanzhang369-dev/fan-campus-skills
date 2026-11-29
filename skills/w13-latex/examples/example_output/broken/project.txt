@@ -1,0 +1,15 @@
+main: main.tex
+project: .
+documentclass: article
+packages: amsmath
+bibliography: -
+citations: 1  references: 1  labels: 0
+
+missing:
+
+  cite_keys: missing
+  refs: eq:missing
+  documentclass_cls: article
+
+project files:
+  main.tex
