@@ -18,11 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GOOD = os.path.join(ROOT, "examples", "good")
 
-MAIN_TEX = open(os.path.join(GOOD, "main_tex.txt"), encoding="utf-8").read()
-REFS_BIB = open(os.path.join(GOOD, "refs_bib.txt"), encoding="utf-8").read()
-
-
 def main() -> int:
+    with open(os.path.join(GOOD, "main_tex.txt"), encoding="utf-8") as fh:
+        MAIN_TEX = fh.read()
+    with open(os.path.join(GOOD, "refs_bib.txt"), encoding="utf-8") as fh:
+        REFS_BIB = fh.read()
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/tmp/latex-demo")
     ap.add_argument("--engine", default="")
