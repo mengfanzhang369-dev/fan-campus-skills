@@ -1,208 +1,162 @@
 ---
 name: nanopub-assertions
-description: Turn a scientific paper into nanopublications: split the text into atomic, independently verifiable assertions, bind each to a minimal quoted evidence span with page and paragraph location, record source metadata and provenance, run mechanical quality checks, and export machine-readable JSON, RDF TriG, a flat table and an editable evidence report. Use when a case supplies a paper PDF or text plus a task asking to extract, decompose, verify or structure claims with traceable evidence.
+description: Extract a paper's key conclusions into machine-readable nanopublications. Split conclusions into single, independently verifiable assertions; bind each to a verbatim evidence quote with page and paragraph; record source metadata; and export a JSON assertion set plus result.json. Use when a case supplies a paper PDF or text and asks to decompose, verify or structure claims with traceable evidence.
 ---
 
-# nanopub-assertions
+# 论文断言抽取与证据绑定（Nanopublication）
 
-This Skill reads a paper and produces a **nanopublication set**: the smallest
-publishable units of a claim, each with its assertion (subject–predicate–object),
-the exact evidence span that supports it, where that span is in the paper, and
-provenance/publication metadata. The output is machine-readable and can be
-checked item by item back to the source.
+目标：把论文关键结论拆成**一条条可独立判断真假**的断言，每条绑定**逐字证据片段 + 原文位置**，输出可机器读取的 JSON，并能逐条回到原文。做到「拆得细、对得上、追得回、读得懂」。
 
-It never invents a fact, a number, an author, a DOI or an evidence quote. If the
-source does not state something, the assertion is marked `unverifiable` or the
-gap is reported instead of being filled.
+## 工作方式（先读）
 
-## 工作方式（先读这一节）
+**直接产出，不要依赖脚本。** 核心就是两步：
 
-本 Skill 有两条等价路径，**保证任何情况下都有产出**：
+1. 读论文，写出断言数组 → `/app/output/nanopublications.json`
+2. 写出汇总结果 → `/app/output/result.json`
 
-- **自动路径（可选）**：`/skills/weekly-skill/scripts/run_case.py` 一键完成
-  “抽取 → 校验 → 质检 → 导出”。脚本内部使用自身绝对路径，与当前工作目录无关。
-- **手工路径（保底）**：如果脚本不存在、无法执行或中途报错，**不要停下**——
-  直接按下面各节规则手工完成，并把结果写入 `/app/output/result.json`。
+（可选）本 Skill 附带了校验/导出脚本，路径是绝对路径 `/skills/weekly-skill/scripts/*.py`；**如果脚本跑不起来，就跳过，按下面规则手工写，不影响主产出。**
 
-无论走哪条路径，最终都必须产出 `/app/output/result.json`：覆盖 `case.json` 的
-`output_contract` 全部字段，并带上 `case_id`、`status`、`sources`、
-`uncertainty`、`change_log`。断言本体写入 `/app/output/nanopublications.json`。
+## 一、读输入
 
-## Inputs
+- 读 `/input/case.json` 和 `/input/task.md`；论文是 `/input` 下的 PDF 或 `.txt/.md` 文本。
+- PDF 用 `pdftotext -layout` 提取文本（若没有 `pdftotext`，用 `python3 -c "import pypdf"` 或读已提供的文本层）。
+- 元数据（标题/作者/年份/DOI/版本）**只从 case.json 取**，缺失就留空，不要猜。
 
-`/input/case.json` 和 `/input/task.md` 在运行时提供。论文是一个 PDF（通常有文本层）
-或 `/input` 下的 `.txt`/`.md`/`.tex` 文件。case 里的键只是提示；要读实际文件。
-把中间文件放在 `/app/work`，最终产物放在 `/app/output`。
-
-## Step 1 — 抽取原文（先做）
-
-读论文，得到：
-
-- 全文 `paper_text.md`；
-- 按页、按段落、按句的结构（`page`、`paragraph`、`sentence_index`、字符偏移、`text`）；
-- 论文元数据（标题/作者/年份/DOI/版本，**只来自 case.json**，缺失就留空）。
-
-自动路径（可选）：
-
-```bash
-python3 /skills/weekly-skill/scripts/extract.py --case /input/case.json --out /app/output
-python3 /skills/weekly-skill/scripts/seed.py --extraction /app/output/extraction --out /app/output
-```
-
-产物在 `/app/output/extraction/`：`pages.json`、`paragraphs.json`、`sentences.json`、
-`paper_text.md`、`metadata.json`、`candidates.json`。
-
-若 PDF 无文本层（`text_layer: false`），读渲染页图片（如有），在 `uncertainty` 里写
-`OCR_required`，不要臆造文字。
-
-## Step 2 — 产出 assertions.json（手工路径的核心）
-
-手工路径：读 `paper_text.md` 和 `sentences.json`，把断言列表写到
-`/app/work/assertions.json`。每条断言是下面的形状：
-
-```json
-{
-  "id": "a1",
-  "status": "accepted",
-  "assertion": {
-    "subject":  {"text": "Metformin", "type": "entity", "iri": null},
-    "predicate": {"text": "reduced", "relation": "decreases", "iri": null},
-    "object":   {"text": "HbA1c by 0.9%", "type": "value", "iri": null},
-    "qualifiers": [
-      {"predicate": "population", "object": "patients with type 2 diabetes"},
-      {"predicate": "condition", "object": "over 24 weeks"}
-    ],
-    "polarity": "positive",
-    "modality": "reported",
-    "confidence": {"level": "high", "basis": "direct quote states the effect size and direction"}
-  },
-  "evidence": [
-    {
-      "span": "metformin reduced HbA1c by 0.9%",
-      "page": 3,
-      "paragraph": 2,
-      "start_char": 140,
-      "end_char": 175,
-      "sentence_index": 4,
-      "evidence_type": "direct",
-      "sufficiency": "minimal_sufficient",
-      "rationale": "the quoted clause states both the direction and the magnitude"
-    }
-  ],
-  "provenance": {"method": "deepseek", "derived_from": ["p3.2.s4"]},
-  "flags": []
-}
-```
-
-字段规则：
-
-- `id` — 唯一、稳定（`a1`, `a2`, …）。
-- `status` — `accepted`（有证据）、`needs_review`（不确定）、`unverifiable`（原文未说）。
-- `subject.text` / `object.text` — 完整名词短语，不要用代词（`it/this/they`），代词要还原成实体。
-- `predicate.relation` — 从 `reference/relations.txt` 里选最接近的标签；都不合适用 `related_to` 并加 `unmapped_relation` 标记。
-- `polarity` — `positive` 或 `negative`。
-- `modality` — `asserted` / `reported` / `hypothesized` / `predicted` / `recommended` / `unknown`。
-- `confidence.basis` — 一句话说明证据为何支持该断言。
-- `evidence[].span` — **逐字复制原文**，必须能在 `pages.json` 里原样找到。
-- `evidence[].page` / `paragraph` / `sentence_index` — 来自 `sentences.json`/`paragraphs.json`；`start_char`/`end_char` 是该页文本内的偏移。
-
-### 拆得细（原子性）
+## 二、拆断言（拆得细）
 
 - 一条断言 = 一个可独立判断真假的命题。
-- 并列从句拆开："X increased A and decreased B" → 两条。
-- 条件/人群/单位放进 `qualifier`，不要单独造一条空泛断言。
+- 并列、因果、让步的复合句要**拆成多条**。
+- 条件、人群、单位保留在断言文本里，不要丢掉。
 - 数字、百分比、p 值、效应方向**逐字复制**，不四舍五入、不转述。
-- 不要把整段摘要或整段塞进一个 `object`。
 
-### 对得上（证据绑定）
+## 三、绑证据（对得上）
 
-- 引用**最小充分**证据片段；一个从句够用就不要引整句。
-- `evidence_type`：`direct`（片段直接陈述该断言）、`inference`（由多个片段联合推出——列出每个片段，联合成立才设 `sufficiency: sufficient`）、`context`（背景）。
-- 找不到支撑片段就 `status: unverifiable` 且 `evidence: []`，绝不编造引用。
-- 不要把 "may/could/suggests" 写成定论；保留限定词并相应设置 `modality`。
+- 每条断言给一个**逐字复制**的证据片段（`evidence`），必须能在原文里原样找到。
+- 记录位置：`evidence_page`（页码）、`evidence_paragraph`（段落序号）。
+- `evidence_type`：`direct`（原文直接陈述该断言）或 `inference`（由原文推导）。
 
-## Step 3 — 校验与质检
+## 四、记来源（追得回）
 
-自动路径（可选）：
+每条断言的 `provenance` 记录：方法（`method`）、来源文件、页码。论文级元数据只来自 case.json。
 
-```bash
-python3 /skills/weekly-skill/scripts/validate.py --assertions /app/work/assertions.json \
-  --extraction /app/output/extraction --out /app/output
-python3 /skills/weekly-skill/scripts/quality.py --assertions /app/work/assertions.json \
-  --metadata /app/output/extraction/metadata.json --out /app/output
+## 五、断言数组格式（照这个写）
+
+写 `/app/output/nanopublications.json`，一个 JSON 数组：
+
+```json
+[
+  {
+    "id": "a1",
+    "status": "accepted",
+    "assertion": "Metformin reduced HbA1c by 0.9% in patients with type 2 diabetes over 24 weeks",
+    "subject": "Metformin",
+    "predicate": "reduced",
+    "object": "HbA1c by 0.9%",
+    "relation": "decreases",
+    "evidence": "metformin reduced HbA1c by 0.9%",
+    "evidence_page": 3,
+    "evidence_paragraph": 2,
+    "evidence_type": "direct",
+    "provenance": {"method": "model", "source": "paper.pdf", "page": 3}
+  }
+]
 ```
 
-手工路径：自己逐条核对——每条 `evidence.span` 是否在原文逐字出现？`id` 是否唯一？
-字段是否齐全？主体/关系方向是否准确？把发现写进 `result.json` 的 `uncertainty` 与 `change_log`。
+字段说明：
 
-`validate.py` 检查 schema、唯一性、证据片段逐字命中。读 `validation_report.json`，
-修掉所有 `errors` 再跑；`warnings` 是复核提示，不是失败。
+| 字段 | 含义 |
+| --- | --- |
+| `id` | 唯一、稳定（`a1`, `a2`, …） |
+| `status` | `accepted`（有证据）/ `needs_review`（不确定）/ `unverifiable`（原文未说） |
+| `assertion` | 完整断言句（含条件/人群/单位） |
+| `subject` / `predicate` / `object` | 主体、谓语、对象 |
+| `relation` | 受控关系词，见下表；拿不准用 `related_to` |
+| `evidence` | 逐字复制的证据片段 |
+| `evidence_page` / `evidence_paragraph` | 原文位置 |
+| `evidence_type` | `direct` 或 `inference` |
+| `provenance` | 方法 + 来源文件 + 页码 |
 
-## Step 4 — 导出与 result.json
+`relation` 常用词：`increases`、`decreases`、`causes`、`prevents`、`is_a`、`expresses`、`has_part`、`regulates`、`treats`、`associated_with`、`related_to`。
 
-自动路径（可选）：
+找不到证据 → `status: "unverifiable"`、`evidence: ""`，**绝不编造引用**。
 
-```bash
-python3 /skills/weekly-skill/scripts/run_case.py --case /input/case.json --task /input/task.md \
-  --out /app/output --assertions /app/work/assertions.json
-```
+## 六、result.json（照这个写）
 
-这会写入 `/app/output`：`result.json`、`nanopublications.json`、
-`nanopublications.trig`（RDF TriG：assertion/provenance/pubinfo/head 四张命名图）、
-`assertions.tsv`（扁平表）、`evidence_report.md`、`validation_report.json`、`quality_report.json`。
-
-手工路径：如果脚本跑不起来，至少自己写入下面两个文件：
-
-1. `/app/output/nanopublications.json` — 断言数组（同 Step 2 的 schema）。
-2. `/app/output/result.json` — 如下结构：
+写 `/app/output/result.json`：
 
 ```json
 {
   "case_id": "<case.json 的 case_id>",
   "status": "success | partial | failed",
-  "paper": {"title": "...", "authors": ["..."], "year": 2020, "doi": "..."},
-  "assertions": [ "<断言数组>", "..." ],
-  "summary": {"total": 20, "accepted": 18, "needs_review": 2, "unverifiable": 0},
-  "sources": {"file": "paper.pdf", "page_range": [1, 8]},
-  "uncertainty": ["<未解决/缺失/需人工确认项>"],
-  "change_log": ["<记录做了什么>"],
-  "output_contract": {"<原字段名>": "<值>", "...": "..."}
+  "assertions": [ "<同 nanopublications.json 的数组>" ],
+  "counts": {"total": 2, "accepted": 1, "needs_review": 1, "unverifiable": 0},
+  "sources": {"file": "paper.pdf", "title": null, "authors": [], "year": null, "doi": null},
+  "uncertainty": ["<未解决项，例如：图 2 的数值需人工复核>"],
+  "change_log": ["<做了什么：抽取、拆分、绑定证据>"],
+  "output_contract": {"<case 声明的字段名>": "<值>", "...": "..."}
 }
 ```
 
-`output_contract` 必须覆盖 `case.json.output_contract` 声明的每个字段；找不到对应就写
-`null` 并在 `uncertainty` 说明。不新增材料外事实。
+- `status`：有文本层、至少一条 `accepted`、证据都能在原文找到 → `success`；否则 `partial`；没找到论文/没断言 → `failed`。
+- `output_contract` 必须覆盖 `case.json.output_contract` 声明的**每个**字段；找不到对应就写 `null` 并在 `uncertainty` 说明。
+- 不新增材料外事实；不确定就写 `needs_review` 或 `uncertainty`。
 
-## Budget 与失败处理
+## 七、完整最小示例（2 条，照格式写）
 
-- **先存后改**：写出前 10–15 条断言就先落盘 `assertions.json`，再续；时间不够就定稿现有部分，诚实的 partial 好过空手。
-- 按页/按节分批，不要整篇重来。
-- 扫描版无文本层 → `OCR_required` + `partial`，不编造。
-- 断言歧义或来源冲突 → `needs_review`，原因写进 `flags` 和 `uncertainty`。
-- 元数据缺失 → 留空 + 记 `uncertainty`，不猜 DOI/作者。
+原文（合成示例，仅示意）：
 
-## Status
+> Metformin reduced HbA1c by 0.9% in patients with type 2 diabetes over 24 weeks. It also increased the risk of gastrointestinal events.
 
-- `success` — 有文本层、至少一条 `accepted` 断言、零校验错误。
-- `partial` — 有部分断言但存在校验错误、质检标记或文本层缺失。
-- `failed` — 没找到论文、没有断言或导出失败。
+输出 `nanopublications.json`：
 
-## Minimal example
-
-```bash
-python3 /skills/weekly-skill/scripts/run_case.py --case examples/case.json --out /tmp/np_example
-cat /tmp/np_example/result.json
+```json
+[
+  {
+    "id": "a1",
+    "status": "accepted",
+    "assertion": "Metformin reduced HbA1c by 0.9% in patients with type 2 diabetes over 24 weeks",
+    "subject": "Metformin",
+    "predicate": "reduced",
+    "object": "HbA1c by 0.9%",
+    "relation": "decreases",
+    "evidence": "Metformin reduced HbA1c by 0.9% in patients with type 2 diabetes over 24 weeks",
+    "evidence_page": 1,
+    "evidence_paragraph": 1,
+    "evidence_type": "direct",
+    "provenance": {"method": "model", "source": "paper.txt", "page": 1}
+  },
+  {
+    "id": "a2",
+    "status": "accepted",
+    "assertion": "Metformin increased the risk of gastrointestinal events",
+    "subject": "Metformin",
+    "predicate": "increased",
+    "object": "the risk of gastrointestinal events",
+    "relation": "increases",
+    "evidence": "It also increased the risk of gastrointestinal events",
+    "evidence_page": 1,
+    "evidence_paragraph": 1,
+    "evidence_type": "direct",
+    "provenance": {"method": "model", "source": "paper.txt", "page": 1}
+  }
+]
 ```
 
-示例是合成的，已标注 EXAMPLE；`examples/example_output/` 里的文本产物仅为示意，不是正式案例答案。运行期的 `assertions.tsv` 与 `nanopublications.trig` 分别以 `assertions.txt`、`nanopublications_trig.txt` 作为打包示例（平台资源只允许 `.md/.txt/.json/.py`）。
+## 八、自检清单
 
-## Dependencies
+- 每条断言是否单一、可验证、含条件？
+- 证据片段是否逐字复制 + 有页码/段落？
+- 主体/关系方向是否准确？
+- 元数据是否来自 case.json（没编造 DOI/作者）？
+- result.json 是否覆盖 output_contract + case_id？
 
-Python 3.9+ 标准库；`pdftotext`、`pdfinfo`、`pdftoppm` 处理 PDF；可选 `python-docx`
-和 LibreOffice 生成 DOCX 报告与预览。脚本本身不联网、不调用模型。
+## 九、异常与兜底
 
-## Limits
+- 无文本层 PDF（扫描件）→ `status: partial`，`uncertainty` 写 `OCR_required`，不臆造文字。
+- 证据跨图表/找不到 → `unverifiable`。
+- 材料冲突/歧义 → `needs_review` + 说明。
+- 时间紧 → 先写 10 条断言落盘，再继续补；诚实的 `partial` 好过空手。
 
-- 断言拆解由调用方模型按上述规则完成；脚本只强制结构与证据，不做语义判断。
-- 外部实体 IRI（基因 ID、本体术语）只在论文或 case 提供时填写，否则用本地 IRI，不编造。
-- 无文本层的扫描 PDF 无法被脚本可靠校验，标记 `partial` + `OCR_required`。
+## 十、可选资源（时间紧就忽略）
+
+本 Skill 目录附带了校验/导出脚本（`scripts/`），它们使用**更详细的嵌套 schema**（含 qualifiers、字符偏移），可做逐字证据校验和 RDF TriG 导出，适合追求机器可读性更强的场景。**如果你走第五～七节的手工路径，忽略脚本即可——第五节的扁平 JSON 就是最终交付物，不必两者混用。**
