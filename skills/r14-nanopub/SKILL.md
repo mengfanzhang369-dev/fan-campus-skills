@@ -194,8 +194,7 @@ python3 /skills/weekly-skill/scripts/run_case.py --case examples/case.json --out
 cat /tmp/np_example/result.json
 ```
 
-示例是合成的，已标注 EXAMPLE；`examples/example_output/` 里的文本产物（含
-`assertions.txt`，对应运行期的 `assertions.tsv`）仅为示意，不是正式案例答案。
+示例是合成的，已标注 EXAMPLE；`examples/example_output/` 里的文本产物仅为示意，不是正式案例答案。运行期的 `assertions.tsv` 与 `nanopublications.trig` 分别以 `assertions.txt`、`nanopublications_trig.txt` 作为打包示例（平台资源只允许 `.md/.txt/.json/.py`）。
 
 ## Dependencies
 
