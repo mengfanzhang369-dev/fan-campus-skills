@@ -1,0 +1,27 @@
+# label<TAB>surface patterns (| separated, matched as word-boundary substrings)<TAB>description
+# The pipeline maps a predicate's surface text to one of these labels. Unknown
+# predicates map to "related_to" and are flagged, never silently classified.
+is_a	type of|is a|instance of|belongs to class	class membership or type assertion
+increases	increases|raises|elevates|up-regulates|upregulates|augments	an upward effect on a quantity
+decreases	decreases|reduces|lowers|down-regulates|downregulates|diminishes|suppresses	a downward effect on a quantity
+causes	causes|induces|triggers|drives|leads to|results in|produces	a causal effect
+prevents	prevents|blocks|protects against|inhibits	prevents or blocks an outcome
+activates	activates|stimulates|promotes|enhances	promotes activity
+inhibits	inhibits|represses|impairs|attenuates	reduces activity
+associated_with	associated with|correlates with|is linked to|related to	statistical association, not causal
+predicts	predicts|is predictive of|forecasts	predictive relationship
+has_part	has part|contains|consists of|comprises	part-whole
+part_of	is part of|belongs to|is a component of	part-whole reverse
+located_in	located in|found in|expressed in|present in	spatial or anatomical location
+occurs_in	occurs in|happens in|takes place in	event location or context
+measured_in	measured in|reported in units of|expressed as	units of measurement
+higher_than	higher than|greater than|larger than|above	comparison
+lower_than	lower than|less than|smaller than|below	comparison
+equal_to	equal to|equivalent to|identical to|matches	equality
+compared_to	compared to|compared with|versus|relative to	comparison baseline
+uses_method	uses|using|applies|employs|measured by|assessed by	analytical method
+reports_value	reports|reported|observed|found|demonstrated|showed|suggests|suggest|states|stated	the source reports a finding
+treats	treats|treated with|administered|given	therapeutic intervention
+expresses	expresses|encodes|transcribes|produces	gene/product expression
+binds_to	binds to|interacts with|attaches to	binding interaction
+derives_from	derives from|originates from|is obtained from	derivation

@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "source": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/extraction/paper_text.md",
+  "pages": 1,
+  "pages_extracted": 1,
+  "text_layer": true,
+  "total_nonblank_chars": 1497,
+  "empty_pages": 0,
+  "case_id": "synthetic-metformin-01",
+  "metadata": {
+    "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+    "authors": [
+      "Example Authors"
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.metformin",
+    "venue": "Example Journal",
+    "version": "1.0",
+    "metadata_source": "case_json"
+  },
+  "source_files": [
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/extraction/paper_text.md",
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/evidence_report.md",
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/sample_paper.txt"
+  ],
+  "elapsed_s": 0.08
+}

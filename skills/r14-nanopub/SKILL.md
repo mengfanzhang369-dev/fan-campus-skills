@@ -1,52 +1,206 @@
 ---
-name: nanopublication-extraction
-description: Extract a paper's claims into machine-readable nanopublications (assertion + minimal evidence + provenance). Use this skill when the task is to decompose scientific conclusions into individually verifiable assertions, bind each to its supporting evidence with source positions, and export a structured, program-parsable format with complete provenance.
+name: nanopub-assertions
+description: Turn a scientific paper into nanopublications: split the text into atomic, independently verifiable assertions, bind each to a minimal quoted evidence span with page and paragraph location, record source metadata and provenance, run mechanical quality checks, and export machine-readable JSON, RDF TriG, TSV and an editable evidence report. Use when a case supplies a paper PDF/text plus a task asking to extract, decompose, verify or structure claims with traceable evidence.
 ---
 
-# Nanopublication 构建 Skill
+# nanopub-assertions
 
-目标：把论文关键结论拆成**可机器读取、可独立验证**的纳米出版单元（断言 + 证据 + 来源），做到"拆得细、对得上、追得回、读得懂"。
+This Skill reads a paper and produces a **nanopublication set**: the smallest
+publishable units of a claim, each with its assertion (subject–predicate–object),
+the exact evidence span that supports it, where that span is in the paper, and
+provenance/publication metadata. The output is machine-readable and can be
+checked item by item back to the source.
 
-## 一、读输入，定边界
+It never invents a fact, a number, an author, a DOI or an evidence quote. If the
+source does not state something, the assertion is marked `unverifiable` or the
+gap is reported instead of being filled.
 
-1. 读取 `/input/case.json`（材料、目标断言范围、`output_contract` 字段与序列化形态）和 `task.md`。
-2. 明确输出 schema：字段名、类型、序列化格式（JSON-LD / JSON / RDF）必须与约定一致。
-3. 以论文实际内容为准，聚焦"关键结论"。
+## Inputs
 
-## 二、断言拆解（拆得细）
+`/input/case.json` and `/input/task.md` are provided at runtime. The paper is a
+PDF (normally with a text layer) or a `.txt`/`.md`/`.tex` file under `/input`.
+Case keys are only hints; read the actual files.
 
-1. 把段落拆成**单一、可判断真假的断言**，一条断言只表达一个命题。
-2. 保留条件和限定范围（如"在 X 条件下"、"当 n≥Y 时"）。
-3. 复合句中的并列、因果、让步结构要拆开，各自成断言，不整段塞进一个字段。
+Run the pipeline under `/app/work`; write final artifacts to `/app/output`.
 
-## 三、证据绑定（对得上）
+## Step 1 — extract the source (always first)
 
-1. 每条断言绑定**最小充分证据片段** + 原文位置（段落/句子/图表/页码）。
-2. 区分**直接证据**（原文直接陈述）与**间接推论**（由原文推导），显式标注。
-3. 证据不足、无法判断的断言，标 `evidence: insufficient` 并说明，不硬凑。
+```bash
+python3 scripts/extract.py --case /input/case.json --out /app/output
+python3 scripts/seed.py --extraction /app/output/extraction --out /app/output
+```
 
-## 四、来源元数据（追得回）
+`/app/output/extraction/` now contains:
 
-每条 nanopublication 记录完整链路：论文标识（DOI/title）、作者、年份、版本、数据来源、标识符，支持回溯与去重。断言→证据→论文→作者→年份→版本的链路必须完整。
+- `pages.json` — one record per page with `page`, `text`;
+- `paragraphs.json` — `page`, `paragraph`, `start_char`, `end_char`, `text`;
+- `sentences.json` — `page`, `paragraph`, `sentence_index`, offsets, `text`;
+- `paper_text.md` — the full text for reading;
+- `metadata.json` — paper metadata from case.json only (`null`/empty if unknown);
+- `candidates.md`, `candidates.json` — sentence-level starting points.
 
-## 五、质量检查与导出（读得懂）
+If `extraction.json → text_layer` is `false`, the PDF has little or no text
+layer. Read the rendered pages in `extraction/pages/*.png` if available; state
+`OCR_required` in `uncertainty` and do not guess the text.
 
-1. 自检：断言是否过宽？证据是否充足？关系类型是否错误？主体是否混淆？来源是否缺失？
-2. 每条判定给出**可复现依据**（哪段原文、为何这么拆）。
-3. 导出结构符合约定字段与序列化形态，下游程序可直接解析，无需人工清洗。
+## Step 2 — produce `assertions.json`
 
-## 六、结构化输出（result.json）
+Read `paper_text.md` and `sentences.json`. Write a JSON list to
+`/app/work/assertions.json` (create the directory first). Each item is exactly
+this shape:
 
-写入 `/app/output/result.json`：覆盖 `output_contract` 全部字段 + `case_id`；含 `status`、`sources`、`uncertainties`、`change_log`，并附导出的 nanopublication 集合。
+```json
+{
+  "id": "a1",
+  "status": "accepted",
+  "assertion": {
+    "subject":  {"text": "Metformin", "type": "entity", "iri": null},
+    "predicate": {"text": "reduced", "relation": "decreases", "iri": null},
+    "object":   {"text": "HbA1c by 0.9%", "type": "value", "iri": null},
+    "qualifiers": [
+      {"predicate": "population", "object": "patients with type 2 diabetes"},
+      {"predicate": "condition", "object": "over 24 weeks"}
+    ],
+    "polarity": "positive",
+    "modality": "reported",
+    "confidence": {"level": "high", "basis": "direct quote states the effect size and direction"}
+  },
+  "evidence": [
+    {
+      "span": "metformin reduced HbA1c by 0.9%",
+      "page": 3,
+      "paragraph": 2,
+      "start_char": 140,
+      "end_char": 175,
+      "sentence_index": 4,
+      "evidence_type": "direct",
+      "sufficiency": "minimal_sufficient",
+      "rationale": "the quoted clause states both the direction and the magnitude"
+    }
+  ],
+  "provenance": {"method": "deepseek", "derived_from": ["p3.2.s4"]},
+  "flags": []
+}
+```
 
-## 七、自检清单
+Field rules:
 
-- 断言是否单一、可验证、含条件？
-- 每条是否有最小证据片段 + 位置？
-- 直接证据/间接推论是否区分？
-- 来源链路是否完整？
-- 导出是否可被程序直接解析？
+- `id` — unique, stable (`a1`, `a2`, ...).
+- `status` — `accepted` (evidence found), `needs_review` (uncertain), or
+  `unverifiable` (source does not state it).
+- `subject.text` / `object.text` — full noun phrases, never a bare pronoun
+  (`it`, `this`, `they`). Resolve pronouns to the entity.
+- `predicate.relation` — one label from `reference/relations.tsv`. Map the
+  surface wording to the closest label; if none fits use `related_to` and add
+  the flag `unmapped_relation`.
+- `polarity` — `positive` or `negative`.
+- `modality` — `asserted`, `reported`, `hypothesized`, `predicted`,
+  `recommended`, or `unknown`.
+- `confidence.basis` — why the evidence supports the assertion, in one clause.
+- `evidence[].span` — **copy the exact wording from the source**. It must appear
+  verbatim in `pages.json` (the validator checks this).
+- `evidence[].page` / `paragraph` / `sentence_index` — the location from
+  `sentences.json`/`paragraphs.json`; `start_char`/`end_char` are offsets within
+  that page's text.
 
-## 八、最小调用示例（示例，非正式答案）
+### Atomicity rules
 
-输入论文结论段 → 输出：若干条断言，每条含 assertion / evidence / source 定位 / provenance，导出为约定 schema。
+- One assertion = one independently true/false claim.
+- Split coordinated clauses that share a subject: "X increased A and decreased B"
+  becomes two assertions.
+- Keep a condition or population as a `qualifier`, not a separate vague claim.
+- Numbers, percentages, p-values and effect directions must be copied exactly;
+  do not round or paraphrase them.
+- Do not put a whole abstract or paragraph into one `object`.
+
+### Evidence binding rules
+
+- Quote the **minimal sufficient** span that supports the assertion; prefer one
+  clause over a whole sentence when the clause is enough.
+- `evidence_type`: `direct` (the span states the claim), `inference` (the claim
+  follows from more than one span — then list each span and set
+  `sufficiency` to `sufficient` only when they jointly support it), or
+  `context` (background).
+- If no span supports the assertion, set `status: unverifiable` and leave
+  `evidence: []`; never invent a quote.
+- Do not change a "may/could/suggests" statement into a definitive `asserted`
+  claim; keep the hedge and set `modality` accordingly.
+
+## Step 3 — validate and quality-check
+
+```bash
+python3 scripts/validate.py --assertions /app/work/assertions.json \
+  --extraction /app/output/extraction --out /app/output
+python3 scripts/quality.py --assertions /app/work/assertions.json \
+  --metadata /app/output/extraction/metadata.json --out /app/output
+```
+
+`validate.py` checks the schema, uniqueness, and that every evidence span is
+verbatim present in the extracted text. Read `validation_report.json`; fix every
+`errors` item and re-run. `warnings` are review prompts, not failures.
+
+## Step 4 — export and finalise
+
+```bash
+python3 scripts/run_case.py --case /input/case.json --task /input/task.md \
+  --out /app/output --assertions /app/work/assertions.json
+```
+
+This writes to `/app/output`:
+
+| file | content |
+| --- | --- |
+| `result.json` | case id, status, paper, assertions, evidence, quality, uncertainty, contract fields |
+| `nanopublications.json` | full structured nanopublication set |
+| `nanopublications.trig` | RDF TriG: assertion/provenance/pubinfo/head named graphs |
+| `assertions.tsv` | flat table for reuse |
+| `evidence_report.md` | human-readable evidence report |
+| `evidence_report.docx` | editable Office report (when python-docx present) |
+| `report_preview-*.png` | rendered preview of the report |
+| `validation_report.json`, `quality_report.json` | checks |
+
+## Budget and failure handling
+
+- **Save early.** Write `/app/work/assertions.json` after the first 10–15
+  assertions, then extend it. If time is running out, finalise what exists; a
+  partial set with honest status beats nothing.
+- Work in batches of one page or one section per model turn; do not regenerate
+  the whole paper.
+- If the paper is a scanned image with no text layer, report `OCR_required` and
+  produce what you can from the rendered pages; do not fabricate text.
+- If a claim is ambiguous or two sources conflict, mark `needs_review` and put
+  the reason in `flags` and `uncertainty`.
+- If metadata (title/authors/year/DOI) is missing, leave it empty and record it
+  in `uncertainty`; never guess a DOI or author list.
+
+## Status
+
+- `success` — extraction has a text layer, at least one `accepted` assertion,
+  and zero validation errors.
+- `partial` — some assertions exist but there are validation errors, quality
+  flags, or a missing text layer.
+- `failed` — no paper found, no assertions, or export failed.
+
+## Minimal example
+
+```bash
+python3 scripts/run_case.py --case examples/case.json --out /tmp/np_example
+cat /tmp/np_example/result.json
+```
+
+The example is synthetic and is marked as such; it is not an official case.
+
+## Dependencies
+
+Python 3.9+ standard library; `pdftotext`, `pdfinfo`, `pdftoppm` for PDFs;
+optional `python-docx` and LibreOffice for the DOCX report and preview. No
+network or model call is made by the scripts themselves.
+
+## Limits
+
+- Assertion decomposition itself is done by the calling model following the
+  rules above; the scripts enforce structure and evidence, not semantic truth.
+- External entity IRIs (gene IDs, ontology terms) are filled only when the paper
+  or case supplies them; otherwise local IRIs are used and never invented.
+- A scanned PDF without a text layer cannot be reliably verified by the scripts;
+  it is reported as `partial` with `OCR_required`.

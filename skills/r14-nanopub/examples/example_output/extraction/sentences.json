@@ -1,0 +1,234 @@
+[
+  {
+    "page": 1,
+    "paragraph": 1,
+    "sentence_index": 1,
+    "start_char": 0,
+    "end_char": 27,
+    "text": "# Paper text with locations"
+  },
+  {
+    "page": 1,
+    "paragraph": 2,
+    "sentence_index": 1,
+    "start_char": 29,
+    "end_char": 66,
+    "text": "## page 1 # Paper text with locations"
+  },
+  {
+    "page": 1,
+    "paragraph": 3,
+    "sentence_index": 1,
+    "start_char": 68,
+    "end_char": 134,
+    "text": "## page 1 Metformin and Cardiovascular Outcomes in Type 2 Diabetes"
+  },
+  {
+    "page": 1,
+    "paragraph": 4,
+    "sentence_index": 1,
+    "start_char": 136,
+    "end_char": 171,
+    "text": "Example Authors, Example University"
+  },
+  {
+    "page": 1,
+    "paragraph": 5,
+    "sentence_index": 1,
+    "start_char": 173,
+    "end_char": 181,
+    "text": "ABSTRACT"
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "sentence_index": 1,
+    "start_char": 183,
+    "end_char": 307,
+    "text": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes."
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "sentence_index": 2,
+    "start_char": 307,
+    "end_char": 354,
+    "text": "The drug also decreased body weight by 2.1 kg."
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "sentence_index": 3,
+    "start_char": 354,
+    "end_char": 467,
+    "text": "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients."
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "sentence_index": 4,
+    "start_char": 467,
+    "end_char": 523,
+    "text": "Metformin lowered fasting plasma glucose by 1.8 mmol/L."
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "sentence_index": 5,
+    "start_char": 523,
+    "end_char": 683,
+    "text": "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38)."
+  },
+  {
+    "page": 1,
+    "paragraph": 7,
+    "sentence_index": 1,
+    "start_char": 685,
+    "end_char": 697,
+    "text": "INTRODUCTION"
+  },
+  {
+    "page": 1,
+    "paragraph": 8,
+    "sentence_index": 1,
+    "start_char": 699,
+    "end_char": 752,
+    "text": "Metformin is a first-line agent for type 2 diabetes."
+  },
+  {
+    "page": 1,
+    "paragraph": 8,
+    "sentence_index": 2,
+    "start_char": 752,
+    "end_char": 824,
+    "text": "Its mechanism of action includes inhibition of hepatic gluconeogenesis."
+  },
+  {
+    "page": 1,
+    "paragraph": 8,
+    "sentence_index": 3,
+    "start_char": 824,
+    "end_char": 886,
+    "text": "Metformin activates AMP-activated protein kinase in the liver."
+  },
+  {
+    "page": 1,
+    "paragraph": 9,
+    "sentence_index": 1,
+    "start_char": 888,
+    "end_char": 895,
+    "text": "METHODS"
+  },
+  {
+    "page": 1,
+    "paragraph": 10,
+    "sentence_index": 1,
+    "start_char": 897,
+    "end_char": 950,
+    "text": "This was a double-blind randomized controlled trial."
+  },
+  {
+    "page": 1,
+    "paragraph": 10,
+    "sentence_index": 2,
+    "start_char": 950,
+    "end_char": 1001,
+    "text": "Across 12 centers, 1,204 patients were randomized."
+  },
+  {
+    "page": 1,
+    "paragraph": 10,
+    "sentence_index": 3,
+    "start_char": 1001,
+    "end_char": 1038,
+    "text": "The follow-up duration was 24 weeks."
+  },
+  {
+    "page": 1,
+    "paragraph": 10,
+    "sentence_index": 4,
+    "start_char": 1038,
+    "end_char": 1108,
+    "text": "The primary endpoint was the change in HbA1c from baseline to week 24."
+  },
+  {
+    "page": 1,
+    "paragraph": 11,
+    "sentence_index": 1,
+    "start_char": 1110,
+    "end_char": 1117,
+    "text": "RESULTS"
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "sentence_index": 1,
+    "start_char": 1119,
+    "end_char": 1174,
+    "text": "The metformin group had a mean baseline HbA1c of 8.1%."
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "sentence_index": 2,
+    "start_char": 1174,
+    "end_char": 1263,
+    "text": "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001)."
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "sentence_index": 3,
+    "start_char": 1263,
+    "end_char": 1358,
+    "text": "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group."
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "sentence_index": 4,
+    "start_char": 1358,
+    "end_char": 1441,
+    "text": "Low-density lipoprotein cholesterol did not change significantly during treatment."
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "sentence_index": 5,
+    "start_char": 1441,
+    "end_char": 1545,
+    "text": "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher."
+  },
+  {
+    "page": 1,
+    "paragraph": 13,
+    "sentence_index": 1,
+    "start_char": 1547,
+    "end_char": 1557,
+    "text": "DISCUSSION"
+  },
+  {
+    "page": 1,
+    "paragraph": 14,
+    "sentence_index": 1,
+    "start_char": 1559,
+    "end_char": 1640,
+    "text": "The reduction in HbA1c may be explained by decreased hepatic glucose production."
+  },
+  {
+    "page": 1,
+    "paragraph": 14,
+    "sentence_index": 2,
+    "start_char": 1640,
+    "end_char": 1716,
+    "text": "The authors suggest that metformin remains a reasonable first-line therapy."
+  },
+  {
+    "page": 1,
+    "paragraph": 14,
+    "sentence_index": 3,
+    "start_char": 1716,
+    "end_char": 1785,
+    "text": "A limitation of the study is the relatively short follow-up duration."
+  }
+]

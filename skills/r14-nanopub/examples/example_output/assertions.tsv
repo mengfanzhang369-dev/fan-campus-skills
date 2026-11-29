@@ -1,0 +1,21 @@
+id	subject	relation	object	polarity	modality	page	paragraph	evidence_span	confidence	status	flags
+a1	Metformin	decreases	HbA1c by 0.9%	positive	reported	1	4	Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes.	high	accepted	
+a2	Metformin	decreases	body weight by 2.1 kg	positive	reported	1	4	The drug also decreased body weight by 2.1 kg.	high	accepted	
+a3	Serious adverse events	reports_value	3.2% metformin vs 3.4% placebo	positive	reported	1	4	Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients.	high	accepted	
+a4	Metformin	decreases	fasting plasma glucose by 1.8 mmol/L	positive	reported	1	4	Metformin lowered fasting plasma glucose by 1.8 mmol/L.	high	accepted	
+a5	All-cause mortality	reports_value	metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)	negative	reported	1	4	There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38).	high	accepted	
+a6	Metformin	is_a	a first-line agent for type 2 diabetes	positive	asserted	1	6	Metformin is a first-line agent for type 2 diabetes.	high	accepted	
+a7	Metformin's mechanism of action	has_part	inhibition of hepatic gluconeogenesis	positive	asserted	1	6	Its mechanism of action includes inhibition of hepatic gluconeogenesis.	high	accepted	
+a8	Metformin	activates	AMP-activated protein kinase	positive	asserted	1	6	Metformin activates AMP-activated protein kinase in the liver.	high	accepted	
+a9	The trial design	is_a	a double-blind randomized controlled trial	positive	reported	1	8	This was a double-blind randomized controlled trial.	high	accepted	
+a10	The trial	reports_value	1,204 patients	positive	reported	1	8	Across 12 centers, 1,204 patients were randomized.	high	accepted	
+a11	The follow-up duration	reports_value	24 weeks	positive	reported	1	8	The follow-up duration was 24 weeks.	high	accepted	
+a12	The primary endpoint	is_a	the change in HbA1c from baseline to week 24	positive	reported	1	8	The primary endpoint was the change in HbA1c from baseline to week 24.	high	accepted	
+a13	The metformin group	reports_value	8.1%	positive	reported	1	10	The metformin group had a mean baseline HbA1c of 8.1%.	high	accepted	
+a14	The metformin group	lower_than	the placebo group (p < 0.001)	positive	reported	1	10	At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001).	high	accepted	
+a15	The change in body weight	reports_value	-2.1 kg in the metformin group and -0.4 kg in the placebo group	positive	reported	1	10	The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group.	high	accepted	
+a16	Low-density lipoprotein cholesterol	reports_value	during treatment	negative	reported	1	10	Low-density lipoprotein cholesterol did not change significantly during treatment.	high	accepted	
+a17	Patients with a baseline HbA1c of 9.0% or higher	reports_value	a greater HbA1c reduction	positive	reported	1	10	A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher.	high	accepted	
+a18	The reduction in HbA1c	causes	decreased hepatic glucose production	positive	hypothesized	1	12	The reduction in HbA1c may be explained by decreased hepatic glucose production.	medium	needs_review	hedged_statement
+a19	The authors	reports_value	that metformin remains a reasonable first-line therapy	positive	recommended	1	12	The authors suggest that metformin remains a reasonable first-line therapy.	medium	accepted	
+a20	A limitation of the study	is_a	the relatively short follow-up duration	positive	reported	1	12	A limitation of the study is the relatively short follow-up duration.	high	accepted	

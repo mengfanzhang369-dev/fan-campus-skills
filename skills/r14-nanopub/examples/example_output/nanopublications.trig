@@ -1,0 +1,594 @@
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npub: <http://purl.org/np/local/synthetic-metformin-01/> .
+
+npub:Assertion_a1 {
+    <http://purl.org/np/local/synthetic-metformin-01/a1/s/metformin> <http://purl.org/np/relation/decreases> "HbA1c by 0.9%" .
+    <http://purl.org/np/local/synthetic-metformin-01/a1/s/metformin> <http://purl.org/np/relation/comparator> "placebo" .
+    <http://purl.org/np/local/synthetic-metformin-01/a1/s/metformin> <http://purl.org/np/relation/duration> "24 weeks" .
+}
+
+npub:Provenance_a1 {
+    npub:Assertion_a1 prov:wasDerivedFrom npub:Evidence_a1_0 .
+    npub:Evidence_a1_0 a prov:Entity ;
+        rdfs:label "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "4" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a1 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a1 {
+    npub:Assertion_a1 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a1 {
+    npub:Head_a1 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a1 ;
+        np:hasProvenance npub:Provenance_a1 ;
+        np:hasPublicationInfo npub:Pubinfo_a1 .
+}
+
+npub:Assertion_a2 {
+    <http://purl.org/np/local/synthetic-metformin-01/a2/s/metformin> <http://purl.org/np/relation/decreases> "body weight by 2.1 kg" .
+}
+
+npub:Provenance_a2 {
+    npub:Assertion_a2 prov:wasDerivedFrom npub:Evidence_a2_0 .
+    npub:Evidence_a2_0 a prov:Entity ;
+        rdfs:label "The drug also decreased body weight by 2.1 kg." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "4" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a2 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a2 {
+    npub:Assertion_a2 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a2 {
+    npub:Head_a2 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a2 ;
+        np:hasProvenance npub:Provenance_a2 ;
+        np:hasPublicationInfo npub:Pubinfo_a2 .
+}
+
+npub:Assertion_a3 {
+    <http://purl.org/np/local/synthetic-metformin-01/a3/s/serious-adverse-events> <http://purl.org/np/relation/reports_value> "3.2% metformin vs 3.4% placebo" .
+}
+
+npub:Provenance_a3 {
+    npub:Assertion_a3 prov:wasDerivedFrom npub:Evidence_a3_0 .
+    npub:Evidence_a3_0 a prov:Entity ;
+        rdfs:label "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "4" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "sufficient" .
+    npub:Assertion_a3 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a3 {
+    npub:Assertion_a3 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a3 {
+    npub:Head_a3 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a3 ;
+        np:hasProvenance npub:Provenance_a3 ;
+        np:hasPublicationInfo npub:Pubinfo_a3 .
+}
+
+npub:Assertion_a4 {
+    <http://purl.org/np/local/synthetic-metformin-01/a4/s/metformin> <http://purl.org/np/relation/decreases> "fasting plasma glucose by 1.8 mmol/L" .
+}
+
+npub:Provenance_a4 {
+    npub:Assertion_a4 prov:wasDerivedFrom npub:Evidence_a4_0 .
+    npub:Evidence_a4_0 a prov:Entity ;
+        rdfs:label "Metformin lowered fasting plasma glucose by 1.8 mmol/L." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "4" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a4 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a4 {
+    npub:Assertion_a4 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a4 {
+    npub:Head_a4 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a4 ;
+        np:hasProvenance npub:Provenance_a4 ;
+        np:hasPublicationInfo npub:Pubinfo_a4 .
+}
+
+npub:Assertion_a5 {
+    <http://purl.org/np/local/synthetic-metformin-01/a5/s/all-cause-mortality> <http://purl.org/np/relation/reports_value> "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)" .
+    <http://purl.org/np/local/synthetic-metformin-01/a5/s/all-cause-mortality> <http://purl.org/np/relation/has_polarity> "negative" .
+}
+
+npub:Provenance_a5 {
+    npub:Assertion_a5 prov:wasDerivedFrom npub:Evidence_a5_0 .
+    npub:Evidence_a5_0 a prov:Entity ;
+        rdfs:label "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38)." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "4" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a5 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a5 {
+    npub:Assertion_a5 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a5 {
+    npub:Head_a5 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a5 ;
+        np:hasProvenance npub:Provenance_a5 ;
+        np:hasPublicationInfo npub:Pubinfo_a5 .
+}
+
+npub:Assertion_a6 {
+    <http://purl.org/np/local/synthetic-metformin-01/a6/s/metformin> <http://purl.org/np/relation/is_a> <http://purl.org/np/local/synthetic-metformin-01/a6/o/a-first-line-agent-for-type-2-diabetes> .
+}
+
+npub:Provenance_a6 {
+    npub:Assertion_a6 prov:wasDerivedFrom npub:Evidence_a6_0 .
+    npub:Evidence_a6_0 a prov:Entity ;
+        rdfs:label "Metformin is a first-line agent for type 2 diabetes." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "6" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a6 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a6 {
+    npub:Assertion_a6 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a6 {
+    npub:Head_a6 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a6 ;
+        np:hasProvenance npub:Provenance_a6 ;
+        np:hasPublicationInfo npub:Pubinfo_a6 .
+}
+
+npub:Assertion_a7 {
+    <http://purl.org/np/local/synthetic-metformin-01/a7/s/metformin-s-mechanism-of-action> <http://purl.org/np/relation/has_part> <http://purl.org/np/local/synthetic-metformin-01/a7/o/inhibition-of-hepatic-gluconeogenesis> .
+}
+
+npub:Provenance_a7 {
+    npub:Assertion_a7 prov:wasDerivedFrom npub:Evidence_a7_0 .
+    npub:Evidence_a7_0 a prov:Entity ;
+        rdfs:label "Its mechanism of action includes inhibition of hepatic gluconeogenesis." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "6" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a7 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a7 {
+    npub:Assertion_a7 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a7 {
+    npub:Head_a7 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a7 ;
+        np:hasProvenance npub:Provenance_a7 ;
+        np:hasPublicationInfo npub:Pubinfo_a7 .
+}
+
+npub:Assertion_a8 {
+    <http://purl.org/np/local/synthetic-metformin-01/a8/s/metformin> <http://purl.org/np/relation/activates> <http://purl.org/np/local/synthetic-metformin-01/a8/o/amp-activated-protein-kinase> .
+    <http://purl.org/np/local/synthetic-metformin-01/a8/s/metformin> <http://purl.org/np/relation/location> "liver" .
+}
+
+npub:Provenance_a8 {
+    npub:Assertion_a8 prov:wasDerivedFrom npub:Evidence_a8_0 .
+    npub:Evidence_a8_0 a prov:Entity ;
+        rdfs:label "Metformin activates AMP-activated protein kinase in the liver." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "6" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a8 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a8 {
+    npub:Assertion_a8 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a8 {
+    npub:Head_a8 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a8 ;
+        np:hasProvenance npub:Provenance_a8 ;
+        np:hasPublicationInfo npub:Pubinfo_a8 .
+}
+
+npub:Assertion_a9 {
+    <http://purl.org/np/local/synthetic-metformin-01/a9/s/the-trial-design> <http://purl.org/np/relation/is_a> <http://purl.org/np/local/synthetic-metformin-01/a9/o/a-double-blind-randomized-controlled-trial> .
+}
+
+npub:Provenance_a9 {
+    npub:Assertion_a9 prov:wasDerivedFrom npub:Evidence_a9_0 .
+    npub:Evidence_a9_0 a prov:Entity ;
+        rdfs:label "This was a double-blind randomized controlled trial." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "8" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a9 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a9 {
+    npub:Assertion_a9 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a9 {
+    npub:Head_a9 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a9 ;
+        np:hasProvenance npub:Provenance_a9 ;
+        np:hasPublicationInfo npub:Pubinfo_a9 .
+}
+
+npub:Assertion_a10 {
+    <http://purl.org/np/local/synthetic-metformin-01/a10/s/the-trial> <http://purl.org/np/relation/reports_value> "1,204 patients" .
+    <http://purl.org/np/local/synthetic-metformin-01/a10/s/the-trial> <http://purl.org/np/relation/setting> "12 centers" .
+}
+
+npub:Provenance_a10 {
+    npub:Assertion_a10 prov:wasDerivedFrom npub:Evidence_a10_0 .
+    npub:Evidence_a10_0 a prov:Entity ;
+        rdfs:label "Across 12 centers, 1,204 patients were randomized." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "8" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a10 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a10 {
+    npub:Assertion_a10 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a10 {
+    npub:Head_a10 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a10 ;
+        np:hasProvenance npub:Provenance_a10 ;
+        np:hasPublicationInfo npub:Pubinfo_a10 .
+}
+
+npub:Assertion_a11 {
+    <http://purl.org/np/local/synthetic-metformin-01/a11/s/the-follow-up-duration> <http://purl.org/np/relation/reports_value> "24 weeks" .
+}
+
+npub:Provenance_a11 {
+    npub:Assertion_a11 prov:wasDerivedFrom npub:Evidence_a11_0 .
+    npub:Evidence_a11_0 a prov:Entity ;
+        rdfs:label "The follow-up duration was 24 weeks." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "8" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a11 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a11 {
+    npub:Assertion_a11 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a11 {
+    npub:Head_a11 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a11 ;
+        np:hasProvenance npub:Provenance_a11 ;
+        np:hasPublicationInfo npub:Pubinfo_a11 .
+}
+
+npub:Assertion_a12 {
+    <http://purl.org/np/local/synthetic-metformin-01/a12/s/the-primary-endpoint> <http://purl.org/np/relation/is_a> <http://purl.org/np/local/synthetic-metformin-01/a12/o/the-change-in-hba1c-from-baseline-to-week-24> .
+}
+
+npub:Provenance_a12 {
+    npub:Assertion_a12 prov:wasDerivedFrom npub:Evidence_a12_0 .
+    npub:Evidence_a12_0 a prov:Entity ;
+        rdfs:label "The primary endpoint was the change in HbA1c from baseline to week 24." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "8" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a12 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a12 {
+    npub:Assertion_a12 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a12 {
+    npub:Head_a12 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a12 ;
+        np:hasProvenance npub:Provenance_a12 ;
+        np:hasPublicationInfo npub:Pubinfo_a12 .
+}
+
+npub:Assertion_a13 {
+    <http://purl.org/np/local/synthetic-metformin-01/a13/s/the-metformin-group> <http://purl.org/np/relation/reports_value> "8.1%" .
+}
+
+npub:Provenance_a13 {
+    npub:Assertion_a13 prov:wasDerivedFrom npub:Evidence_a13_0 .
+    npub:Evidence_a13_0 a prov:Entity ;
+        rdfs:label "The metformin group had a mean baseline HbA1c of 8.1%." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "10" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a13 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a13 {
+    npub:Assertion_a13 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a13 {
+    npub:Head_a13 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a13 ;
+        np:hasProvenance npub:Provenance_a13 ;
+        np:hasPublicationInfo npub:Pubinfo_a13 .
+}
+
+npub:Assertion_a14 {
+    <http://purl.org/np/local/synthetic-metformin-01/a14/s/the-metformin-group> <http://purl.org/np/relation/lower_than> "the placebo group (p < 0.001)" .
+}
+
+npub:Provenance_a14 {
+    npub:Assertion_a14 prov:wasDerivedFrom npub:Evidence_a14_0 .
+    npub:Evidence_a14_0 a prov:Entity ;
+        rdfs:label "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001)." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "10" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a14 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a14 {
+    npub:Assertion_a14 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a14 {
+    npub:Head_a14 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a14 ;
+        np:hasProvenance npub:Provenance_a14 ;
+        np:hasPublicationInfo npub:Pubinfo_a14 .
+}
+
+npub:Assertion_a15 {
+    <http://purl.org/np/local/synthetic-metformin-01/a15/s/the-change-in-body-weight> <http://purl.org/np/relation/reports_value> "-2.1 kg in the metformin group and -0.4 kg in the placebo group" .
+}
+
+npub:Provenance_a15 {
+    npub:Assertion_a15 prov:wasDerivedFrom npub:Evidence_a15_0 .
+    npub:Evidence_a15_0 a prov:Entity ;
+        rdfs:label "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "10" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a15 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a15 {
+    npub:Assertion_a15 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a15 {
+    npub:Head_a15 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a15 ;
+        np:hasProvenance npub:Provenance_a15 ;
+        np:hasPublicationInfo npub:Pubinfo_a15 .
+}
+
+npub:Assertion_a16 {
+    <http://purl.org/np/local/synthetic-metformin-01/a16/s/low-density-lipoprotein-cholesterol> <http://purl.org/np/relation/reports_value> "during treatment" .
+    <http://purl.org/np/local/synthetic-metformin-01/a16/s/low-density-lipoprotein-cholesterol> <http://purl.org/np/relation/has_polarity> "negative" .
+}
+
+npub:Provenance_a16 {
+    npub:Assertion_a16 prov:wasDerivedFrom npub:Evidence_a16_0 .
+    npub:Evidence_a16_0 a prov:Entity ;
+        rdfs:label "Low-density lipoprotein cholesterol did not change significantly during treatment." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "10" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a16 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a16 {
+    npub:Assertion_a16 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a16 {
+    npub:Head_a16 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a16 ;
+        np:hasProvenance npub:Provenance_a16 ;
+        np:hasPublicationInfo npub:Pubinfo_a16 .
+}
+
+npub:Assertion_a17 {
+    <http://purl.org/np/local/synthetic-metformin-01/a17/s/patients-with-a-baseline-hba1c-of-9-0-or-higher> <http://purl.org/np/relation/reports_value> "a greater HbA1c reduction" .
+}
+
+npub:Provenance_a17 {
+    npub:Assertion_a17 prov:wasDerivedFrom npub:Evidence_a17_0 .
+    npub:Evidence_a17_0 a prov:Entity ;
+        rdfs:label "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "10" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a17 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a17 {
+    npub:Assertion_a17 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a17 {
+    npub:Head_a17 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a17 ;
+        np:hasProvenance npub:Provenance_a17 ;
+        np:hasPublicationInfo npub:Pubinfo_a17 .
+}
+
+npub:Assertion_a18 {
+    <http://purl.org/np/local/synthetic-metformin-01/a18/s/the-reduction-in-hba1c> <http://purl.org/np/relation/causes> <http://purl.org/np/local/synthetic-metformin-01/a18/o/decreased-hepatic-glucose-production> .
+}
+
+npub:Provenance_a18 {
+    npub:Assertion_a18 prov:wasDerivedFrom npub:Evidence_a18_0 .
+    npub:Evidence_a18_0 a prov:Entity ;
+        rdfs:label "The reduction in HbA1c may be explained by decreased hepatic glucose production." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "12" ;
+        npub:hasEvidenceType "inference" ;
+        npub:hasSufficiency "partial" .
+    npub:Assertion_a18 npub:assertionStatus "needs_review" .
+}
+
+npub:Pubinfo_a18 {
+    npub:Assertion_a18 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a18 {
+    npub:Head_a18 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a18 ;
+        np:hasProvenance npub:Provenance_a18 ;
+        np:hasPublicationInfo npub:Pubinfo_a18 .
+}
+
+npub:Assertion_a19 {
+    <http://purl.org/np/local/synthetic-metformin-01/a19/s/the-authors> <http://purl.org/np/relation/reports_value> "that metformin remains a reasonable first-line therapy" .
+}
+
+npub:Provenance_a19 {
+    npub:Assertion_a19 prov:wasDerivedFrom npub:Evidence_a19_0 .
+    npub:Evidence_a19_0 a prov:Entity ;
+        rdfs:label "The authors suggest that metformin remains a reasonable first-line therapy." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "12" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a19 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a19 {
+    npub:Assertion_a19 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a19 {
+    npub:Head_a19 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a19 ;
+        np:hasProvenance npub:Provenance_a19 ;
+        np:hasPublicationInfo npub:Pubinfo_a19 .
+}
+
+npub:Assertion_a20 {
+    <http://purl.org/np/local/synthetic-metformin-01/a20/s/a-limitation-of-the-study> <http://purl.org/np/relation/is_a> <http://purl.org/np/local/synthetic-metformin-01/a20/o/the-relatively-short-follow-up-duration> .
+}
+
+npub:Provenance_a20 {
+    npub:Assertion_a20 prov:wasDerivedFrom npub:Evidence_a20_0 .
+    npub:Evidence_a20_0 a prov:Entity ;
+        rdfs:label "A limitation of the study is the relatively short follow-up duration." ;
+        npub:hasPage "1" ;
+        npub:hasParagraph "12" ;
+        npub:hasEvidenceType "direct" ;
+        npub:hasSufficiency "minimal_sufficient" .
+    npub:Assertion_a20 npub:assertionStatus "accepted" .
+}
+
+npub:Pubinfo_a20 {
+    npub:Assertion_a20 pav:createdBy "nanopub-skill v1.0" ;
+        dct:created "2026-11-29" ;
+        dct:license <http://creativecommons.org/licenses/by/4.0/> ;
+        npub:version "1.0" .
+}
+
+npub:Head_a20 {
+    npub:Head_a20 a np:Nanopublication ;
+        np:hasAssertion npub:Assertion_a20 ;
+        np:hasProvenance npub:Provenance_a20 ;
+        np:hasPublicationInfo npub:Pubinfo_a20 .
+}

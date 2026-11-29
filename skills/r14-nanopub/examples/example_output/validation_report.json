@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "assertion_count": 20,
+  "ok_count": 20,
+  "error_count": 0,
+  "warning_count": 0,
+  "results": [
+    {
+      "id": "a1",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin",
+        "predicate": "reduced",
+        "object": "HbA1c by 0.9%",
+        "relation": "decreases"
+      }
+    },
+    {
+      "id": "a2",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin",
+        "predicate": "decreased",
+        "object": "body weight by 2.1 kg",
+        "relation": "decreases"
+      }
+    },
+    {
+      "id": "a3",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Serious adverse events",
+        "predicate": "were reported in",
+        "object": "3.2% metformin vs 3.4% placebo",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a4",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin",
+        "predicate": "lowered",
+        "object": "fasting plasma glucose by 1.8 mmol/L",
+        "relation": "decreases"
+      }
+    },
+    {
+      "id": "a5",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "All-cause mortality",
+        "predicate": "showed no significant difference",
+        "object": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a6",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin",
+        "predicate": "is",
+        "object": "a first-line agent for type 2 diabetes",
+        "relation": "is_a"
+      }
+    },
+    {
+      "id": "a7",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin's mechanism of action",
+        "predicate": "includes",
+        "object": "inhibition of hepatic gluconeogenesis",
+        "relation": "has_part"
+      }
+    },
+    {
+      "id": "a8",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Metformin",
+        "predicate": "activates",
+        "object": "AMP-activated protein kinase",
+        "relation": "activates"
+      }
+    },
+    {
+      "id": "a9",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The trial design",
+        "predicate": "was",
+        "object": "a double-blind randomized controlled trial",
+        "relation": "is_a"
+      }
+    },
+    {
+      "id": "a10",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The trial",
+        "predicate": "randomized",
+        "object": "1,204 patients",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a11",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The follow-up duration",
+        "predicate": "was",
+        "object": "24 weeks",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a12",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The primary endpoint",
+        "predicate": "was",
+        "object": "the change in HbA1c from baseline to week 24",
+        "relation": "is_a"
+      }
+    },
+    {
+      "id": "a13",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The metformin group",
+        "predicate": "had a mean baseline HbA1c of",
+        "object": "8.1%",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a14",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The metformin group",
+        "predicate": "showed a lower HbA1c than",
+        "object": "the placebo group (p < 0.001)",
+        "relation": "lower_than"
+      }
+    },
+    {
+      "id": "a15",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The change in body weight",
+        "predicate": "was",
+        "object": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a16",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Low-density lipoprotein cholesterol",
+        "predicate": "did not change significantly",
+        "object": "during treatment",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a17",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "Patients with a baseline HbA1c of 9.0% or higher",
+        "predicate": "had",
+        "object": "a greater HbA1c reduction",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a18",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The reduction in HbA1c",
+        "predicate": "may be explained by",
+        "object": "decreased hepatic glucose production",
+        "relation": "causes"
+      }
+    },
+    {
+      "id": "a19",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "The authors",
+        "predicate": "suggest",
+        "object": "that metformin remains a reasonable first-line therapy",
+        "relation": "reports_value"
+      }
+    },
+    {
+      "id": "a20",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "evidence_results": [
+        {
+          "evidence_verified": true,
+          "match": "exact_page",
+          "matched_page": 1,
+          "matched_paragraph": null,
+          "issues": [],
+          "evidence_index": 0
+        }
+      ],
+      "normalized": {
+        "subject": "A limitation of the study",
+        "predicate": "is",
+        "object": "the relatively short follow-up duration",
+        "relation": "is_a"
+      }
+    }
+  ]
+}

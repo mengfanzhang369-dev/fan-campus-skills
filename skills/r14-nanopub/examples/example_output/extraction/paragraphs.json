@@ -1,0 +1,100 @@
+[
+  {
+    "page": 1,
+    "paragraph": 1,
+    "start_char": 0,
+    "end_char": 29,
+    "text": "# Paper text with locations"
+  },
+  {
+    "page": 1,
+    "paragraph": 2,
+    "start_char": 29,
+    "end_char": 68,
+    "text": "## page 1 # Paper text with locations"
+  },
+  {
+    "page": 1,
+    "paragraph": 3,
+    "start_char": 68,
+    "end_char": 136,
+    "text": "## page 1 Metformin and Cardiovascular Outcomes in Type 2 Diabetes"
+  },
+  {
+    "page": 1,
+    "paragraph": 4,
+    "start_char": 136,
+    "end_char": 173,
+    "text": "Example Authors, Example University"
+  },
+  {
+    "page": 1,
+    "paragraph": 5,
+    "start_char": 173,
+    "end_char": 183,
+    "text": "ABSTRACT"
+  },
+  {
+    "page": 1,
+    "paragraph": 6,
+    "start_char": 183,
+    "end_char": 685,
+    "text": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes. The drug also decreased body weight by 2.1 kg. Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients. Metformin lowered fasting plasma glucose by 1.8 mmol/L. There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38)."
+  },
+  {
+    "page": 1,
+    "paragraph": 7,
+    "start_char": 685,
+    "end_char": 699,
+    "text": "INTRODUCTION"
+  },
+  {
+    "page": 1,
+    "paragraph": 8,
+    "start_char": 699,
+    "end_char": 888,
+    "text": "Metformin is a first-line agent for type 2 diabetes. Its mechanism of action includes inhibition of hepatic gluconeogenesis. Metformin activates AMP-activated protein kinase in the liver."
+  },
+  {
+    "page": 1,
+    "paragraph": 9,
+    "start_char": 888,
+    "end_char": 897,
+    "text": "METHODS"
+  },
+  {
+    "page": 1,
+    "paragraph": 10,
+    "start_char": 897,
+    "end_char": 1110,
+    "text": "This was a double-blind randomized controlled trial. Across 12 centers, 1,204 patients were randomized. The follow-up duration was 24 weeks. The primary endpoint was the change in HbA1c from baseline to week 24."
+  },
+  {
+    "page": 1,
+    "paragraph": 11,
+    "start_char": 1110,
+    "end_char": 1119,
+    "text": "RESULTS"
+  },
+  {
+    "page": 1,
+    "paragraph": 12,
+    "start_char": 1119,
+    "end_char": 1547,
+    "text": "The metformin group had a mean baseline HbA1c of 8.1%. At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001). The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group. Low-density lipoprotein cholesterol did not change significantly during treatment. A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher."
+  },
+  {
+    "page": 1,
+    "paragraph": 13,
+    "start_char": 1547,
+    "end_char": 1559,
+    "text": "DISCUSSION"
+  },
+  {
+    "page": 1,
+    "paragraph": 14,
+    "start_char": 1559,
+    "end_char": 1786,
+    "text": "The reduction in HbA1c may be explained by decreased hepatic glucose production. The authors suggest that metformin remains a reasonable first-line therapy. A limitation of the study is the relatively short follow-up duration."
+  }
+]

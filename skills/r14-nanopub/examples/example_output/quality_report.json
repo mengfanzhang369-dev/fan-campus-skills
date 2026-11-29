@@ -1,0 +1,108 @@
+{
+  "assertion_count": 20,
+  "flagged_count": 0,
+  "flag_counts": {},
+  "results": [
+    {
+      "id": "a1",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a2",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a3",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a4",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a5",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a6",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a7",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a8",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a9",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a10",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a11",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a12",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a13",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a14",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a15",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a16",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a17",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a18",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a19",
+      "flags": [],
+      "notes": []
+    },
+    {
+      "id": "a20",
+      "flags": [],
+      "notes": []
+    }
+  ],
+  "flags_are_review_prompts_not_errors": true
+}

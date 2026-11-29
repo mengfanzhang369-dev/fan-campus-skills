@@ -1,0 +1,3736 @@
+{
+  "case_id": "synthetic-metformin-01",
+  "status": "success",
+  "schema_version": "1.0",
+  "paper": {
+    "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+    "authors": [
+      "Example Authors"
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.metformin",
+    "venue": "Example Journal",
+    "version": "1.0",
+    "metadata_source": "case_json"
+  },
+  "extraction_summary": {
+    "source": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/extraction/paper_text.md",
+    "pages": 1,
+    "pages_extracted": 1,
+    "text_layer": true
+  },
+  "nanopublications": [
+    {
+      "id": "a1",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a1",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "reduced",
+          "relation": "decreases",
+          "iri": "http://purl.org/np/relation/decreases"
+        },
+        "object": {
+          "text": "HbA1c by 0.9%",
+          "type": "value"
+        },
+        "qualifiers": [
+          {
+            "predicate": "comparator",
+            "object": "placebo"
+          },
+          {
+            "predicate": "duration",
+            "object": "24 weeks"
+          }
+        ],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote states direction and magnitude"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes.",
+          "page": 1,
+          "paragraph": 4,
+          "start_char": 105,
+          "end_char": 229,
+          "sentence_index": 1,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363364+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a2",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a2",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "decreased",
+          "relation": "decreases",
+          "iri": "http://purl.org/np/relation/decreases"
+        },
+        "object": {
+          "text": "body weight by 2.1 kg",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The drug also decreased body weight by 2.1 kg.",
+          "page": 1,
+          "paragraph": 4,
+          "start_char": 229,
+          "end_char": 276,
+          "sentence_index": 2,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363406+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a3",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a3",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Serious adverse events",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "were reported in",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "3.2% metformin vs 3.4% placebo",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients.",
+          "page": 1,
+          "paragraph": 4,
+          "start_char": 276,
+          "end_char": 389,
+          "sentence_index": 3,
+          "evidence_type": "direct",
+          "sufficiency": "sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363424+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a4",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a4",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "lowered",
+          "relation": "decreases",
+          "iri": "http://purl.org/np/relation/decreases"
+        },
+        "object": {
+          "text": "fasting plasma glucose by 1.8 mmol/L",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Metformin lowered fasting plasma glucose by 1.8 mmol/L.",
+          "page": 1,
+          "paragraph": 4,
+          "start_char": 389,
+          "end_char": 445,
+          "sentence_index": 4,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363441+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a5",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a5",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "All-cause mortality",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "showed no significant difference",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "negative",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote with statistics"
+        }
+      },
+      "evidence": [
+        {
+          "span": "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38).",
+          "page": 1,
+          "paragraph": 4,
+          "start_char": 445,
+          "end_char": 605,
+          "sentence_index": 5,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363458+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a6",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a6",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "is",
+          "relation": "is_a",
+          "iri": "http://purl.org/np/relation/is_a"
+        },
+        "object": {
+          "text": "a first-line agent for type 2 diabetes",
+          "type": "class"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "asserted",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Metformin is a first-line agent for type 2 diabetes.",
+          "page": 1,
+          "paragraph": 6,
+          "start_char": 621,
+          "end_char": 674,
+          "sentence_index": 1,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363474+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a7",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a7",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin's mechanism of action",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "includes",
+          "relation": "has_part",
+          "iri": "http://purl.org/np/relation/has_part"
+        },
+        "object": {
+          "text": "inhibition of hepatic gluconeogenesis",
+          "type": "entity"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "asserted",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Its mechanism of action includes inhibition of hepatic gluconeogenesis.",
+          "page": 1,
+          "paragraph": 6,
+          "start_char": 674,
+          "end_char": 746,
+          "sentence_index": 2,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363484+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a8",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a8",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Metformin",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "activates",
+          "relation": "activates",
+          "iri": "http://purl.org/np/relation/activates"
+        },
+        "object": {
+          "text": "AMP-activated protein kinase",
+          "type": "entity"
+        },
+        "qualifiers": [
+          {
+            "predicate": "location",
+            "object": "liver"
+          }
+        ],
+        "polarity": "positive",
+        "modality": "asserted",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Metformin activates AMP-activated protein kinase in the liver.",
+          "page": 1,
+          "paragraph": 6,
+          "start_char": 746,
+          "end_char": 808,
+          "sentence_index": 3,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363494+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a9",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a9",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The trial design",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "was",
+          "relation": "is_a",
+          "iri": "http://purl.org/np/relation/is_a"
+        },
+        "object": {
+          "text": "a double-blind randomized controlled trial",
+          "type": "class"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "This was a double-blind randomized controlled trial.",
+          "page": 1,
+          "paragraph": 8,
+          "start_char": 819,
+          "end_char": 872,
+          "sentence_index": 1,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363504+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a10",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a10",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The trial",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "randomized",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "1,204 patients",
+          "type": "value"
+        },
+        "qualifiers": [
+          {
+            "predicate": "setting",
+            "object": "12 centers"
+          }
+        ],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Across 12 centers, 1,204 patients were randomized.",
+          "page": 1,
+          "paragraph": 8,
+          "start_char": 872,
+          "end_char": 923,
+          "sentence_index": 2,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363514+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a11",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a11",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The follow-up duration",
+          "type": "metric"
+        },
+        "predicate": {
+          "text": "was",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "24 weeks",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The follow-up duration was 24 weeks.",
+          "page": 1,
+          "paragraph": 8,
+          "start_char": 923,
+          "end_char": 960,
+          "sentence_index": 3,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363523+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a12",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a12",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The primary endpoint",
+          "type": "metric"
+        },
+        "predicate": {
+          "text": "was",
+          "relation": "is_a",
+          "iri": "http://purl.org/np/relation/is_a"
+        },
+        "object": {
+          "text": "the change in HbA1c from baseline to week 24",
+          "type": "class"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The primary endpoint was the change in HbA1c from baseline to week 24.",
+          "page": 1,
+          "paragraph": 8,
+          "start_char": 960,
+          "end_char": 1030,
+          "sentence_index": 4,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363536+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a13",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a13",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The metformin group",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "had a mean baseline HbA1c of",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "8.1%",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The metformin group had a mean baseline HbA1c of 8.1%.",
+          "page": 1,
+          "paragraph": 10,
+          "start_char": 1041,
+          "end_char": 1096,
+          "sentence_index": 1,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363549+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a14",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a14",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The metformin group",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "showed a lower HbA1c than",
+          "relation": "lower_than",
+          "iri": "http://purl.org/np/relation/lower_than"
+        },
+        "object": {
+          "text": "the placebo group (p < 0.001)",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote with p-value"
+        }
+      },
+      "evidence": [
+        {
+          "span": "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001).",
+          "page": 1,
+          "paragraph": 10,
+          "start_char": 1096,
+          "end_char": 1185,
+          "sentence_index": 2,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363559+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a15",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a15",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The change in body weight",
+          "type": "metric"
+        },
+        "predicate": {
+          "text": "was",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group.",
+          "page": 1,
+          "paragraph": 10,
+          "start_char": 1185,
+          "end_char": 1280,
+          "sentence_index": 3,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363569+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a16",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a16",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Low-density lipoprotein cholesterol",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "did not change significantly",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "during treatment",
+          "type": "claim"
+        },
+        "qualifiers": [],
+        "polarity": "negative",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "Low-density lipoprotein cholesterol did not change significantly during treatment.",
+          "page": 1,
+          "paragraph": 10,
+          "start_char": 1280,
+          "end_char": 1363,
+          "sentence_index": 4,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363586+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a17",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a17",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "Patients with a baseline HbA1c of 9.0% or higher",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "had",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "a greater HbA1c reduction",
+          "type": "value"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "subgroup analysis quote"
+        }
+      },
+      "evidence": [
+        {
+          "span": "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher.",
+          "page": 1,
+          "paragraph": 10,
+          "start_char": 1363,
+          "end_char": 1467,
+          "sentence_index": 5,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363595+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a18",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a18",
+      "status": "needs_review",
+      "assertion": {
+        "subject": {
+          "text": "The reduction in HbA1c",
+          "type": "metric"
+        },
+        "predicate": {
+          "text": "may be explained by",
+          "relation": "causes",
+          "iri": "http://purl.org/np/relation/causes"
+        },
+        "object": {
+          "text": "decreased hepatic glucose production",
+          "type": "entity"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "hypothesized",
+        "confidence": {
+          "level": "medium",
+          "basis": "hedged explanation in source"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The reduction in HbA1c may be explained by decreased hepatic glucose production.",
+          "page": 1,
+          "paragraph": 12,
+          "start_char": 1481,
+          "end_char": 1562,
+          "sentence_index": 1,
+          "evidence_type": "inference",
+          "sufficiency": "partial",
+          "rationale": "hedged; not a definitive causal claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363606+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [
+        "hedged_statement"
+      ],
+      "errors": []
+    },
+    {
+      "id": "a19",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a19",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "The authors",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "suggest",
+          "relation": "reports_value",
+          "iri": "http://purl.org/np/relation/reports_value"
+        },
+        "object": {
+          "text": "that metformin remains a reasonable first-line therapy",
+          "type": "claim"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "recommended",
+        "confidence": {
+          "level": "medium",
+          "basis": "author recommendation"
+        }
+      },
+      "evidence": [
+        {
+          "span": "The authors suggest that metformin remains a reasonable first-line therapy.",
+          "page": 1,
+          "paragraph": 12,
+          "start_char": 1562,
+          "end_char": 1638,
+          "sentence_index": 2,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363618+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    },
+    {
+      "id": "a20",
+      "iri": "http://purl.org/np/local/synthetic-metformin-01/a20",
+      "status": "accepted",
+      "assertion": {
+        "subject": {
+          "text": "A limitation of the study",
+          "type": "entity"
+        },
+        "predicate": {
+          "text": "is",
+          "relation": "is_a",
+          "iri": "http://purl.org/np/relation/is_a"
+        },
+        "object": {
+          "text": "the relatively short follow-up duration",
+          "type": "class"
+        },
+        "qualifiers": [],
+        "polarity": "positive",
+        "modality": "reported",
+        "confidence": {
+          "level": "high",
+          "basis": "direct statement"
+        }
+      },
+      "evidence": [
+        {
+          "span": "A limitation of the study is the relatively short follow-up duration.",
+          "page": 1,
+          "paragraph": 12,
+          "start_char": 1638,
+          "end_char": 1707,
+          "sentence_index": 3,
+          "evidence_type": "direct",
+          "sufficiency": "minimal_sufficient",
+          "rationale": "direct quote states the claim",
+          "evidence_verified": true,
+          "match": "exact_page"
+        }
+      ],
+      "provenance": {
+        "method": "deepseek+nanopub-skill",
+        "created_at": "2026-11-29T10:23:14.363627+00:00"
+      },
+      "publication_info": {
+        "creator": "nanopub-skill v1.0",
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "version": "1.0",
+        "published": "2026-11-29"
+      },
+      "flags": [],
+      "errors": []
+    }
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "status": "accepted",
+      "subject": "Metformin",
+      "relation": "decreases",
+      "object": "HbA1c by 0.9%",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 4
+    },
+    {
+      "id": "a2",
+      "status": "accepted",
+      "subject": "Metformin",
+      "relation": "decreases",
+      "object": "body weight by 2.1 kg",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 4
+    },
+    {
+      "id": "a3",
+      "status": "accepted",
+      "subject": "Serious adverse events",
+      "relation": "reports_value",
+      "object": "3.2% metformin vs 3.4% placebo",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 4
+    },
+    {
+      "id": "a4",
+      "status": "accepted",
+      "subject": "Metformin",
+      "relation": "decreases",
+      "object": "fasting plasma glucose by 1.8 mmol/L",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 4
+    },
+    {
+      "id": "a5",
+      "status": "accepted",
+      "subject": "All-cause mortality",
+      "relation": "reports_value",
+      "object": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+      "polarity": "negative",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 4
+    },
+    {
+      "id": "a6",
+      "status": "accepted",
+      "subject": "Metformin",
+      "relation": "is_a",
+      "object": "a first-line agent for type 2 diabetes",
+      "polarity": "positive",
+      "modality": "asserted",
+      "page": 1,
+      "paragraph": 6
+    },
+    {
+      "id": "a7",
+      "status": "accepted",
+      "subject": "Metformin's mechanism of action",
+      "relation": "has_part",
+      "object": "inhibition of hepatic gluconeogenesis",
+      "polarity": "positive",
+      "modality": "asserted",
+      "page": 1,
+      "paragraph": 6
+    },
+    {
+      "id": "a8",
+      "status": "accepted",
+      "subject": "Metformin",
+      "relation": "activates",
+      "object": "AMP-activated protein kinase",
+      "polarity": "positive",
+      "modality": "asserted",
+      "page": 1,
+      "paragraph": 6
+    },
+    {
+      "id": "a9",
+      "status": "accepted",
+      "subject": "The trial design",
+      "relation": "is_a",
+      "object": "a double-blind randomized controlled trial",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 8
+    },
+    {
+      "id": "a10",
+      "status": "accepted",
+      "subject": "The trial",
+      "relation": "reports_value",
+      "object": "1,204 patients",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 8
+    },
+    {
+      "id": "a11",
+      "status": "accepted",
+      "subject": "The follow-up duration",
+      "relation": "reports_value",
+      "object": "24 weeks",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 8
+    },
+    {
+      "id": "a12",
+      "status": "accepted",
+      "subject": "The primary endpoint",
+      "relation": "is_a",
+      "object": "the change in HbA1c from baseline to week 24",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 8
+    },
+    {
+      "id": "a13",
+      "status": "accepted",
+      "subject": "The metformin group",
+      "relation": "reports_value",
+      "object": "8.1%",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 10
+    },
+    {
+      "id": "a14",
+      "status": "accepted",
+      "subject": "The metformin group",
+      "relation": "lower_than",
+      "object": "the placebo group (p < 0.001)",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 10
+    },
+    {
+      "id": "a15",
+      "status": "accepted",
+      "subject": "The change in body weight",
+      "relation": "reports_value",
+      "object": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 10
+    },
+    {
+      "id": "a16",
+      "status": "accepted",
+      "subject": "Low-density lipoprotein cholesterol",
+      "relation": "reports_value",
+      "object": "during treatment",
+      "polarity": "negative",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 10
+    },
+    {
+      "id": "a17",
+      "status": "accepted",
+      "subject": "Patients with a baseline HbA1c of 9.0% or higher",
+      "relation": "reports_value",
+      "object": "a greater HbA1c reduction",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 10
+    },
+    {
+      "id": "a18",
+      "status": "needs_review",
+      "subject": "The reduction in HbA1c",
+      "relation": "causes",
+      "object": "decreased hepatic glucose production",
+      "polarity": "positive",
+      "modality": "hypothesized",
+      "page": 1,
+      "paragraph": 12
+    },
+    {
+      "id": "a19",
+      "status": "accepted",
+      "subject": "The authors",
+      "relation": "reports_value",
+      "object": "that metformin remains a reasonable first-line therapy",
+      "polarity": "positive",
+      "modality": "recommended",
+      "page": 1,
+      "paragraph": 12
+    },
+    {
+      "id": "a20",
+      "status": "accepted",
+      "subject": "A limitation of the study",
+      "relation": "is_a",
+      "object": "the relatively short follow-up duration",
+      "polarity": "positive",
+      "modality": "reported",
+      "page": 1,
+      "paragraph": 12
+    }
+  ],
+  "evidence": [
+    {
+      "assertion_id": "a1",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 4,
+          "span": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a2",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 4,
+          "span": "The drug also decreased body weight by 2.1 kg.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a3",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 4,
+          "span": "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a4",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 4,
+          "span": "Metformin lowered fasting plasma glucose by 1.8 mmol/L.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a5",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 4,
+          "span": "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a6",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 6,
+          "span": "Metformin is a first-line agent for type 2 diabetes.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a7",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 6,
+          "span": "Its mechanism of action includes inhibition of hepatic gluconeogenesis.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a8",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 6,
+          "span": "Metformin activates AMP-activated protein kinase in the liver.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a9",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 8,
+          "span": "This was a double-blind randomized controlled trial.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a10",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 8,
+          "span": "Across 12 centers, 1,204 patients were randomized.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a11",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 8,
+          "span": "The follow-up duration was 24 weeks.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a12",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 8,
+          "span": "The primary endpoint was the change in HbA1c from baseline to week 24.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a13",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 10,
+          "span": "The metformin group had a mean baseline HbA1c of 8.1%.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a14",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 10,
+          "span": "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a15",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 10,
+          "span": "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a16",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 10,
+          "span": "Low-density lipoprotein cholesterol did not change significantly during treatment.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a17",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 10,
+          "span": "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a18",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 12,
+          "span": "The reduction in HbA1c may be explained by decreased hepatic glucose production.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a19",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 12,
+          "span": "The authors suggest that metformin remains a reasonable first-line therapy.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "assertion_id": "a20",
+      "evidence": [
+        {
+          "page": 1,
+          "paragraph": 12,
+          "span": "A limitation of the study is the relatively short follow-up duration.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "assertions": [
+      {
+        "id": "a1",
+        "status": "accepted",
+        "subject": "Metformin",
+        "relation": "decreases",
+        "object": "HbA1c by 0.9%",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 4
+      },
+      {
+        "id": "a2",
+        "status": "accepted",
+        "subject": "Metformin",
+        "relation": "decreases",
+        "object": "body weight by 2.1 kg",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 4
+      },
+      {
+        "id": "a3",
+        "status": "accepted",
+        "subject": "Serious adverse events",
+        "relation": "reports_value",
+        "object": "3.2% metformin vs 3.4% placebo",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 4
+      },
+      {
+        "id": "a4",
+        "status": "accepted",
+        "subject": "Metformin",
+        "relation": "decreases",
+        "object": "fasting plasma glucose by 1.8 mmol/L",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 4
+      },
+      {
+        "id": "a5",
+        "status": "accepted",
+        "subject": "All-cause mortality",
+        "relation": "reports_value",
+        "object": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+        "polarity": "negative",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 4
+      },
+      {
+        "id": "a6",
+        "status": "accepted",
+        "subject": "Metformin",
+        "relation": "is_a",
+        "object": "a first-line agent for type 2 diabetes",
+        "polarity": "positive",
+        "modality": "asserted",
+        "page": 1,
+        "paragraph": 6
+      },
+      {
+        "id": "a7",
+        "status": "accepted",
+        "subject": "Metformin's mechanism of action",
+        "relation": "has_part",
+        "object": "inhibition of hepatic gluconeogenesis",
+        "polarity": "positive",
+        "modality": "asserted",
+        "page": 1,
+        "paragraph": 6
+      },
+      {
+        "id": "a8",
+        "status": "accepted",
+        "subject": "Metformin",
+        "relation": "activates",
+        "object": "AMP-activated protein kinase",
+        "polarity": "positive",
+        "modality": "asserted",
+        "page": 1,
+        "paragraph": 6
+      },
+      {
+        "id": "a9",
+        "status": "accepted",
+        "subject": "The trial design",
+        "relation": "is_a",
+        "object": "a double-blind randomized controlled trial",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 8
+      },
+      {
+        "id": "a10",
+        "status": "accepted",
+        "subject": "The trial",
+        "relation": "reports_value",
+        "object": "1,204 patients",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 8
+      },
+      {
+        "id": "a11",
+        "status": "accepted",
+        "subject": "The follow-up duration",
+        "relation": "reports_value",
+        "object": "24 weeks",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 8
+      },
+      {
+        "id": "a12",
+        "status": "accepted",
+        "subject": "The primary endpoint",
+        "relation": "is_a",
+        "object": "the change in HbA1c from baseline to week 24",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 8
+      },
+      {
+        "id": "a13",
+        "status": "accepted",
+        "subject": "The metformin group",
+        "relation": "reports_value",
+        "object": "8.1%",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 10
+      },
+      {
+        "id": "a14",
+        "status": "accepted",
+        "subject": "The metformin group",
+        "relation": "lower_than",
+        "object": "the placebo group (p < 0.001)",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 10
+      },
+      {
+        "id": "a15",
+        "status": "accepted",
+        "subject": "The change in body weight",
+        "relation": "reports_value",
+        "object": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 10
+      },
+      {
+        "id": "a16",
+        "status": "accepted",
+        "subject": "Low-density lipoprotein cholesterol",
+        "relation": "reports_value",
+        "object": "during treatment",
+        "polarity": "negative",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 10
+      },
+      {
+        "id": "a17",
+        "status": "accepted",
+        "subject": "Patients with a baseline HbA1c of 9.0% or higher",
+        "relation": "reports_value",
+        "object": "a greater HbA1c reduction",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 10
+      },
+      {
+        "id": "a18",
+        "status": "needs_review",
+        "subject": "The reduction in HbA1c",
+        "relation": "causes",
+        "object": "decreased hepatic glucose production",
+        "polarity": "positive",
+        "modality": "hypothesized",
+        "page": 1,
+        "paragraph": 12
+      },
+      {
+        "id": "a19",
+        "status": "accepted",
+        "subject": "The authors",
+        "relation": "reports_value",
+        "object": "that metformin remains a reasonable first-line therapy",
+        "polarity": "positive",
+        "modality": "recommended",
+        "page": 1,
+        "paragraph": 12
+      },
+      {
+        "id": "a20",
+        "status": "accepted",
+        "subject": "A limitation of the study",
+        "relation": "is_a",
+        "object": "the relatively short follow-up duration",
+        "polarity": "positive",
+        "modality": "reported",
+        "page": 1,
+        "paragraph": 12
+      }
+    ]
+  },
+  "quality": {
+    "summary": {
+      "assertion_count": 20,
+      "flagged_count": 0,
+      "flag_counts": {}
+    },
+    "report": {
+      "assertion_count": 20,
+      "flagged_count": 0,
+      "flag_counts": {},
+      "results": [
+        {
+          "id": "a1",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a2",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a3",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a4",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a5",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a6",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a7",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a8",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a9",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a10",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a11",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a12",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a13",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a14",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a15",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a16",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a17",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a18",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a19",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "id": "a20",
+          "flags": [],
+          "notes": []
+        }
+      ],
+      "flags_are_review_prompts_not_errors": true
+    }
+  },
+  "validation": {
+    "schema_version": "1.0",
+    "ok": 20,
+    "errors": 0,
+    "warnings": 0
+  },
+  "sources": {
+    "metadata": {
+      "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+      "authors": [
+        "Example Authors"
+      ],
+      "year": 2024,
+      "doi": "10.0000/example.metformin",
+      "venue": "Example Journal",
+      "version": "1.0",
+      "metadata_source": "case_json"
+    },
+    "extraction": "/tmp/np_example_full/extraction",
+    "materials": [
+      "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/extraction/paper_text.md",
+      "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/example_output/evidence_report.md",
+      "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/sample_paper.txt"
+    ]
+  },
+  "uncertainty": [
+    "paper doi not available in case.json; source metadata is incomplete."
+  ],
+  "changes": [
+    {
+      "action": "validated_and_exported",
+      "assertions": 20,
+      "validation_errors": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "nanopublications.json",
+      "kind": "nanopublications"
+    },
+    {
+      "path": "nanopublications.trig",
+      "kind": "rdf_trig"
+    },
+    {
+      "path": "assertions.tsv",
+      "kind": "assertions_table"
+    },
+    {
+      "path": "evidence_report.md",
+      "kind": "evidence_report"
+    },
+    {
+      "path": "evidence_report.docx",
+      "kind": "editable_office_report"
+    },
+    {
+      "path": "evidence_report.pdf",
+      "kind": "report_preview_pdf"
+    },
+    {
+      "path": "report_preview-1.png",
+      "kind": "report_preview_page"
+    },
+    {
+      "path": "report_preview-2.png",
+      "kind": "report_preview_page"
+    }
+  ],
+  "runtime": {
+    "seconds": 2.1,
+    "model_calls": 0,
+    "generated_at": "2026-11-29T10:23:16.430588+00:00",
+    "total_seconds": 2.88
+  },
+  "output_contract": {
+    "declared": {
+      "fields": [
+        "case_id",
+        "paper",
+        "nanopublications",
+        "assertions",
+        "evidence",
+        "quality",
+        "status",
+        "uncertainty",
+        "artifacts"
+      ]
+    },
+    "filled": {
+      "case_id": "synthetic-metformin-01",
+      "paper": {
+        "title": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes",
+        "authors": [
+          "Example Authors"
+        ],
+        "year": 2024,
+        "doi": "10.0000/example.metformin",
+        "venue": "Example Journal",
+        "version": "1.0",
+        "metadata_source": "case_json"
+      },
+      "nanopublications": [
+        {
+          "id": "a1",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a1",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "reduced",
+              "relation": "decreases",
+              "iri": "http://purl.org/np/relation/decreases"
+            },
+            "object": {
+              "text": "HbA1c by 0.9%",
+              "type": "value"
+            },
+            "qualifiers": [
+              {
+                "predicate": "comparator",
+                "object": "placebo"
+              },
+              {
+                "predicate": "duration",
+                "object": "24 weeks"
+              }
+            ],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote states direction and magnitude"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes.",
+              "page": 1,
+              "paragraph": 4,
+              "start_char": 105,
+              "end_char": 229,
+              "sentence_index": 1,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363364+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a2",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a2",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "decreased",
+              "relation": "decreases",
+              "iri": "http://purl.org/np/relation/decreases"
+            },
+            "object": {
+              "text": "body weight by 2.1 kg",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The drug also decreased body weight by 2.1 kg.",
+              "page": 1,
+              "paragraph": 4,
+              "start_char": 229,
+              "end_char": 276,
+              "sentence_index": 2,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363406+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a3",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a3",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Serious adverse events",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "were reported in",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "3.2% metformin vs 3.4% placebo",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients.",
+              "page": 1,
+              "paragraph": 4,
+              "start_char": 276,
+              "end_char": 389,
+              "sentence_index": 3,
+              "evidence_type": "direct",
+              "sufficiency": "sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363424+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a4",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a4",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "lowered",
+              "relation": "decreases",
+              "iri": "http://purl.org/np/relation/decreases"
+            },
+            "object": {
+              "text": "fasting plasma glucose by 1.8 mmol/L",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Metformin lowered fasting plasma glucose by 1.8 mmol/L.",
+              "page": 1,
+              "paragraph": 4,
+              "start_char": 389,
+              "end_char": 445,
+              "sentence_index": 4,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363441+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a5",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a5",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "All-cause mortality",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "showed no significant difference",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "negative",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote with statistics"
+            }
+          },
+          "evidence": [
+            {
+              "span": "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38).",
+              "page": 1,
+              "paragraph": 4,
+              "start_char": 445,
+              "end_char": 605,
+              "sentence_index": 5,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363458+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a6",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a6",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "is",
+              "relation": "is_a",
+              "iri": "http://purl.org/np/relation/is_a"
+            },
+            "object": {
+              "text": "a first-line agent for type 2 diabetes",
+              "type": "class"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "asserted",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Metformin is a first-line agent for type 2 diabetes.",
+              "page": 1,
+              "paragraph": 6,
+              "start_char": 621,
+              "end_char": 674,
+              "sentence_index": 1,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363474+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a7",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a7",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin's mechanism of action",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "includes",
+              "relation": "has_part",
+              "iri": "http://purl.org/np/relation/has_part"
+            },
+            "object": {
+              "text": "inhibition of hepatic gluconeogenesis",
+              "type": "entity"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "asserted",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Its mechanism of action includes inhibition of hepatic gluconeogenesis.",
+              "page": 1,
+              "paragraph": 6,
+              "start_char": 674,
+              "end_char": 746,
+              "sentence_index": 2,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363484+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a8",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a8",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Metformin",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "activates",
+              "relation": "activates",
+              "iri": "http://purl.org/np/relation/activates"
+            },
+            "object": {
+              "text": "AMP-activated protein kinase",
+              "type": "entity"
+            },
+            "qualifiers": [
+              {
+                "predicate": "location",
+                "object": "liver"
+              }
+            ],
+            "polarity": "positive",
+            "modality": "asserted",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Metformin activates AMP-activated protein kinase in the liver.",
+              "page": 1,
+              "paragraph": 6,
+              "start_char": 746,
+              "end_char": 808,
+              "sentence_index": 3,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363494+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a9",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a9",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The trial design",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "was",
+              "relation": "is_a",
+              "iri": "http://purl.org/np/relation/is_a"
+            },
+            "object": {
+              "text": "a double-blind randomized controlled trial",
+              "type": "class"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "This was a double-blind randomized controlled trial.",
+              "page": 1,
+              "paragraph": 8,
+              "start_char": 819,
+              "end_char": 872,
+              "sentence_index": 1,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363504+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a10",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a10",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The trial",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "randomized",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "1,204 patients",
+              "type": "value"
+            },
+            "qualifiers": [
+              {
+                "predicate": "setting",
+                "object": "12 centers"
+              }
+            ],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Across 12 centers, 1,204 patients were randomized.",
+              "page": 1,
+              "paragraph": 8,
+              "start_char": 872,
+              "end_char": 923,
+              "sentence_index": 2,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363514+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a11",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a11",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The follow-up duration",
+              "type": "metric"
+            },
+            "predicate": {
+              "text": "was",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "24 weeks",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The follow-up duration was 24 weeks.",
+              "page": 1,
+              "paragraph": 8,
+              "start_char": 923,
+              "end_char": 960,
+              "sentence_index": 3,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363523+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a12",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a12",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The primary endpoint",
+              "type": "metric"
+            },
+            "predicate": {
+              "text": "was",
+              "relation": "is_a",
+              "iri": "http://purl.org/np/relation/is_a"
+            },
+            "object": {
+              "text": "the change in HbA1c from baseline to week 24",
+              "type": "class"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The primary endpoint was the change in HbA1c from baseline to week 24.",
+              "page": 1,
+              "paragraph": 8,
+              "start_char": 960,
+              "end_char": 1030,
+              "sentence_index": 4,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363536+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a13",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a13",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The metformin group",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "had a mean baseline HbA1c of",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "8.1%",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The metformin group had a mean baseline HbA1c of 8.1%.",
+              "page": 1,
+              "paragraph": 10,
+              "start_char": 1041,
+              "end_char": 1096,
+              "sentence_index": 1,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363549+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a14",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a14",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The metformin group",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "showed a lower HbA1c than",
+              "relation": "lower_than",
+              "iri": "http://purl.org/np/relation/lower_than"
+            },
+            "object": {
+              "text": "the placebo group (p < 0.001)",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote with p-value"
+            }
+          },
+          "evidence": [
+            {
+              "span": "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001).",
+              "page": 1,
+              "paragraph": 10,
+              "start_char": 1096,
+              "end_char": 1185,
+              "sentence_index": 2,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363559+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a15",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a15",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The change in body weight",
+              "type": "metric"
+            },
+            "predicate": {
+              "text": "was",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group.",
+              "page": 1,
+              "paragraph": 10,
+              "start_char": 1185,
+              "end_char": 1280,
+              "sentence_index": 3,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363569+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a16",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a16",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Low-density lipoprotein cholesterol",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "did not change significantly",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "during treatment",
+              "type": "claim"
+            },
+            "qualifiers": [],
+            "polarity": "negative",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "Low-density lipoprotein cholesterol did not change significantly during treatment.",
+              "page": 1,
+              "paragraph": 10,
+              "start_char": 1280,
+              "end_char": 1363,
+              "sentence_index": 4,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363586+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a17",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a17",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "Patients with a baseline HbA1c of 9.0% or higher",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "had",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "a greater HbA1c reduction",
+              "type": "value"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "subgroup analysis quote"
+            }
+          },
+          "evidence": [
+            {
+              "span": "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher.",
+              "page": 1,
+              "paragraph": 10,
+              "start_char": 1363,
+              "end_char": 1467,
+              "sentence_index": 5,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363595+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a18",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a18",
+          "status": "needs_review",
+          "assertion": {
+            "subject": {
+              "text": "The reduction in HbA1c",
+              "type": "metric"
+            },
+            "predicate": {
+              "text": "may be explained by",
+              "relation": "causes",
+              "iri": "http://purl.org/np/relation/causes"
+            },
+            "object": {
+              "text": "decreased hepatic glucose production",
+              "type": "entity"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "hypothesized",
+            "confidence": {
+              "level": "medium",
+              "basis": "hedged explanation in source"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The reduction in HbA1c may be explained by decreased hepatic glucose production.",
+              "page": 1,
+              "paragraph": 12,
+              "start_char": 1481,
+              "end_char": 1562,
+              "sentence_index": 1,
+              "evidence_type": "inference",
+              "sufficiency": "partial",
+              "rationale": "hedged; not a definitive causal claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363606+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [
+            "hedged_statement"
+          ],
+          "errors": []
+        },
+        {
+          "id": "a19",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a19",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "The authors",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "suggest",
+              "relation": "reports_value",
+              "iri": "http://purl.org/np/relation/reports_value"
+            },
+            "object": {
+              "text": "that metformin remains a reasonable first-line therapy",
+              "type": "claim"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "recommended",
+            "confidence": {
+              "level": "medium",
+              "basis": "author recommendation"
+            }
+          },
+          "evidence": [
+            {
+              "span": "The authors suggest that metformin remains a reasonable first-line therapy.",
+              "page": 1,
+              "paragraph": 12,
+              "start_char": 1562,
+              "end_char": 1638,
+              "sentence_index": 2,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363618+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        },
+        {
+          "id": "a20",
+          "iri": "http://purl.org/np/local/synthetic-metformin-01/a20",
+          "status": "accepted",
+          "assertion": {
+            "subject": {
+              "text": "A limitation of the study",
+              "type": "entity"
+            },
+            "predicate": {
+              "text": "is",
+              "relation": "is_a",
+              "iri": "http://purl.org/np/relation/is_a"
+            },
+            "object": {
+              "text": "the relatively short follow-up duration",
+              "type": "class"
+            },
+            "qualifiers": [],
+            "polarity": "positive",
+            "modality": "reported",
+            "confidence": {
+              "level": "high",
+              "basis": "direct statement"
+            }
+          },
+          "evidence": [
+            {
+              "span": "A limitation of the study is the relatively short follow-up duration.",
+              "page": 1,
+              "paragraph": 12,
+              "start_char": 1638,
+              "end_char": 1707,
+              "sentence_index": 3,
+              "evidence_type": "direct",
+              "sufficiency": "minimal_sufficient",
+              "rationale": "direct quote states the claim",
+              "evidence_verified": true,
+              "match": "exact_page"
+            }
+          ],
+          "provenance": {
+            "method": "deepseek+nanopub-skill",
+            "created_at": "2026-11-29T10:23:14.363627+00:00"
+          },
+          "publication_info": {
+            "creator": "nanopub-skill v1.0",
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "version": "1.0",
+            "published": "2026-11-29"
+          },
+          "flags": [],
+          "errors": []
+        }
+      ],
+      "assertions": [
+        {
+          "id": "a1",
+          "status": "accepted",
+          "subject": "Metformin",
+          "relation": "decreases",
+          "object": "HbA1c by 0.9%",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 4
+        },
+        {
+          "id": "a2",
+          "status": "accepted",
+          "subject": "Metformin",
+          "relation": "decreases",
+          "object": "body weight by 2.1 kg",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 4
+        },
+        {
+          "id": "a3",
+          "status": "accepted",
+          "subject": "Serious adverse events",
+          "relation": "reports_value",
+          "object": "3.2% metformin vs 3.4% placebo",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 4
+        },
+        {
+          "id": "a4",
+          "status": "accepted",
+          "subject": "Metformin",
+          "relation": "decreases",
+          "object": "fasting plasma glucose by 1.8 mmol/L",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 4
+        },
+        {
+          "id": "a5",
+          "status": "accepted",
+          "subject": "All-cause mortality",
+          "relation": "reports_value",
+          "object": "metformin vs placebo (HR 0.94, 95% CI 0.82 to 1.08, p = 0.38)",
+          "polarity": "negative",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 4
+        },
+        {
+          "id": "a6",
+          "status": "accepted",
+          "subject": "Metformin",
+          "relation": "is_a",
+          "object": "a first-line agent for type 2 diabetes",
+          "polarity": "positive",
+          "modality": "asserted",
+          "page": 1,
+          "paragraph": 6
+        },
+        {
+          "id": "a7",
+          "status": "accepted",
+          "subject": "Metformin's mechanism of action",
+          "relation": "has_part",
+          "object": "inhibition of hepatic gluconeogenesis",
+          "polarity": "positive",
+          "modality": "asserted",
+          "page": 1,
+          "paragraph": 6
+        },
+        {
+          "id": "a8",
+          "status": "accepted",
+          "subject": "Metformin",
+          "relation": "activates",
+          "object": "AMP-activated protein kinase",
+          "polarity": "positive",
+          "modality": "asserted",
+          "page": 1,
+          "paragraph": 6
+        },
+        {
+          "id": "a9",
+          "status": "accepted",
+          "subject": "The trial design",
+          "relation": "is_a",
+          "object": "a double-blind randomized controlled trial",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 8
+        },
+        {
+          "id": "a10",
+          "status": "accepted",
+          "subject": "The trial",
+          "relation": "reports_value",
+          "object": "1,204 patients",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 8
+        },
+        {
+          "id": "a11",
+          "status": "accepted",
+          "subject": "The follow-up duration",
+          "relation": "reports_value",
+          "object": "24 weeks",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 8
+        },
+        {
+          "id": "a12",
+          "status": "accepted",
+          "subject": "The primary endpoint",
+          "relation": "is_a",
+          "object": "the change in HbA1c from baseline to week 24",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 8
+        },
+        {
+          "id": "a13",
+          "status": "accepted",
+          "subject": "The metformin group",
+          "relation": "reports_value",
+          "object": "8.1%",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 10
+        },
+        {
+          "id": "a14",
+          "status": "accepted",
+          "subject": "The metformin group",
+          "relation": "lower_than",
+          "object": "the placebo group (p < 0.001)",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 10
+        },
+        {
+          "id": "a15",
+          "status": "accepted",
+          "subject": "The change in body weight",
+          "relation": "reports_value",
+          "object": "-2.1 kg in the metformin group and -0.4 kg in the placebo group",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 10
+        },
+        {
+          "id": "a16",
+          "status": "accepted",
+          "subject": "Low-density lipoprotein cholesterol",
+          "relation": "reports_value",
+          "object": "during treatment",
+          "polarity": "negative",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 10
+        },
+        {
+          "id": "a17",
+          "status": "accepted",
+          "subject": "Patients with a baseline HbA1c of 9.0% or higher",
+          "relation": "reports_value",
+          "object": "a greater HbA1c reduction",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 10
+        },
+        {
+          "id": "a18",
+          "status": "needs_review",
+          "subject": "The reduction in HbA1c",
+          "relation": "causes",
+          "object": "decreased hepatic glucose production",
+          "polarity": "positive",
+          "modality": "hypothesized",
+          "page": 1,
+          "paragraph": 12
+        },
+        {
+          "id": "a19",
+          "status": "accepted",
+          "subject": "The authors",
+          "relation": "reports_value",
+          "object": "that metformin remains a reasonable first-line therapy",
+          "polarity": "positive",
+          "modality": "recommended",
+          "page": 1,
+          "paragraph": 12
+        },
+        {
+          "id": "a20",
+          "status": "accepted",
+          "subject": "A limitation of the study",
+          "relation": "is_a",
+          "object": "the relatively short follow-up duration",
+          "polarity": "positive",
+          "modality": "reported",
+          "page": 1,
+          "paragraph": 12
+        }
+      ],
+      "evidence": [
+        {
+          "assertion_id": "a1",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 4,
+              "span": "Metformin reduced glycated hemoglobin (HbA1c) by 0.9% compared with placebo over 24 weeks in patients with type 2 diabetes.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 4,
+              "span": "The drug also decreased body weight by 2.1 kg.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 4,
+              "span": "Serious adverse events were reported in 3.2% of metformin-treated patients and 3.4% of placebo-treated patients.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 4,
+              "span": "Metformin lowered fasting plasma glucose by 1.8 mmol/L.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 4,
+              "span": "There was no significant difference in all-cause mortality between the metformin group and the placebo group (hazard ratio 0.94, 95% CI 0.82 to 1.08, p = 0.38).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 6,
+              "span": "Metformin is a first-line agent for type 2 diabetes.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 6,
+              "span": "Its mechanism of action includes inhibition of hepatic gluconeogenesis.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 6,
+              "span": "Metformin activates AMP-activated protein kinase in the liver.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a9",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 8,
+              "span": "This was a double-blind randomized controlled trial.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a10",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 8,
+              "span": "Across 12 centers, 1,204 patients were randomized.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a11",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 8,
+              "span": "The follow-up duration was 24 weeks.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a12",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 8,
+              "span": "The primary endpoint was the change in HbA1c from baseline to week 24.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a13",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 10,
+              "span": "The metformin group had a mean baseline HbA1c of 8.1%.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a14",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 10,
+              "span": "At week 24, the metformin group showed a lower HbA1c than the placebo group (p < 0.001).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a15",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 10,
+              "span": "The change in body weight was -2.1 kg in the metformin group and -0.4 kg in the placebo group.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a16",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 10,
+              "span": "Low-density lipoprotein cholesterol did not change significantly during treatment.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a17",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 10,
+              "span": "A subgroup analysis found a greater HbA1c reduction in patients with a baseline HbA1c of 9.0% or higher.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a18",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 12,
+              "span": "The reduction in HbA1c may be explained by decreased hepatic glucose production.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a19",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 12,
+              "span": "The authors suggest that metformin remains a reasonable first-line therapy.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "assertion_id": "a20",
+          "evidence": [
+            {
+              "page": 1,
+              "paragraph": 12,
+              "span": "A limitation of the study is the relatively short follow-up duration.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "quality": {
+        "summary": {
+          "assertion_count": 20,
+          "flagged_count": 0,
+          "flag_counts": {}
+        },
+        "report": {
+          "assertion_count": 20,
+          "flagged_count": 0,
+          "flag_counts": {},
+          "results": [
+            {
+              "id": "a1",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a2",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a3",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a4",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a5",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a6",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a7",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a8",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a9",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a10",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a11",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a12",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a13",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a14",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a15",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a16",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a17",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a18",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a19",
+              "flags": [],
+              "notes": []
+            },
+            {
+              "id": "a20",
+              "flags": [],
+              "notes": []
+            }
+          ],
+          "flags_are_review_prompts_not_errors": true
+        }
+      },
+      "status": "success",
+      "uncertainty": [
+        "paper doi not available in case.json; source metadata is incomplete."
+      ],
+      "artifacts": [
+        {
+          "path": "nanopublications.json",
+          "kind": "nanopublications"
+        },
+        {
+          "path": "nanopublications.trig",
+          "kind": "rdf_trig"
+        },
+        {
+          "path": "assertions.tsv",
+          "kind": "assertions_table"
+        },
+        {
+          "path": "evidence_report.md",
+          "kind": "evidence_report"
+        },
+        {
+          "path": "evidence_report.docx",
+          "kind": "editable_office_report"
+        },
+        {
+          "path": "evidence_report.pdf",
+          "kind": "report_preview_pdf"
+        },
+        {
+          "path": "report_preview-1.png",
+          "kind": "report_preview_page"
+        },
+        {
+          "path": "report_preview-2.png",
+          "kind": "report_preview_page"
+        }
+      ]
+    },
+    "unmapped": []
+  },
+  "steps": [
+    {
+      "step": "extract",
+      "exit": 0,
+      "stdout_tail": "t_layer\": true,\n  \"metadata\": {\n    \"title\": \"Metformin and Cardiovascular Outcomes in Type 2 Diabetes\",\n    \"authors\": [\n      \"Example Authors\"\n    ],\n    \"year\": 2024,\n    \"doi\": \"10.0000/example.metformin\",\n    \"venue\": \"Example Journal\",\n    \"version\": \"1.0\",\n    \"metadata_source\": \"case_json\"\n  },\n  \"previews\": [],\n  \"extraction_dir\": \"/tmp/np_example_full/extraction\",\n  \"elapsed_s\": 0.08\n}\n"
+    },
+    {
+      "step": "assertions",
+      "note": "using /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/nanopub/examples/assertions.json"
+    },
+    {
+      "step": "validate",
+      "exit": 0,
+      "stdout_tail": "{\n  \"assertion_count\": 20,\n  \"ok\": 20,\n  \"errors\": 0,\n  \"warnings\": 0\n}\n"
+    },
+    {
+      "step": "export",
+      "exit": 0,
+      "stdout_tail": "{\n  \"case_id\": \"synthetic-metformin-01\",\n  \"status\": \"success\",\n  \"assertions\": 20,\n  \"accepted\": 19,\n  \"validation_errors\": 0,\n  \"quality_flags\": 0\n}\n"
+    }
+  ],
+  "_note": "EXAMPLE ONLY: output of the nanopub pipeline on the synthetic paper examples/sample_paper.txt. Not an official case, answer or score.",
+  "artifacts_note": "evidence_report.docx/.pdf and report_preview-*.png were generated in the local run but are omitted from this text-only Skill resource; the runtime output directory retains them."
+}
