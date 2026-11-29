@@ -81,7 +81,7 @@ def main() -> int:
     rows = rows[:args.top]
     os.makedirs(args.out, exist_ok=True)
     header = ["term", "count", "pages", "category", "suggested_target", "note", "expansion"]
-    for name in ("terms_candidates.tsv", "glossary_seed.tsv"):
+    for name in ("terms_candidates.txt", "glossary_seed.txt"):
         with open(os.path.join(args.out, name), "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=header, delimiter="\t")
             w.writeheader(); w.writerows(rows)

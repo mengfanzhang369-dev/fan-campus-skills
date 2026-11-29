@@ -2,7 +2,7 @@
 
 ## File
 
-`glossary.tsv`, UTF-8, tab-separated, header required:
+`glossary.txt`, UTF-8, tab-separated, header required:
 
 ```tsv
 source	target	category	note
@@ -51,9 +51,9 @@ as `term_consistency`.
 
 ## Maintenance
 
-- Keep the glossary next to the translation (`glossary.tsv`).
+- Keep the glossary next to the translation (`glossary.txt`).
 - Add a `note` for ambiguous choices, e.g. “MACE 首次出现括注原文”.
-- Reuse a domain glossary across papers by copying the TSV and adding new
+- Reuse a domain glossary across papers by copying the tab-separated file and adding new
   entries; run `glossary.py` to catch conflicts.
 - Unused entries are allowed; they are visible in `glossary.json` and can be
   pruned after the run.

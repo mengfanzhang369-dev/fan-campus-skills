@@ -36,7 +36,7 @@ translation.
 | `/input/case.json` | `case_id`; optional `title`, `authors`, `year`, `doi`, `venue`, `source_lang`, `target_lang`, `paper` path |
 | `/input/task.md` | task text; read it before choosing the target language |
 | paper | PDF or UTF-8 text; PDF may have a text layer or be scanned |
-| optional glossary | `glossary.tsv` supplied by the case; otherwise build one |
+| optional glossary | `glossary.txt` supplied by the case; otherwise build one |
 
 `target_lang` defaults to `zh` only when the task is Chinese; otherwise read it
 from the case. Do not guess metadata that is absent.
@@ -47,8 +47,8 @@ from the case. Do not guess metadata that is absent.
 | --- | --- |
 | `result.json` | contract fields, status, uncertainty, artifacts |
 | `translation.json` | full bilingual segments with page/paragraph ids |
-| `bilingual.md` / `bilingual.tsv` | human-readable and flat alignment |
-| `glossary.tsv` | locked glossary actually used |
+| `bilingual.md` / `bilingual.txt` | human-readable and flat alignment |
+| `glossary.txt` | locked glossary actually used |
 | `validation_report.json` | coverage, term/number/citation/negation checks, flags |
 | `quality_report.json` | local quality index (regression heuristic, not official) |
 | `translation_report.md` | QA summary and flagged segments |
@@ -82,12 +82,12 @@ Read `extraction/extraction.json` first:
 python3 scripts/terms.py --extraction /app/output/extraction --out /app/output
 ```
 
-`terms_candidates.tsv` is a candidate list, not a glossary. It includes
+`terms_candidates.txt` is a candidate list, not a glossary. It includes
 abbreviations, expansions, repeated phrases and domain words with page numbers.
 
 ### 3. Build and lock the glossary
 
-Create `/app/work/glossary.tsv` with exactly these columns:
+Create `/app/work/glossary.txt` with exactly these columns:
 
 ```tsv
 source	target	category	note
@@ -107,7 +107,7 @@ Rules:
   whole document.
 
 ```bash
-python3 scripts/glossary.py --glossary /app/work/glossary.tsv --out /app/work/glossary.json
+python3 scripts/glossary.py --glossary /app/work/glossary.txt --out /app/work/glossary.json
 ```
 
 Duplicate source terms with different targets are hard errors.
@@ -150,7 +150,7 @@ A ready prompt template is in `reference/PROMPT.md`.
 
 ```bash
 python3 scripts/run_case.py --case /input/case.json --out /app/output \
-  --translations /app/work/translations.json --glossary /app/work/glossary.tsv
+  --translations /app/work/translations.json --glossary /app/work/glossary.txt
 ```
 
 Or run the pieces:
@@ -194,7 +194,7 @@ Common flags and fixes:
 
 ## Glossary format
 
-TSV, UTF-8, header required. `source` and `target` are required; `category` and
+Tab-separated UTF-8 text, header required. `source` and `target` are required; `category` and
 `note` are optional but recommended. Matching is case-insensitive and
 whitespace-flexible with word boundaries; Chinese targets are substring
 matched. Do not put regex in the glossary.
@@ -216,9 +216,9 @@ number or a fabricated citation.
 ```bash
 python3 scripts/extract.py --case examples/case.json --out /tmp/demo
 python3 scripts/terms.py --extraction /tmp/demo/extraction --out /tmp/demo
-# copy examples/glossary.tsv to /tmp/demo/glossary.tsv
+# copy examples/glossary.txt to /tmp/demo/glossary.txt
 python3 scripts/run_case.py --case examples/case.json --out /tmp/demo \
-  --translations examples/translations.json --glossary examples/glossary.tsv
+  --translations examples/translations.json --glossary examples/glossary.txt
 ```
 
 Expected: `status=success`, 9 segments, 8 translated + 1 skipped reference

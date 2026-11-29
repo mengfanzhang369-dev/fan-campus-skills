@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and lock a bilingual glossary.
 
-    python3 scripts/glossary.py --glossary work/glossary.tsv --out work/glossary.json
+    python3 scripts/glossary.py --glossary work/glossary.txt --out work/glossary.json
 
 The glossary is the single source of truth for terminology. A source term may
 appear once and must have exactly one non-empty target. Duplicate entries with

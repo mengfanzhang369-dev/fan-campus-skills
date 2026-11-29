@@ -47,12 +47,14 @@ def main() -> int:
         return 1
     run("terms.py", ["--extraction", os.path.join(args.out, "extraction"), "--out", args.out])
 
-    glossary_tsv = first_existing([
-        args.glossary, os.path.join(args.out, "glossary.tsv"),
-        os.path.join(args.out, "work", "glossary.tsv"), "/app/work/glossary.tsv"])
+    glossary_txt = first_existing([
+        args.glossary, os.path.join(args.out, "glossary.txt"),
+        os.path.join(args.out, "work", "glossary.txt"), "/app/work/glossary.txt",
+        os.path.join(args.out, "glossary.tsv"), os.path.join(args.out, "work", "glossary.tsv"),
+        "/app/work/glossary.tsv"])
     glossary_json = os.path.join(args.out, "glossary.json")
-    if glossary_tsv:
-        gl = run("glossary.py", ["--glossary", glossary_tsv, "--out", glossary_json])
+    if glossary_txt:
+        gl = run("glossary.py", ["--glossary", glossary_txt, "--out", glossary_json])
         if gl.returncode != 0:
             print(gl.stdout[-1500:])
     else:

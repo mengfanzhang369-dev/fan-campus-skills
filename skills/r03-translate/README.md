@@ -14,7 +14,7 @@ negation, hedging), and untraceable translations.
 extract ──► term candidates ──► translator locks glossary
         ──► translator writes translations.json
         ──► validate (coverage, terms, numbers, citations, formulas, negation)
-        ──► quality summary ──► bilingual MD/TSV + DOCX/PDF/PNG + result.json
+        ──► quality summary ──► bilingual MD + tab-separated text + DOCX/PDF/PNG + result.json
 ```
 
 - `extract.py` parses `pdftotext -bbox-layout` blocks, orders left/right columns,
@@ -28,7 +28,7 @@ extract ──► term candidates ──► translator locks glossary
 - `validate.py` checks that every segment is covered exactly once, every locked
   term is used, and numbers, units, formulas, citations and negation survive.
 - `quality.py` aggregates coverage and retention rates into a local index.
-- `export.py` writes bilingual Markdown/TSV, a locked glossary, a DOCX report
+- `export.py` writes bilingual Markdown and tab-separated text, a locked glossary, a DOCX report
   with a real PDF/PNG preview, and `result.json`.
 
 ## Measured synthetic evidence
@@ -66,12 +66,12 @@ python3 scripts/selftest.py
 python3 scripts/extract.py --case /input/case.json --out /app/output
 python3 scripts/terms.py --extraction /app/output/extraction --out /app/output
 
-# translator creates /app/work/glossary.tsv, then:
-python3 scripts/glossary.py --glossary /app/work/glossary.tsv --out /app/work/glossary.json
+# translator creates /app/work/glossary.txt, then:
+python3 scripts/glossary.py --glossary /app/work/glossary.txt --out /app/work/glossary.json
 
 # translator creates /app/work/translations.json, then:
 python3 scripts/run_case.py --case /input/case.json --out /app/output \
-  --translations /app/work/translations.json --glossary /app/work/glossary.tsv
+  --translations /app/work/translations.json --glossary /app/work/glossary.txt
 ```
 
 `run_case.py` also accepts the translations/glossary from `/app/work` without
@@ -83,8 +83,8 @@ explicit flags.
 | --- | --- |
 | `result.json` | contract fields, status, uncertainty, artifacts |
 | `translation.json` | full bilingual segment set |
-| `bilingual.md` / `bilingual.tsv` | paragraph-aligned EN/ZH |
-| `glossary.tsv` | locked glossary |
+| `bilingual.md` / `bilingual.txt` | paragraph-aligned EN/ZH |
+| `glossary.txt` | locked glossary |
 | `validation_report.json` | coverage, retention rates, per-segment flags |
 | `quality_report.json` | local quality index |
 | `translation_report.md` | QA summary and flagged ids |
@@ -139,7 +139,7 @@ scripts/terms.py            candidate terminology
 scripts/glossary.py         glossary locking
 scripts/validate.py         coverage + retention checks
 scripts/quality.py          local quality summary
-scripts/export.py           bilingual JSON/MD/TSV/DOCX/PDF/PNG + result.json
+scripts/export.py           bilingual JSON/MD/tab-separated text/DOCX/PDF/PNG + result.json
 scripts/run_case.py         orchestration
 scripts/compare.py          baseline vs skill delta
 scripts/selftest.py         regression tests

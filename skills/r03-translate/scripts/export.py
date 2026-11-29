@@ -221,23 +221,23 @@ def main() -> int:
         fh.write("\n".join(lines))
     artifacts["bilingual_md"] = "bilingual.md"
 
-    # bilingual.tsv
-    with open(os.path.join(args.out, "bilingual.tsv"), "w", encoding="utf-8", newline="") as fh:
+    # bilingual.txt
+    with open(os.path.join(args.out, "bilingual.txt"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["id", "page", "paragraph", "status", "source", "target", "terms", "flags", "notes"])
         for r in rows:
             w.writerow([r["id"], r["page"], r["paragraph"], r["status"], r["source"], r["target"],
                         "; ".join(f"{t['source']}={t['target']}" for t in r["terms"]),
                         ",".join(r["flags"]), r["notes"]])
-    artifacts["bilingual_tsv"] = "bilingual.tsv"
+    artifacts["bilingual_txt"] = "bilingual.txt"
 
     # locked glossary
-    with open(os.path.join(args.out, "glossary.tsv"), "w", encoding="utf-8", newline="") as fh:
+    with open(os.path.join(args.out, "glossary.txt"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["source", "target", "category", "note"])
         for e in entries:
             w.writerow([e.get("source", ""), e.get("target", ""), e.get("category", ""), e.get("note", "")])
-    artifacts["glossary_tsv"] = "glossary.tsv"
+    artifacts["glossary_txt"] = "glossary.txt"
 
     # report.md
     rep = [f"# Translation QA report · {meta.get('title') or 'untitled'}", "",

@@ -20,9 +20,12 @@
     "target_lang": "zh",
     "metadata_source": "case_json"
   },
-  "elapsed_s": 0.05,
+  "elapsed_s": 0.06,
   "source_files": [
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/glossary.txt",
     "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/twocolumn.tex",
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/example_output/translation_report.md",
+    "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/example_output/bilingual.md",
     "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/cebfb60a-e35b-4c19-b77f-596f3f7e761d/translate/examples/sample_paper.txt"
   ],
   "segments": 9,

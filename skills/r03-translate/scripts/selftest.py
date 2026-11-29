@@ -46,7 +46,7 @@ def main() -> int:
     tmp = tempfile.mkdtemp(prefix="tr-selftest-")
     case = os.path.join(ROOT, "examples", "case.json")
     trans = os.path.join(ROOT, "examples", "translations.json")
-    gloss = os.path.join(ROOT, "examples", "glossary.tsv")
+    gloss = os.path.join(ROOT, "examples", "glossary.txt")
     ext = os.path.join(tmp, "extraction")
     run("extract.py", ["--case", case, "--out", tmp])
     run("terms.py", ["--extraction", ext, "--out", tmp])

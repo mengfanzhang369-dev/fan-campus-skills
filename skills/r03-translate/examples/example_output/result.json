@@ -1156,14 +1156,14 @@
     },
     {
       "action": "exported",
-      "at": "2026-11-29T11:24:20.724971+00:00"
+      "at": "2026-11-29T12:07:11.966875+00:00"
     }
   ],
   "artifacts": {
     "translation_json": "translation.json",
     "bilingual_md": "bilingual.md",
-    "bilingual_tsv": "bilingual.tsv",
-    "glossary_tsv": "glossary.tsv",
+    "bilingual_txt": "bilingual.txt",
+    "glossary_txt": "glossary.txt",
     "report_md": "translation_report.md",
     "docx": "bilingual_report.docx",
     "previews": [
@@ -1173,9 +1173,9 @@
     "pdf": "bilingual_report.pdf"
   },
   "runtime": {
-    "seconds": 2.22,
+    "seconds": 8.3,
     "model_calls": 0,
-    "generated_at": "2026-11-29T11:24:22.947796+00:00"
+    "generated_at": "2026-11-29T12:07:20.263302+00:00"
   },
   "output_contract": {
     "declared": {
