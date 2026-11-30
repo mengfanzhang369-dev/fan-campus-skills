@@ -1,0 +1,62 @@
+{
+  "note": "EXAMPLE ONLY - synthetic demo output, not an official case result and not a score.",
+  "case_id": "demo-kg-001",
+  "status": "success",
+  "papers": [
+    {"source_id": "primary-material.txt", "doi": "10.1000/p1", "title": "Metformin and HbA1c",
+     "authors": ["Li"], "role": "primary"},
+    {"source_id": "secondary-material.txt", "doi": "10.1000/p2", "title": "Metformin and glucose",
+     "authors": ["Wang"], "role": "secondary"}
+  ],
+  "entities": [
+    {"id": "E1", "label": "metformin", "type": "material", "aliases": ["Metformin"],
+     "source_id": "primary-material.txt", "paragraph_id": "p1_sec3_par2",
+     "quote": "metformin reduced HbA1c", "evidence_strength": "direct", "attribution": "author_stated"},
+    {"id": "E2", "label": "HbA1c", "type": "metric", "aliases": [],
+     "source_id": "primary-material.txt", "paragraph_id": "p1_sec3_par2",
+     "quote": "reduced HbA1c by 0.9 percentage points", "evidence_strength": "direct", "attribution": "author_stated"},
+    {"id": "E3", "label": "fasting glucose", "type": "metric", "aliases": [],
+     "source_id": "secondary-material.txt", "paragraph_id": "p2_sec4_par1",
+     "quote": "lowered fasting glucose", "evidence_strength": "direct", "attribution": "author_stated"},
+    {"id": "E4", "label": "CIFAR-10 v1", "type": "material", "aliases": [],
+     "source_id": "primary-material.txt", "paragraph_id": "p1_sec5_par1",
+     "quote": "used CIFAR-10 v1", "evidence_strength": "direct", "attribution": "author_stated"},
+    {"id": "E5", "label": "CIFAR-10 v2", "type": "material", "aliases": [],
+     "source_id": "secondary-material.txt", "paragraph_id": "p2_sec5_par1",
+     "quote": "used CIFAR-10 v2", "evidence_strength": "direct", "attribution": "author_stated"}
+  ],
+  "relations": [
+    {"id": "R1", "source": "E1", "relation": "treats", "target": "E2", "direction": "E1 -> E2",
+     "condition": "adults with type 2 diabetes",
+     "source_id": "primary-material.txt", "paragraph_id": "p1_sec3_par2",
+     "quote": "metformin reduced HbA1c", "evidence_strength": "direct"},
+    {"id": "R2", "source": "E1", "relation": "decreases", "target": "E3", "direction": "E1 -> E3",
+     "condition": "in our cohort",
+     "source_id": "secondary-material.txt", "paragraph_id": "p2_sec4_par1",
+     "quote": "Metformin also lowered fasting glucose", "evidence_strength": "direct"}
+  ],
+  "merges": [
+    {"id": "M1", "entity_a": "E1", "entity_b": "E6", "merged_into": "E1",
+     "basis": "两篇均指同一化合物 metformin", "status": "merged"}
+  ],
+  "conflicts": [
+    {"id": "C1", "entity_a": "E4", "entity_b": "E5", "issue": "CIFAR-10 v1 与 v2 版本不同",
+     "reason": "数据集版本不同，样本可能不同，不得合并"},
+    {"id": "C2", "entity_a": "E2", "entity_b": "E3", "issue": "HbA1c 与 fasting glucose 是不同指标",
+     "reason": "指标不同，不得合并为同一结论"}
+  ],
+  "queries": [
+    {"id": "Q1", "question": "metformin 影响哪些指标？",
+     "results": [{"source": "E1", "relation": "treats", "target": "E2"},
+                 {"source": "E1", "relation": "decreases", "target": "E3"}],
+     "evidence": [{"relation": "R1"}, {"relation": "R2"}], "unresolved": []},
+    {"id": "Q2", "question": "两篇论文用的是同一数据集吗？",
+     "results": [], "evidence": [], "unresolved": ["E4 与 E5 版本不同，未合并"]},
+    {"id": "Q3", "question": "哪些结论只来自第二篇？",
+     "results": [{"source": "E1", "relation": "decreases", "target": "E3"}],
+     "evidence": [{"relation": "R2"}], "unresolved": []}
+  ],
+  "counts": {"entities": 5, "relations": 2, "merges": 1, "conflicts": 2, "queries": 3},
+  "uncertainty": [],
+  "change_log": ["读取两篇材料", "抽实体并绑定 source_id/paragraph_id/quote", "抽关系", "记录合并与冲突", "执行 3 个查询"]
+}

@@ -1,0 +1,2 @@
+[p1_sec3_par2] metformin reduced HbA1c by 0.9 percentage points in adults with type 2 diabetes.
+[p1_sec5_par1] The trial used CIFAR-10 v1 (dataset A).
