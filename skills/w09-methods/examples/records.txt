@@ -1,0 +1,4 @@
+config.yaml: learning_rate=1e-4, batch_size=32, epochs=50, seed=42, optimizer=Adam; hardware=A100 40GB; PyTorch 2.1 / CUDA 12.1.
+Dataset: CIFAR-10 v1, 60000 images, split 45000/5000/10000 (random, seed 42), per-channel normalization.
+Baseline: ResNet-18 (torchvision 0.15), same budget. Metric: top-1 accuracy, mean±std over 3 runs.
+Command: python train.py --config config.yaml. Code: git commit abc1234.

@@ -1,0 +1,54 @@
+{
+  "note": "EXAMPLE ONLY - synthetic demo output, not an official case result and not a score.",
+  "case_id": "demo-methods-001",
+  "status": "success",
+  "section": "methods_and_experiments",
+  "manuscript": "## Methods\n\nWe loaded CIFAR-10 v1 (60,000 images) and applied per-channel normalization. Training used the Adam optimizer with learning rate 1e-4, batch size 32, for 50 epochs with random seed 42, on a single NVIDIA A100 40GB (PyTorch 2.1, CUDA 12.1).\n\n## Experiments\n\nWe split the data into 45000/5000/10000 train/val/test (random, seed 42) and compared against ResNet-18 (torchvision 0.15) under the same budget, reporting top-1 accuracy as mean ± std over 3 runs. Code: git commit abc1234; command: python train.py --config config.yaml.",
+  "steps": [
+    {"id": "st1", "step": "Load CIFAR-10 v1 and apply per-channel normalization",
+     "input": "raw images", "output": "normalized images",
+     "condition": "all splits", "source": "records.txt L2"},
+    {"id": "st2", "step": "Train with Adam at lr=1e-4, batch_size=32, 50 epochs",
+     "input": "normalized train batch", "output": "checkpoint",
+     "condition": "seed 42", "source": "records.txt L1"}
+  ],
+  "settings": {
+    "hardware": "single NVIDIA A100 40GB",
+    "software": "PyTorch 2.1, CUDA 12.1",
+    "random_seed": 42,
+    "repeats": 3,
+    "source": "records.txt L1"
+  },
+  "parameters": [
+    {"name": "learning_rate", "value": "1e-4", "unit": "", "applies_to": "Adam optimizer",
+     "source": "records.txt L1", "verified": true},
+    {"name": "batch_size", "value": "32", "unit": "", "applies_to": "data loader",
+     "source": "records.txt L1", "verified": true},
+    {"name": "epochs", "value": "50", "unit": "", "applies_to": "training",
+     "source": "records.txt L1", "verified": true},
+    {"name": "random_seed", "value": "42", "unit": "", "applies_to": "splits and init",
+     "source": "records.txt L1", "verified": true}
+  ],
+  "datasets": [
+    {"name": "CIFAR-10", "version": "v1", "size": 60000,
+     "preprocessing": "per-channel normalization", "split": "45000/5000/10000",
+     "split_method": "random, seed 42", "purpose": "train/val/test", "source": "records.txt L2"}
+  ],
+  "baselines": [
+    {"name": "ResNet-18", "version": "torchvision 0.15", "budget_matched": true,
+     "metric": "top-1 accuracy, mean±std over 3 runs", "stat_method": "mean ± std"}
+  ],
+  "reproducibility": {
+    "code_version": "git commit abc1234",
+    "environment": "requirements.txt",
+    "commands": ["python train.py --config config.yaml"],
+    "data_access": "CIFAR-10 official download"
+  },
+  "limitations": [
+    {"scope": "single-GPU training", "failure_scenario": "not validated at scale",
+     "status": "author_confirm"}
+  ],
+  "counts": {"steps": 2, "parameters": 4, "datasets": 1, "baselines": 1, "gaps": 1},
+  "uncertainty": ["single-GPU only: whether results hold at scale needs author confirmation"],
+  "change_log": ["读取实验记录", "整理步骤与参数表", "对齐来源", "标注单卡限制"]
+}

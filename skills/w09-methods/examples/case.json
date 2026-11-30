@@ -1,0 +1,11 @@
+{
+  "case_id": "demo-methods-001",
+  "task": "Write the methods and experiments section from the experiment records; cover steps, settings, parameters, datasets, baselines and limitations; keep every number traceable.",
+  "material": "records.txt",
+  "output_contract": {
+    "manuscript": "string",
+    "parameters": "array",
+    "datasets": "array",
+    "baselines": "array"
+  }
+}
