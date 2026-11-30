@@ -1,0 +1,66 @@
+{
+  "note": "EXAMPLE ONLY - synthetic demo output, not an official case result and not a score.",
+  "case_id": "demo-notes-001",
+  "status": "success",
+  "paper": {
+    "title": "Metformin and HbA1c",
+    "authors": [],
+    "year": null,
+    "doi": null,
+    "sections_detected": ["Introduction", "Methods", "Results", "Discussion"]
+  },
+  "outline": [
+    {"id": "o1", "section": "Introduction",
+     "purpose": "提出 metformin 是否降低 HbA1c 的研究问题",
+     "key_points": ["metformin 广泛使用", "是否优于生活方式仍存争议"],
+     "anchor": {"section": "Introduction", "paragraph": 1, "page": 1}},
+    {"id": "o2", "section": "Methods",
+     "purpose": "描述随机对照设计",
+     "key_points": ["1,204 名 2 型糖尿病成人", "24 周", "主要终点为 HbA1c 变化"],
+     "anchor": {"section": "Methods", "paragraph": 1, "page": 1}},
+    {"id": "o3", "section": "Results",
+     "purpose": "报告主要疗效与安全性",
+     "key_points": ["HbA1c 降低 0.9 个百分点，p<0.001", "胃肠道事件 18% vs 9%"],
+     "anchor": {"section": "Results", "paragraph": 1, "page": 1, "table": "Table 1"}},
+    {"id": "o4", "section": "Discussion",
+     "purpose": "给出结论与局限",
+     "key_points": ["对血糖控制有效", "单中心、仅 24 周"],
+     "anchor": {"section": "Discussion", "paragraph": 1, "page": 1}}
+  ],
+  "card": {
+    "research_question": {"text": "metformin 是否降低 2 型糖尿病患者的 HbA1c",
+      "anchor": {"section": "Introduction", "paragraph": 1, "page": 1}},
+    "data": {"text": "1,204 名 2 型糖尿病成人，随机分入 metformin 或安慰剂",
+      "anchor": {"section": "Methods", "paragraph": 1, "page": 1}},
+    "methods": {"text": "随机对照试验，24 周，主要终点为 HbA1c 变化",
+      "anchor": {"section": "Methods", "paragraph": 1, "page": 1}},
+    "findings": [
+      {"text": "HbA1c 降低 0.9 个百分点（p<0.001）",
+       "anchor": {"section": "Results", "paragraph": 1, "page": 1, "table": "Table 1"}},
+      {"text": "胃肠道事件更常见（18% vs 9%）",
+       "anchor": {"section": "Results", "paragraph": 1, "page": 1}}
+    ],
+    "conclusions": {"text": "metformin 在该人群中有效控制血糖",
+      "anchor": {"section": "Discussion", "paragraph": 1, "page": 1}},
+    "limitations": [
+      {"text": "单中心设计", "anchor": {"section": "Discussion", "paragraph": 1, "page": 1}},
+      {"text": "仅 24 周随访，长期效应未知",
+       "anchor": {"section": "Discussion", "paragraph": 1, "page": 1}}
+    ]
+  },
+  "notes": [
+    {"id": "n1", "type": "result", "term": "HbA1c reduction",
+     "content": "metformin 使 HbA1c 降低 0.9 个百分点",
+     "anchor": {"section": "Results", "paragraph": 1, "page": 1, "table": "Table 1"}},
+    {"id": "n2", "type": "result", "term": "gastrointestinal events",
+     "content": "胃肠道事件 18% vs 9%",
+     "anchor": {"section": "Results", "paragraph": 1, "page": 1}},
+    {"id": "n3", "type": "limitation", "term": "follow-up length",
+     "content": "仅 24 周随访，长期效应未知",
+     "anchor": {"section": "Discussion", "paragraph": 1, "page": 1}}
+  ],
+  "counts": {"sections": 4, "notes": 3, "anchored_notes": 3, "unanchored": 0},
+  "sources": {"file": "sample_paper.txt", "pages": [1]},
+  "uncertainty": [],
+  "change_log": ["识别四节结构", "逐节总结", "建卡片六项", "抽知识点并锚点校验"]
+}

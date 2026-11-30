@@ -1,0 +1,11 @@
+Introduction
+Metformin is widely used in type 2 diabetes. Whether it lowers HbA1c beyond lifestyle advice remains debated.
+
+Methods
+We ran a randomized controlled trial in 1,204 adults with type 2 diabetes. Participants received metformin or placebo for 24 weeks. The primary outcome was change in HbA1c.
+
+Results
+Metformin reduced HbA1c by 0.9 percentage points at 24 weeks compared with placebo (p<0.001, Table 1). Gastrointestinal events were more frequent with metformin (18% vs 9%).
+
+Discussion
+Metformin is effective for glycemic control in this population. Limitations: single-center design and a follow-up of only 24 weeks, so long-term effects are unknown.

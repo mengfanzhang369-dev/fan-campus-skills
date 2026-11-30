@@ -1,0 +1,10 @@
+{
+  "case_id": "demo-notes-001",
+  "task": "Build structured reading notes for the paper: section-aligned outline, paper card (question/data/methods/findings/conclusions/limitations) and knowledge notes, each anchored to the source.",
+  "material": "sample_paper.txt",
+  "output_contract": {
+    "outline": "array",
+    "card": "object",
+    "notes": "array"
+  }
+}
