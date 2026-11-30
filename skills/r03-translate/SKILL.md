@@ -1,238 +1,187 @@
 ---
-name: bilingual-paper-translator
-description: Translate a scientific paper into a paragraph-aligned bilingual version with a locked terminology glossary, stable page/paragraph ids, preserved numbers, units, formulas and citation markers, explicit negation/hedge handling, and a mechanical QA report. Use when a case supplies a paper PDF/text plus a translation task requiring terminology consistency, cross-page/cross-column completeness, bilingual alignment and traceable evidence.
+name: scientific-paper-translation
+description: Translate a research paper into a verifiable bilingual (source-target) result. Use when a case supplies an English paper or section and asks for a Chinese translation, a bilingual paragraph table, terminology consistency, or a source-anchored translation with numbers, formulas and citations preserved.
 ---
 
-# Bilingual paper translator
+# 科研文献翻译（Bilingual Translation）
 
-Turn a paper into a **paragraph-aligned bilingual result** that a reviewer can
-check line by line. The Skill is built around four failure modes that generic
-translation prompts do not control:
+目标：把论文（或指定段落区间）翻成**可核验的双语对照结果**，做到「术语稳、段落全、关系准、可复核」——不是只给大意，也不是改写。
 
-1. **术语漂移** — the same term gets different translations in title, abstract,
-   body, figure captions and conclusion.
-2. **漏段/错位** — long text crossing pages or columns loses, repeats or reorders
-   paragraphs.
-3. **关系失真** — numbers, units, formulas, citations, negation and hedges drift.
-4. **不可核验** — a translation cannot be traced back to a specific paragraph,
-   and uncertain passages are smoothed over instead of marked.
+## 工作方式（先读）
 
-The deterministic scripts enforce structure and preservation; the calling model
-does the translation. Scripts never invent a translation.
+**直接产出，不要依赖脚本。** 核心就是两步：
 
-## When to use
+1. 读论文，按段翻译，写出 `segments` 数组 → `/app/output/translation.json`
+2. 写出汇总结果 → `/app/output/result.json`
 
-Use when the task asks for any of: 文献翻译、双语对照、术语一致性、长文分段翻译、
-译文核验、段落级对齐、翻译质量检查. Input is a PDF or text paper plus a case file.
+（可选）本 Skill 目录附带了抽取/校验/导出脚本，绝对路径 `/skills/weekly-skill/scripts/*.py`；**如果脚本跑不起来，就跳过，按下面规则手工写，不影响主产出。**
 
-Do not use for: OCR-only recovery without a translation request; literary
-translation where terminology locking is irrelevant; summarisation instead of
-translation.
+## 一、读输入，定边界
 
-## Inputs
+- 读 `/input/case.json` 和 `/input/task.md`；材料是 `/input` 下的 PDF 或 `.txt/.md` 文本。
+- PDF 用 `pdftotext -layout` 提取（保留分栏/表格的列结构）；没有文字层就按“异常处理”执行。
+- 先确认三件事：**翻什么**（全文/摘要/指定章节/图表题注/表格）、**语言方向**（通常英→中，以题面为准）、**输出契约**（`output_contract` 的字段名 + `case_id`）。
+- 只翻要求的区间，不擅自扩大或缩小；页眉页脚、参考文献条目不混进正文。
 
-| input | requirement |
-| --- | --- |
-| `/input/case.json` | `case_id`; optional `title`, `authors`, `year`, `doi`, `venue`, `source_lang`, `target_lang`, `paper` path |
-| `/input/task.md` | task text; read it before choosing the target language |
-| paper | PDF or UTF-8 text; PDF may have a text layer or be scanned |
-| optional glossary | `glossary.txt` supplied by the case; otherwise build one |
+## 二、先建术语表（术语稳）
 
-`target_lang` defaults to `zh` only when the task is Chinese; otherwise read it
-from the case. Do not guess metadata that is absent.
+- 通读时抽取领域术语、专有名词、缩写、化合物/材料/基因/算法名，建立 `glossary`。
+- 每个术语：`source`（原文）、`target`（统一译名）、`page`（首次出现页）。
+- 全篇强制同一译名：标题、摘要、正文、图注、结论必须一致。
+- 缩写首次出现给“中文全称（缩写）”，此后只用缩写；大小写、连字符保持原样。
+- 术语表是**可执行约束**：翻译每段时对照它，译名不一致就改译文或改表，二者必须统一。
 
-## Outputs (under `/app/output`)
+## 三、按语义边界分段翻译（段落全）
 
-| file | content |
-| --- | --- |
-| `result.json` | contract fields, status, uncertainty, artifacts |
-| `translation.json` | full bilingual segments with page/paragraph ids |
-| `bilingual.md` / `bilingual.txt` | human-readable and flat alignment |
-| `glossary.txt` | locked glossary actually used |
-| `validation_report.json` | coverage, term/number/citation/negation checks, flags |
-| `quality_report.json` | local quality index (regression heuristic, not official) |
-| `translation_report.md` | QA summary and flagged segments |
-| `bilingual_report.docx` + `.pdf` + `report_preview-*.png` | editable report and real rendered preview |
-| `extraction/` | segments, sentences, pages, source text with ids |
+- 按**段/节/句群**切分，不按固定字数硬切。
+- 每段记录 `page`、`paragraph`，做到译文段与原文段一一对应。
+- 跨页/跨栏/跨章节时携带上一段末尾与已定术语作上下文，避免漏段、重复、错位。
+- 公式、图表编号、文献引用标记 `[n]`、上下标在译文中**原样保留**并紧贴对应文字。
 
-`result.json` must contain `case_id`, `status`, `paper`, `translation`,
-`segments`, `glossary`, `evidence`, `quality`, `uncertainty`, `artifacts`, and
-the declared `output_contract` fields.
+## 四、译得准（关系与限定）
 
-## Workflow
+- 数字、单位、百分号、数量级**逐字保留**，不四舍五入、不改写。
+- 指代（this/it/they）译成明确的指代对象，不保留模糊代词。
+- 否定范围与限定词（only/unless/except）不得削弱或加强。
+- 因果/让步（because/thus/although/however）逻辑关系保留，不改写成相反或更强。
+- 译不准或有歧义 → 在 `issues` 标注 `[译注：原文模糊，待人工确认]`，不把猜测当译文。
 
-### 1. Extract with stable ids
+## 五、输出格式（扁平，照这个写）
 
-```bash
-python3 scripts/extract.py --case /input/case.json --out /app/output
-```
-
-Read `extraction/extraction.json` first:
-
-- `text_layer: false` → stop normal translation, report `OCR_required`, render
-  pages, and only proceed if an OCR tool is available. Do not translate page
-  numbers as if they were content.
-- `column_aware: true` → blocks were ordered left column then right column.
-- Each segment id is `p{page}.b{block}.{paragraph}`, e.g. `p3.b7.1`. **Never
-  renumber, merge or split ids**; the id is the alignment key.
-
-### 2. Generate term candidates
-
-```bash
-python3 scripts/terms.py --extraction /app/output/extraction --out /app/output
-```
-
-`terms_candidates.txt` is a candidate list, not a glossary. It includes
-abbreviations, expansions, repeated phrases and domain words with page numbers.
-
-### 3. Build and lock the glossary
-
-Create `/app/work/glossary.txt` with exactly these columns:
-
-```tsv
-source	target	category	note
-metformin	二甲双胍	drug	干预药物
-HbA1c	HbA1c	biomarker	缩写保留原文
-```
-
-Rules:
-
-- Select 15–40 domain terms that affect meaning: interventions, outcomes,
-  diseases, methods, statistics, abbreviations.
-- One source term → exactly one target. No synonyms, no “A/B” alternatives.
-- Keep gene/protein names, trial names and standard abbreviations in Latin
-  script when that is the field convention; write the Chinese full form on first
-  occurrence and keep the abbreviation in the glossary.
-- Lock before translating. If a term is changed later, re-run validation on the
-  whole document.
-
-```bash
-python3 scripts/glossary.py --glossary /app/work/glossary.txt --out /app/work/glossary.json
-```
-
-Duplicate source terms with different targets are hard errors.
-
-### 4. Translate segment by segment
-
-Write `/app/work/translations.json`:
+写 `/app/output/translation.json`：
 
 ```json
 {
-  "case_id": "case-001",
+  "case_id": "<case.json 的 case_id>",
+  "status": "success",
   "source_lang": "en",
   "target_lang": "zh",
+  "glossary": [
+    {"source": "metformin", "target": "二甲双胍", "page": 1},
+    {"source": "HbA1c", "target": "糖化血红蛋白（HbA1c）", "page": 1}
+  ],
   "segments": [
-    {"id": "p1.b2.1", "target": "背景：……", "notes": "译法依据"},
-    {"id": "p1.b9.1", "target": "", "status": "skipped",
-     "skip_reason": "reference list: keep bibliographic entries as-is"}
-  ]
+    {
+      "id": "s1",
+      "page": 1,
+      "paragraph": 1,
+      "source": "Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001).",
+      "target": "二甲双胍使 1,204 名 2 型糖尿病成人患者在 24 周时 HbA1c 降低 0.9 个百分点（p<0.001）。",
+      "terms_used": ["二甲双胍", "糖化血红蛋白（HbA1c）"],
+      "issues": []
+    }
+  ],
+  "checks": {
+    "numbers_preserved": true,
+    "formulas_preserved": true,
+    "citations_preserved": true,
+    "terms_consistent": true
+  }
 }
 ```
 
-Rules:
+字段说明：
 
-- One entry per extracted segment id; no missing, duplicate or unknown ids.
-- Do not include a rewritten `source`; the validator compares it to the
-  extracted text and rejects changes.
-- Preserve **numbers, units, formulas, figure/table/equation numbers, citation
-  markers, DOI and gene/protein symbols**. Chinese punctuation is fine; the
-  numbers and markers are not.
-- Preserve negation and modality: `did not` → 未/没有; `may/might/suggest` →
-  可能/提示, not 证明/证实.
-- References, acknowledgements and page numbers may be `skipped` with a
-  concrete reason; prose paragraphs may not.
-- Translate in page-sized chunks, save `translations.json` after each chunk, and
-  keep ids stable. This survives the 64-request / 900-second budget.
-
-A ready prompt template is in `reference/PROMPT.md`.
-
-### 5. Validate and fix
-
-```bash
-python3 scripts/run_case.py --case /input/case.json --out /app/output \
-  --translations /app/work/translations.json --glossary /app/work/glossary.txt
-```
-
-Or run the pieces:
-
-```bash
-python3 scripts/validate.py --translations /app/work/translations.json \
-  --extraction /app/output/extraction --glossary /app/work/glossary.json --out /app/output
-python3 scripts/quality.py --validation /app/output/validation_report.json \
-  --glossary /app/work/glossary.json --out /app/output
-```
-
-Read `validation_report.json`:
-
-- `status: success` requires coverage 100%, term consistency 100%, number,
-  citation and negation retention 100%, and zero hard errors.
-- Flags are review prompts. Fix the translation or explain the flag in
-  `notes`; do not delete the flag by editing the report.
-
-Common flags and fixes:
-
-| flag | typical cause | fix |
-| --- | --- | --- |
-| `term_missing` | glossary target absent | use the locked target exactly |
-| `number_missing` | number dropped or changed | restore the source number |
-| `citation_missing:*` | `[n]`, `Fig. n`, `Table n`, `\cite{}` lost | restore marker/number |
-| `formula_missing` | `$...$` or equation lost | keep formula verbatim |
-| `negation_missing` | `not/without/no` became positive | restore 不/未/无/没有 |
-| `hedge_strengthened` | `may` became 证明/证实 | use 可能/提示 |
-| `untranslated` | target equals source | translate or mark skip with reason |
-| `length_ratio_outlier` | omission or padding | check for missing clauses |
-| `source_changed` | model rewrote source | remove the `source` field |
-
-### 6. Export and inspect
-
-`run_case.py` already exports. Confirm:
-
-- `translation.json` segment count equals extraction segment count.
-- `bilingual.md` alternates EN/ZH with the same ids.
-- `bilingual_report.pdf` and `report_preview-*.png` exist and are readable.
-- `result.json.status` is `success` or an honest `partial` with reasons.
-
-## Glossary format
-
-Tab-separated UTF-8 text, header required. `source` and `target` are required; `category` and
-`note` are optional but recommended. Matching is case-insensitive and
-whitespace-flexible with word boundaries; Chinese targets are substring
-matched. Do not put regex in the glossary.
-
-## Status and uncertainty
-
-| status | meaning |
+| 字段 | 含义 |
 | --- | --- |
-| `success` | all prose translated, glossary locked, all retention checks 100%, no hard errors |
-| `partial` | some segments skipped/untranslated, missing glossary, OCR needed, or review flags remain |
-| `failed` | no material, unreadable file, or no segments extracted |
+| `case_id` / `status` | 案例编号；`success`/`partial`/`failed` |
+| `source_lang` / `target_lang` | 语言方向（通常 `en`→`zh`） |
+| `glossary` | 术语表：原文、统一译名、首次出现页 |
+| `segments[].id` | 段号（`s1`, `s2`, …），唯一 |
+| `segments[].page` / `paragraph` | 原文位置，可逐段回查 |
+| `segments[].source` | 原文段落（逐字，不改写） |
+| `segments[].target` | 对应译文（段落级） |
+| `segments[].terms_used` | 本段用到的术语译名 |
+| `segments[].issues` | 译注/待确认项；没有则 `[]` |
+| `checks` | 数字/公式/引用/术语四项是否通过 |
 
-`uncertainty` must list missing metadata, missing glossary, OCR/text-layer
-problems, skipped segments and remaining flags. Never write an unsupported
-number or a fabricated citation.
+## 六、result.json（照这个写）
 
-## Minimal example
+写 `/app/output/result.json`：
 
-```bash
-python3 scripts/extract.py --case examples/case.json --out /tmp/demo
-python3 scripts/terms.py --extraction /tmp/demo/extraction --out /tmp/demo
-# copy examples/glossary.txt to /tmp/demo/glossary.txt
-python3 scripts/run_case.py --case examples/case.json --out /tmp/demo \
-  --translations examples/translations.json --glossary examples/glossary.txt
+```json
+{
+  "case_id": "<case.json 的 case_id>",
+  "status": "success | partial | failed",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "glossary": [ "<同 translation.json>" ],
+  "segments": [ "<同 translation.json>" ],
+  "checks": {"numbers_preserved": true, "formulas_preserved": true,
+             "citations_preserved": true, "terms_consistent": true},
+  "counts": {"segments": 2, "glossary_terms": 2, "issues": 0},
+  "sources": {"file": "paper.pdf", "pages": [1, 1]},
+  "uncertainty": ["<未解决项>"],
+  "change_log": ["<做了什么：抽取、建表、分段翻译、核验>"],
+  "output_contract": {"<case 声明的字段名>": "<值>", "...": "..."}
+}
 ```
 
-Expected: `status=success`, 9 segments, 8 translated + 1 skipped reference
-list, 34 glossary hits, 31 numbers, 4 citations and 1 formula preserved. This is
-a **synthetic example**, not an official case result.
+- `status`：全文/指定区间都翻完且四项 checks 通过 → `success`；部分完成或有问题 → `partial`；无材料/无法翻译 → `failed`。
+- `output_contract` 覆盖 `case.json.output_contract` 声明的**每个**字段；没有就写 `null` 并在 `uncertainty` 说明。
+- 不新增原文没有的事实；不确定就写 `issues` 或 `uncertainty`。
 
-## Limits
+## 七、完整示例（2 段，照格式写）
 
-- Translation quality is the model's responsibility; scripts verify preservation,
-  not literary quality.
-- Columns are ordered from `pdftotext -bbox-layout`; heavily overlapping text
-  boxes, rotated text and complex tables may still need manual ordering.
-- Formulas and tables that are raster images have no text layer and are flagged,
-  not guessed.
-- Reference lists are normally skipped and kept in the original format.
-- The local quality index is a regression heuristic; official scores come from
-  the platform only.
+原文（合成示例，仅示意）：
+
+> Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001). Gastrointestinal events were more frequent with metformin (18% vs 9%).
+
+输出 `translation.json`：
+
+```json
+{
+  "case_id": "demo-001",
+  "status": "success",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "glossary": [
+    {"source": "metformin", "target": "二甲双胍", "page": 1},
+    {"source": "HbA1c", "target": "糖化血红蛋白（HbA1c）", "page": 1},
+    {"source": "gastrointestinal events", "target": "胃肠道事件", "page": 1}
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "page": 1,
+      "paragraph": 1,
+      "source": "Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001).",
+      "target": "二甲双胍使 1,204 名 2 型糖尿病成人患者在 24 周时 HbA1c 降低 0.9 个百分点（p<0.001）。",
+      "terms_used": ["二甲双胍", "糖化血红蛋白（HbA1c）"],
+      "issues": []
+    },
+    {
+      "id": "s2",
+      "page": 1,
+      "paragraph": 1,
+      "source": "Gastrointestinal events were more frequent with metformin (18% vs 9%).",
+      "target": "二甲双胍组的胃肠道事件更常见（18% vs 9%）。",
+      "terms_used": ["二甲双胍", "胃肠道事件"],
+      "issues": []
+    }
+  ],
+  "checks": {"numbers_preserved": true, "formulas_preserved": true,
+             "citations_preserved": true, "terms_consistent": true}
+}
+```
+
+## 八、质量自检（写完逐条过）
+
+- 每段是否有 `source` + `target` + `page` + `paragraph`，且一一对应？
+- 术语表是否覆盖所有专业词，全篇译名是否一致？
+- 数字/单位/百分号/数量级是否与原文逐字一致？
+- 公式、图表编号、`[n]` 引用是否原样保留、没有错号漏号？
+- 指代是否明确、否定范围/限定词是否保留、因果/让步是否没被改写？
+- `status` 是否诚实？`result.json` 是否覆盖 `output_contract` + `case_id`？
+
+## 九、异常与兜底
+
+- 无文字层/扫描件 → `status: partial`，`uncertainty` 写 `OCR_required`，读不出的标 `[无法识别]`。
+- 公式/表格是图片 → 保留原图并标“公式/表格为图片，未转写”，不虚构。
+- 参考文献无法解析 → 原样保留 `[n]`，标“该文献元数据无法解析”。
+- 原文残缺/语言混杂 → 记录残缺位置，翻译可翻部分，其余标 `[缺失]`。
+- 时间紧 → 先译摘要/前几段并落盘，再续；诚实的 `partial` 好过空手。
+
+## 十、可选资源（时间紧就忽略）
+
+`scripts/` 下有抽取、术语候选、术语锁定、译文校验、导出脚本，使用更详细的内部格式（含列感知抽取与字符偏移），适合批量处理。**走第五～七节的手工路径时忽略脚本即可，第五节的扁平 JSON 就是最终交付物。**
