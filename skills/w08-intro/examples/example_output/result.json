@@ -1,0 +1,47 @@
+{
+  "note": "EXAMPLE ONLY - synthetic demo output, not an official case result and not a score.",
+  "case_id": "demo-intro-001",
+  "status": "success",
+  "draft": "## Introduction\nMetformin is widely used in type 2 diabetes [1]. Diet alone often fails to reach targets [2]. However, existing work studies diet and drugs separately.\n\n## Related Work\n... grouped by route ...",
+  "background": {
+    "text": "2 型糖尿病的血糖管理仍有未满足需求",
+    "claims": [
+      {"text": "metformin 广泛用于 2 型糖尿病", "citation": "[1]", "basis": "cited"},
+      {"text": "单独饮食控制常难以达标", "citation": "[2]", "basis": "cited"}
+    ]
+  },
+  "related_work": [
+    {"group": "基于饮食控制的方法", "dimension": "方法路线",
+     "entries": [
+       {"work": "Smith 2023", "summary": "仅控制饮食可使部分患者达标",
+        "limitation": "单因素，未联合药物", "citation": "[2]"}
+     ]},
+    {"group": "基于药物治疗的方法", "dimension": "方法路线",
+     "entries": [
+       {"work": "Li & Wang 2022", "summary": "metformin 单药有效",
+        "limitation": "未评估与饮食控制联合", "citation": "[1]"}
+     ]}
+  ],
+  "gap": {
+    "text": "现有工作分别研究饮食或药物，缺少两者联合的评估",
+    "derivation": ["[2] 单因素饮食", "[1] 单药 metformin，均未联合"],
+    "how_filled": "本文提出联合饮食控制与 metformin 的方案",
+    "basis": "derived"
+  },
+  "contributions": [
+    {"id": "c1", "claim": "提出联合饮食与 metformin 的 HbA1c 管理方法",
+     "evidence": {"section": "Methods", "paragraph": 2, "figure": "Fig. 1"}},
+    {"id": "c2", "claim": "联合方案比单药进一步降低 HbA1c",
+     "evidence": {"section": "Results", "paragraph": 1, "table": "Table 1"}}
+  ],
+  "references": [
+    {"id": "[1]", "authors": ["Li", "Wang"], "title": "Metformin monotherapy",
+     "year": 2022, "venue": "Journal X", "verified": true},
+    {"id": "[2]", "authors": ["Smith"], "title": "Dietary control in T2D",
+     "year": 2023, "venue": "Journal Y", "verified": true}
+  ],
+  "counts": {"related_work_groups": 2, "references": 2, "contributions": 2,
+             "unverified_refs": 0, "unmapped_contributions": 0},
+  "uncertainty": [],
+  "change_log": ["读取材料", "写背景并绑定引用", "分组相关工作", "推导空白", "列贡献并锚证据", "核引用"]
+}

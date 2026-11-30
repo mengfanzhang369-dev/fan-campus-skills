@@ -1,0 +1,5 @@
+This paper proposes combining dietary control with metformin for HbA1c management in type 2 diabetes.
+Related work:
+[1] Li & Wang 2022, Metformin monotherapy (Journal X) - metformin alone is effective.
+[2] Smith 2023, Dietary control in T2D (Journal Y) - diet alone helps some patients, single-factor only.
+Our contribution: joint diet+metformin method (Methods, Fig. 1); joint scheme lowers HbA1c further (Results, Table 1).

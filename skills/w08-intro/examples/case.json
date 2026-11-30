@@ -1,0 +1,12 @@
+{
+  "case_id": "demo-intro-001",
+  "task": "Write the introduction and related work: background, grouped related work, a gap derived from cited limitations, and contributions mapped to evidence.",
+  "material": "materials.txt",
+  "citation_style": "numeric",
+  "output_contract": {
+    "draft": "string",
+    "related_work": "array",
+    "contributions": "array",
+    "references": "array"
+  }
+}
