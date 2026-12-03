@@ -28,7 +28,6 @@ description: Extract a paper's key conclusions into machine-readable nanopublica
 - 并列、因果、让步的复合句要**拆成多条**。
 - 条件、人群、单位保留在断言文本里，不要丢掉。
 - 数字、百分比、p 值、效应方向**逐字复制**，不四舍五入、不转述。
-- **覆盖要全**：把论文 Results / Discussion 里每条主要结论都抽成断言，不要只抽开头两句或示例里的 2 条；完整论文通常十几条、短摘要至少 8 条。
 
 ## 三、绑证据（对得上）
 
@@ -103,8 +102,6 @@ description: Extract a paper's key conclusions into machine-readable nanopublica
 - 不新增材料外事实；不确定就写 `needs_review` 或 `uncertainty`。
 
 ## 七、完整最小示例（2 条，照格式写）
-
-（本示例只展示 2 条的**格式**；实际任务要覆盖论文所有主要结论，不是只写 2 条。）
 
 原文（合成示例，仅示意）：
 
