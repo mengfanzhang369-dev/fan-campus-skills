@@ -1,2 +1,0 @@
-[p2_sec4_par1] Metformin also lowered fasting glucose in our cohort.
-[p2_sec5_par1] The cohort used CIFAR-10 v2 (dataset B).
