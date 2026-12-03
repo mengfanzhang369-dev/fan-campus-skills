@@ -30,6 +30,7 @@ description: Translate a research paper into a verifiable bilingual (source-targ
 - 全篇强制同一译名：标题、摘要、正文、图注、结论必须一致。
 - 缩写首次出现给“中文全称（缩写）”，此后只用缩写；大小写、连字符保持原样。
 - 术语表是**可执行约束**：翻译每段时对照它，译名不一致就改译文或改表，二者必须统一。
+- **覆盖要全**：术语表收全文出现的专业词，不是只列开头两三个；译完再回扫一遍，漏掉的术语补进表并统一译文。
 
 ## 三、按语义边界分段翻译（段落全）
 
@@ -37,6 +38,7 @@ description: Translate a research paper into a verifiable bilingual (source-targ
 - 每段记录 `page`、`paragraph`，做到译文段与原文段一一对应。
 - 跨页/跨栏/跨章节时携带上一段末尾与已定术语作上下文，避免漏段、重复、错位。
 - 公式、图表编号、文献引用标记 `[n]`、上下标在译文中**原样保留**并紧贴对应文字。
+- **覆盖要全（最重要）**：所选区间的**每一个段落**都要有一条 `segments` 记录；漏段比译错更严重。交前数一遍：`segments` 条数应等于原文段落数，不足就补译，不要只译摘要或前几段。
 
 ## 四、译得准（关系与限定）
 
@@ -168,6 +170,7 @@ description: Translate a research paper into a verifiable bilingual (source-targ
 ## 八、质量自检（写完逐条过）
 
 - 每段是否有 `source` + `target` + `page` + `paragraph`，且一一对应？
+- **段落覆盖**：`segments` 条数是否等于原文段落数？有没有漏译整段？
 - 术语表是否覆盖所有专业词，全篇译名是否一致？
 - 数字/单位/百分号/数量级是否与原文逐字一致？
 - 公式、图表编号、`[n]` 引用是否原样保留、没有错号漏号？
