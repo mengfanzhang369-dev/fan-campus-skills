@@ -9,12 +9,13 @@ description: Write or revise the introduction and related-work sections of a pap
 
 ## 工作方式（先读）
 
-**直接产出，不要依赖脚本。** 核心就是两步：
+**直接产出 + 脚本必跑核验。** 三步：
 
 1. 读材料，写出结构化引言 → `/app/output/intro.json`
 2. 写出汇总结果 → `/app/output/result.json`
+3. **写完必跑** `/skills/weekly-skill/scripts/check_intro.py --intro /app/output/intro.json --out /app/output`：核验四要素齐全、背景论断有 citation/basis、贡献有 evidence、引用有元数据、无悬空引用、空白有 derivation；**缺什么回补什么，补完再查一遍**，直到报告无缺口或缺口已显式列入 `uncertainty`。
 
-（可选）`scripts/check_intro.py` 可核对四要素、引用绑定与贡献证据是否齐全，绝对路径 `/skills/weekly-skill/scripts/check_intro.py`；**跑不起来就跳过，按下面规则手工核对，不影响主产出。**
+脚本跑不起来才按下面各节规则手工核对，不影响主产出。
 
 ## 一、读输入，定边界
 
@@ -200,10 +201,10 @@ description: Write or revise the introduction and related-work sections of a pap
 - 材料不足/语言切换 → 可写的部分先落盘，其余标缺口。
 - 时间紧 → 先写 `background` + `gap` + `contributions`，再补 `related_work` 与 `references`；诚实的 `partial` 好过空手。
 
-## 十二、可选脚本（时间紧就忽略）
+## 十二、核验脚本（写完必跑）
 
 ```bash
 python3 /skills/weekly-skill/scripts/check_intro.py --intro /app/output/intro.json --out /app/output
 ```
 
-脚本只做**四要素、引用绑定与贡献证据核对**（是否缺部分、是否有论断无引用、是否有贡献无证据、引用是否缺元数据），输出 `intro_report.json`；正文仍需你按上面规则写。脚本失败不影响手工产出。
+脚本做**四要素、引用绑定与贡献证据核对**：`missing_elements`、`claims_without_citation_or_basis`、`contributions_without_evidence`、`references_without_metadata`、`dangling_citations`、`gap_without_derivation`，输出 `intro_report.json`。报告里的每个缺口要么回补，要么显式写进 `result.json` 的 `uncertainty` 并保留 `status: partial`。正文仍需你按上面规则写，脚本失败才手工核对。
