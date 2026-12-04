@@ -9,10 +9,18 @@ description: Compile, diagnose and repair a LaTeX manuscript and deliver an edit
 
 ## 工作方式（先读这一节）
 
-本 Skill 有两条等价路径，**保证任何情况下都有产出**：
+**自动路径优先，手工路径兜底**——保证任何情况下都有产出：
 
-- **自动路径（可选）**：`/skills/weekly-skill/scripts/run_case.py` 一键完成“检查 → 编译 → 校验 → 导出”。脚本内部使用自身绝对路径，与当前工作目录无关。
-- **手工路径（保底）**：如果脚本不存在、无法执行或中途报错，**不要停下**——直接按下面各节规则手工完成，并把结果写入 `/app/output/result.json`。
+1. **自动路径（优先）**：`/skills/weekly-skill/scripts/run_case.py` 一键完成“检查 → 编译 → 校验 → 导出”；编译错误由 `compile.py` 确定性定位到**文件、行号、根因类别**。脚本内部使用自身绝对路径，与当前工作目录无关。
+2. **手工路径（兜底）**：脚本不存在、无法执行或中途报错时**不要停下**，按下面各节规则手工完成。
+
+**先读这些参考文件，各管一段**（都在 `/skills/weekly-skill/reference/`，遇到对应环节就查）：
+
+- 定位/修复编译错误 → `ERROR_CATEGORIES.md`（14 类错误根因表 + 修复策略 + 修复循环纪律）
+- 模板与宏包检查 → `TEMPLATES.md`
+- `result.json` 字段定义 → `SCHEMA.md`
+- 复现记录 → `REPRODUCIBILITY.md`
+- 诚实/可编辑/可核验规则 → `QA_RULES.md`
 
 无论走哪条路径，最终都必须产出 `/app/output/result.json`：覆盖 `case.json` 的 `output_contract` 全部字段，并带上 `case_id`、`status`、`sources`、`uncertainty`、`change_log`。
 
