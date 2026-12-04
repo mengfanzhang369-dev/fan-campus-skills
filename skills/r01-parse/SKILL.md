@@ -5,111 +5,111 @@ description: Parse scientific PDF papers into complete, structured and source-ve
 
 # 可复核的科研 PDF 解析
 
-目标不是生成“像全文”的文本，而是交付**可用、完整、能逐段回到原文**的结构化结果，并直接回答案例问题。遵循四条标准：提得全、排得对、拆得清、核得回。
+目标不是生成「像全文」的文本，而是交付**可用、完整、能逐段回到原文**的结构化结果，并直接回答案例问题。四条标准：提得全、排得对、拆得清、核得回。
 
-## 1. 输入、边界与交付优先级
+## 工作方式（先读）
 
-1. 先读 `/input/case.json`、同目录材料清单和 `task.md`，列出：案例 ID、实际 PDF 路径、页码/章节范围、目标语言、需要回答的问题、`output_contract` 中所有字段及要求的文件。
-2. **以实际文件和题面为唯一事实依据**。不得根据文件名、领域标签或常识补造论文内容。PDF 解析案例通常直接提供原 PDF，不要假定已有文字答案层。
-3. 工作文件放 `/app/work`，最终文件放 `/app/output`。先尽早写一份诚实的 `result.json` 和已有产物，再逐步补全；部分完成标 `partial` 并说明缺口，禁止为求完整而编造。
-4. 最终 `result.json` 必须含原 `output_contract` **全部字段及 `case_id`**，不得只交审计报告。若案例含问答、提取或比较任务，主结果必须先逐项回答这些问题，再附结构化解析与证据。
-5. 若题面指定文件名、字段或格式，严格覆盖本 Skill 的默认命名；不要额外要求用户做手工步骤。
+**直接产出，不要依赖脚本。** 核心就是两步：
 
-## 2. 环境与最小调用
+1. 读 PDF（`pdftotext -layout` 提取），按页/栏/章节解析，写出带来源锚点的结构化结果 → `/app/output/result.json`
+2. 写出核对后的阅读顺序全文 → `/app/output/document.md`，并回答案例问题
 
-优先使用已预装的 Poppler 工具与 Python 标准库，避免为每个案例临时安装重型依赖。先在 `run.log` 记录实际工具版本与命令，不虚构版本。
+（可选）本 Skill 目录附带版式审计脚本，绝对路径 `/skills/weekly-skill/scripts/pdf_layout_audit.py`；**如果脚本跑不起来，就跳过，按下面规则手工做，不影响主产出。**
 
-```bash
-which python3 pdfinfo pdftotext pdftoppm
-python3 /skills/weekly-skill/scripts/pdf_layout_audit.py \
-  /path/to/input.pdf /app/work/layout-audit --render-pages 1
+## 一、读输入，定边界
+
+- 先读 `/input/case.json`、材料清单和 `task.md`，列出：案例 ID、实际 PDF 路径、页码/章节范围、目标语言、要回答的问题、`output_contract` 全部字段。
+- **以实际文件和题面为唯一事实依据**，不得按文件名、领域标签或常识补造论文内容。
+- 先写一份诚实的 `result.json` 再逐步补全；部分完成标 `partial` 并说明缺口，禁止为求完整而编造。
+- 最终 `result.json` 必须含 `output_contract` **全部字段及 `case_id`**。若案例含问答/提取/比较任务，主结果先逐项回答这些问题，再附结构化解析与证据。
+
+## 二、先做页覆盖与文字层判断
+
+- 用 `pdfinfo`（或 Python 标准库）确认页数、加密、页面尺寸；`declared_pages` 与实际处理页数必须一致，漏页即 `partial` 或 `failed`，不得悄悄跳页。
+- 区分 `pdf_page`（从 1 开始的物理页）与论文印刷页码；印刷页码读不出写 `null`，不猜测。
+- **可靠文字层**：`pdftotext -layout` 与 `pdftotext` 两种提取交叉核对。
+- **扫描件/无文字层**：渲染后用环境提供的 OCR；OCR 后校对断词、数字/字母混淆、上下标。无 OCR 工具就标 `unable`/`partial`，不得生成看似合理的内容。
+- **加密/残缺**：记录实际报错，能提取多少交付多少，说明未处理部分。
+
+## 三、阅读顺序与跨页续接
+
+- 不以提取器原始顺序为当然正确。按「通栏标题/摘要 → 左栏正文 → 右栏正文 → 下方通栏」处理。
+- 对跨栏、浮动图注、页首/页尾候选区块，渲染对应页核对；复杂版式不能盲信中点分栏。
+- 跨页段落只在句法与版面均支持时续接；保留两页各自来源。不得把同栏相邻但独立的段落拼成一段。
+- 页眉、页脚、页码、边注先保留后分类，**不得静默删除**；重复页眉页脚记重复页列表。
+
+## 四、拆结构：章节、表格、公式、参考文献
+
+- 输出标题、作者与单位、摘要、关键词、章节层级、正文段落、图表题注、公式与编号、参考文献、脚注。
+- 章节层级优先依据显式编号、字体/间距和渲染页；没有依据就标 `level: null`，不杜撰。
+- **表格**：先识别行、列、表头、合并单元格、跨页续表，再生成 Markdown/HTML/JSON；合并单元格用 `rowspan`/`colspan` 或单元格记录，不确定标 `uncertain_cell`。
+- **公式**：保留原始文本/符号、编号、来源位置；上下标/希腊字母无法可靠恢复就标注，不「修」成漂亮的错误公式。
+- **图表题注**与图本体分开，保留 Fig./Table 编号和页码。
+- **参考文献**逐条保留原始编号与文本，不擅自规范化。
+
+## 五、输出格式（扁平，照这个写）
+
+写 `/app/output/result.json`：
+
+```json
+{
+  "case_id": "<case.json 的 case_id>",
+  "status": "success | partial | unable",
+  "paper": {"title": "…", "authors": [], "affiliations": [],
+            "abstract": "…", "keywords": [], "print_page_range": null},
+  "structure": [
+    {"block_id": "b001", "kind": "heading", "level": 1,
+     "pdf_page": 1, "bbox": [72, 100, 540, 130],
+     "source_excerpt": "Introduction", "text": "Introduction"}
+  ],
+  "reading_order": ["b001", "b002", "…"],
+  "tables": [{"table_id": "t1", "caption": "…", "pages": [2],
+              "cells": [], "uncertain": []}],
+  "formulas": [{"formula_id": "f1", "raw": "E = mc^2", "pdf_page": 3}],
+  "references": [{"ref_id": "r1", "number": 1, "text": "…", "pdf_page": 8}],
+  "coverage": {"declared_pages": 10, "parsed_pages": 10, "missing_pages": []},
+  "qa": {"<题面问题1>": "<基于原文的回答>"},
+  "uncertainties": [{"block_id": "b014", "page": 3, "reason": "合并单元格归属待人工确认"}],
+  "change_log": ["<实际做过的提取与核验>"],
+  "output_contract": {"<case 声明的字段名>": "<值>"}
+}
 ```
 
-脚本仅依赖 Python 3.10+、Poppler 的 `pdfinfo`/`pdftotext`；`pdftoppm` 仅用于可选预览。脚本会在输出目录生成：
+字段说明：
 
-- `pdfinfo.txt`：页数、加密等真实文件元数据；
-- `layout.txt` 与 `plain.txt`：两种提取文本，用于交叉核对；
-- `blocks.jsonl`：区块 ID、PDF 页码、坐标、栏位、初步阅读顺序与待复核标记；
-- `audit.json`：页覆盖、区块统计、命令、耗时、工具版本、警告与限制；
-- `previews/`：指定页 PNG 预览（传入 `--render-pages` 时）。
+| 字段 | 含义 |
+| --- | --- |
+| `case_id` / `status` | 案例编号；`success`/`partial`/`unable` |
+| `paper` | 标题、作者、单位、摘要、关键词；读不出的写 `null` |
+| `structure[]` | 每个结构化单元：`block_id`、`kind`、`level`、`pdf_page`、`bbox`、`source_excerpt`（原文短片段）、`text` |
+| `reading_order[]` | 按核对后的阅读顺序排列的 `block_id` |
+| `tables[]` / `formulas[]` / `references[]` | 表格/公式/参考文献，各带来源页与编号 |
+| `coverage` | 页覆盖；`parsed_pages` 必须等于 `declared_pages` |
+| `qa` | 逐项回答案例问题，先答问题再附结构 |
+| `uncertainties[]` | 具体位置 + 原因 + 建议人工接管点 |
+| `change_log` | 只记录实际做过的提取、核验、修正 |
+| `output_contract` | 覆盖 case.json 声明的每个字段 |
 
-**脚本不保证自动阅读顺序，也不推断表格单元格或公式语义。** 坐标和顺序是定位辅助；最终文本须与原 PDF 渲染页、`plain.txt`、`layout.txt` 对照。
+另写 `/app/output/document.md`：核对后的阅读顺序全文，保留章节、题注、公式编号、参考文献和来源锚点（`[b001·p1]`）。
 
-## 3. 可复核的解析流程
+## 六、质量自检（写完逐条过）
 
-### 3.1 先做文件与页覆盖检查
+- 页覆盖：`parsed_pages == declared_pages`，没有未解释的跳页、空段、空表？
+- 每个结构化单元都有 `block_id + pdf_page + source_excerpt`，能逐条回查原文？
+- 阅读顺序：跨栏/跨页/浮动区块是否已核对或列入 `uncertainties`？
+- 表格/公式是否无错位、漏号？参考文献编号是否与原文一致？
+- `source_excerpt` 是否真的是原文片段（不是改写）？——这就是「核得回」的证据。
+- 题面问题是否逐条回答（`qa`），`output_contract` 字段是否全覆盖？
+- `status` 是否诚实？JSON 是否可解析、文件路径是否真实存在？
 
-- 用 `pdfinfo` 确认页数、加密、页面尺寸；对 `/input` 中所有指定材料逐一清点。
-- `audit.json` 中 `parsed_pages` 必须等于 `declared_pages`。不一致时标为失败或部分完成，不可悄悄漏页。
-- 区分 `pdf_page`（从 1 开始的物理页）与论文印刷页码；印刷页码读不出就写 `null`，不猜测。
-- 每页均须处理。范围若被题面限定，则记录“题面限定范围”及未处理页，不把范围外内容当作遗漏。
+## 七、异常与兜底
 
-### 3.2 判断文字层并选择路线
+- 无文字层/扫描件 → `status: partial` 或 `unable`，`uncertainties` 写 `OCR_required`，读不出的标 `[无法识别]`。
+- 加密/残缺 → 记录 `pdfinfo` 报错，交付可提取部分。
+- 合并单元格/图片公式无法归属 → 标 `uncertain_cell`/`image_formula`，不靠上下文填值。
+- 印刷页码读不出 → 写 `null`，不猜。
+- 时间紧 → 先做页覆盖 + 正文段落 + 题面问题并落盘，再补表格/公式/参考文献；诚实的 `partial` 好过空手。
 
-- **可靠文字层**：结合 `plain.txt`、`layout.txt` 和区块坐标处理。
-- **文字稀疏、乱码或字体映射异常**：抽查渲染页；与视觉内容不符的文本不得直接采用，标为待 OCR/人工确认。
-- **扫描件或无文字层**：用 `pdftoppm` 渲染，再调用环境提供的 OCR 工具；OCR 后校对断词、数字/字母混淆和上下标。没有 OCR 工具时明确标为 `unable` 或 `partial`，不得生成看似合理的内容。
-- **加密 PDF**：记录 `pdfinfo` 与实际报错；能提取多少就交付多少，并说明未能处理部分。
+## 八、可选脚本（时间紧就忽略）
 
-### 3.3 阅读顺序与跨页续接
-
-- 不以提取器原始输出顺序为当然正确顺序。利用 `blocks.jsonl` 的页码、坐标和栏位，先识别通栏标题/摘要，再按左栏→右栏处理正文，最后处理下方通栏内容。
-- 对跨栏区块、浮动图注、页首/页尾候选区块及所有 `needs_visual_review=true` 区块，渲染对应页核对；复杂版式不能盲信中点分栏。
-- 跨页段落只有在句法与版面均支持时才续接；保留两页各自的来源记录。不得把同栏相邻但独立的段落拼成一段。
-- 页眉、页脚、页码、边注单独标为对应角色，**先保留后分类**，不得静默删除。重复页眉页脚用重复页列表记录。
-
-### 3.4 章节与内容结构
-
-- 输出标题、作者与单位、摘要、关键词、章节层级、正文段落、图表及题注、公式与编号、参考文献、脚注等案例要求元素。
-- 章节层级优先依据显式编号、字体/间距和渲染页共同判断；没有足够依据就标 `level: null` 或 `uncertain`，不杜撰层级。
-- 每个结构化单元携带稳定 `block_id`，并保留 `pdf_page`、`bbox`/`region`、`source_excerpt`。正文的 `source_excerpt` 应是实际原文短片段。
-
-### 3.5 表格
-
-- 先通过坐标、线框和渲染页识别行、列、表头、合并单元格及跨页续表，再生成 Markdown、HTML 或题面要求的 JSON。
-- Markdown 无法表达合并单元格时，用 HTML 的 `rowspan`/`colspan` 或明确的单元格记录；不要把多个单元格塞入一格。
-- 跨页续表保留相同表头与来源页列表；若无法确定单元格归属，标 `uncertain_cell`，不得靠上下文填值。
-- 每个表含 `table_id`、题注、页码、来源区块、结构化内容与不确定项。
-
-### 3.6 公式、图表与参考文献
-
-- 公式同时保留原始文本/符号、公式编号和来源位置；上下标、希腊字母及特殊符号无法可靠恢复时明确标注，不“修”成看似漂亮的错误公式。
-- 图片型公式、表格或图表只报告可观察结构与位置；若题面只要解析结构，不解释科学含义。无法读出的内容用明确的不可读标记。
-- 图表题注与图本体分开记录，保留 Fig./Table 编号和页码。
-- 参考文献逐条保留原始编号与文本，不擅自规范化为新内容。
-
-## 4. 输出契约
-
-若案例无更具体格式，默认可交付以下文件；有 `output_contract` 时以案例为准：
-
-- `/app/output/result.json`：包含 `case_id`、全部契约字段、`status`（`success`/`partial`/`unable`）、主解析/问答结果、`sources`、`uncertainties`、`change_log`；
-- `/app/output/document.md`：经核对的阅读顺序文本，保留章节、题注、公式编号、参考文献和来源锚点；
-- `/app/output/structure.jsonl`：每行一个带来源定位的结构化区块；
-- `/app/output/tables.json`：存在表格时给出；无表格则明确记录空集合；
-- `/app/output/qa_report.json`：页覆盖、元素计数、异常与自检结论。
-
-状态必须真实：关键要求未完成不能写 `success`；`uncertainties` 给出具体位置、原因与建议人工接管点；`change_log` 只记录实际做过的提取、核验和修正。
-
-## 5. 质检：在交付前执行并记录结果
-
-1. **覆盖**：已处理页数、每页区块数与案例范围一致；没有未解释的跳页、空段或空表。
-2. **文本**：逐页抽样将输出与渲染页对照，重点检查首末段、跨栏、跨页、题注和参考文献；不得只看文本是否通顺。
-3. **顺序**：所有 `needs_visual_review` 区块均已复核，或列入不确定项；表格及公式无错位、漏号。
-4. **证据**：每个关键结论、段落、表格均可由 `block_id + pdf_page + region/source_excerpt` 回查。
-5. **任务**：逐条核对案例要求的问题和 `output_contract`，防止“解析了全文却没有回答题目”。
-6. **效率证据**：使用 `audit.json` 的真实命令、耗时、页数和警告说明运行过程；不编造与基础 Agent 的对照或分数，对照由平台生成。
-
-若仍有时间，优先修正会导致事实错误的阅读顺序、数字、表格归属和公式符号，再处理排版美化。最终一次完整读取 `result.json`，验证 JSON 可解析、路径有效、文件确实存在。
-
-## 6. 适用范围与限制
-
-适用于科研 PDF 的版式提取、结构化与证据定位。本 Skill 不替代科学内容评估，也不保证无训练数据支持的 OCR 完美恢复。扫描质量差、字体映射损坏、复杂合并单元格、图片公式及加密/残缺文件可能需要人工确认。不得把不可读内容写成确定事实。
-
-## 7. 最小调用示例（示意，非正式案例结果）
-
-```bash
-python3 /skills/weekly-skill/scripts/pdf_layout_audit.py \
-  /input/paper.pdf /app/work/layout-audit --render-pages 1,3
-```
-
-示意流程：读取案例契约 → 对指定 PDF 生成版式审计 → 渲染并复核第 1、3 页的跨栏/表格区块 → 写结构化正文与证据 → 回答问题并生成 `result.json`、`qa_report.json`。示意输出应类似 `{ "case_id": "demo-only", "status": "partial", "uncertainties": ["示意：p.3 合并单元格待人工确认"] }`，它不是任何正式测试案例的答案或成绩。
+`scripts/pdf_layout_audit.py` 用 Poppler 生成 `pdfinfo.txt`、`layout.txt`、`plain.txt`、`blocks.jsonl`、`audit.json` 与预览页，是**定位辅助**，不保证阅读顺序、不推断表格单元格或公式语义。**走第一～六节的手工路径时忽略脚本即可，第五节的扁平 JSON 就是最终交付物。**
