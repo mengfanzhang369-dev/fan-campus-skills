@@ -48,6 +48,7 @@ python3 /skills/weekly-skill/scripts/run_case.py \
 
 ## 校验清单（跑完逐条过）
 
+- **读 `validation_report.json`**：`unresolved`/`ambiguous` 引用、编号不连续、非法 DOI 这些 hard error 必须修到 0，或显式写入 `uncertainty` 并保留 `partial`；
 - `manuscript_cited.md` / `.docx` 存在，且正文编号从 1 连续、与文献表顺序一致？
 - `reference_list_gbt.txt`（或 `_apa.txt`）与正文引用一一对应、无缺号漏号？
 - `result.json` 的 `output_contract` 字段是否全覆盖、`status` 是否诚实？
