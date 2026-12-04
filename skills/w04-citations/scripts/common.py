@@ -53,6 +53,14 @@ def _walk_values(node: Any) -> list[tuple[str, Any]]:
     return out
 
 
+_NON_MATERIAL = {"task.md", "task.txt", "readme.md", "skill.md", "case.json",
+                 # artifacts this skill writes; a case that means one of these names
+                 # it in case.json, and named files bypass this filter
+                 "library.json", "references.json", "match.json", "renumber.json",
+                 "result.json", "validation_report.json", "citation_map.txt",
+                 "issues.txt", "dedupe_report.txt"}
+
+
 def find_materials(case: dict, base: str) -> tuple[list[str], dict[str, str]]:
     hints: dict[str, str] = {}
     for key, value in _walk_values(case):
@@ -66,12 +74,17 @@ def find_materials(case: dict, base: str) -> tuple[list[str], dict[str, str]]:
     for cur, dirs, names in os.walk(base):
         dirs[:] = [d for d in dirs if d not in {".git", "__pycache__", "output", "outputs", "build", "example_output"}]
         for name in names:
+            if name.lower() in _NON_MATERIAL:
+                continue
             p = os.path.abspath(os.path.join(cur, name))
             if os.path.splitext(name)[1].lower() in {
                     ".md", ".markdown", ".txt", ".tex", ".docx", ".pdf",
-                    ".bib", ".ris", ".json", ".csv"}:
+                    ".bib", ".ris", ".json", ".csv", ".enw", ".nbib"}:
                 files.append(p)
-    files = sorted(set(files), key=lambda p: hints.get(p, ""))
+    # A file the case names explicitly is a material even when it sits outside
+    # the case directory; walking the directory alone would miss it.
+    named = sorted(hints)
+    files = named + sorted(set(files) - set(named), key=lambda p: hints.get(p, ""))
     return files, hints
 
 
@@ -103,11 +116,34 @@ def split_paragraphs(text: str) -> list[str]:
     return [norm_ws(p) for p in parts if p.strip()]
 
 
+def extract_docx_zip(path: str) -> str:
+    """Read word/document.xml with the standard library when python-docx is absent.
+
+    The evaluation image is not guaranteed to ship python-docx; a .docx is a zip
+    with the text in word/document.xml, so this path keeps .docx cases readable.
+    """
+    import zipfile
+    try:
+        with zipfile.ZipFile(path) as z:
+            xml = z.read("word/document.xml").decode("utf-8", "replace")
+    except Exception:
+        return ""
+    xml = re.sub(r"</w:p>", "\n\n", xml)
+    xml = re.sub(r"</w:tr>", "\n", xml)
+    xml = re.sub(r"</w:tc>", " | ", xml)
+    xml = re.sub(r"<w:tab[^>]*/>", "\t", xml)
+    xml = re.sub(r"<w:br[^>]*/>", "\n", xml)
+    text = re.sub(r"<[^>]+>", "", xml)
+    text = (text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+                .replace("&quot;", '"').replace("&apos;", "'"))
+    return strip_control(text)
+
+
 def extract_docx(path: str) -> str:
     try:
         from docx import Document
     except Exception:
-        return ""
+        return extract_docx_zip(path)
     try:
         doc = Document(path)
         out = []
@@ -119,9 +155,9 @@ def extract_docx(path: str) -> str:
                 cells = [c.text.strip() for c in row.cells if c.text.strip()]
                 if cells:
                     out.append(" | ".join(cells))
-        return "\n\n".join(out)
+        return "\n\n".join(out) or extract_docx_zip(path)
     except Exception:
-        return ""
+        return extract_docx_zip(path)
 
 
 def extract_pdf(path: str) -> str:

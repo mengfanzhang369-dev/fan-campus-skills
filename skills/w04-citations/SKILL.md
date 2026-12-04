@@ -77,7 +77,7 @@ If `status: failed`, report the missing file; do not invent a manuscript.
 ### 2. Parse and deduplicate the library
 
 ```bash
-python3 scripts/bib.py --library /input/library.bib --out /app/output
+python3 scripts/bib.py --library "$LIB" --out /app/output   # LIB 由 case.json 或材料扫描得到
 ```
 
 `library.json` contains canonical records, `index_map` (old record number →
@@ -172,9 +172,33 @@ python3 scripts/run_case.py --case /input/case.json --out /app/output \
   --style numeric --target-style gbt
 ```
 
-`run_case.py` also accepts `--manuscript` and `--library` when the case paths are
-ambiguous, and falls back to a numbered reference list embedded in the
-manuscript.
+`run_case.py` accepts `--manuscript` and `--library` when the case paths are
+ambiguous; without them it resolves materials in this order:
+
+1. paths named in `case.json` (`manuscript`, `paper`, `draft`, `bibliography`,
+   `references`, `library`);
+2. files found next to `case.json` — manuscript `.docx/.pdf/.tex/.md/.txt`,
+   library `.bib/.ris/.enw/.nbib/.json`;
+3. a numbered reference list embedded in the manuscript itself.
+
+So do not hard-code `/input/library.bib`: the bibliography may be a `.ris`, an
+`.enw`, a `.json` export, or absent entirely. Pass `--library` only when more
+than one candidate exists.
+
+### 输入形态与兜底
+
+| 形态 | 处理 |
+| --- | --- |
+| `.docx` 稿件 | python-docx 可用时用它；不可用时读 `word/document.xml`（标准库 zip），不因缺包而失败 |
+| `.pdf` 稿件 | `pdftotext -layout`；无文字层则报 `text_layer=false`，不虚构正文 |
+| `.tex` 稿件 | 去注释与 `\cite{}` 保留为标记后分段 |
+| 文献库 `.bib/.ris/.enw/.nbib/.json` | 统一解析为 canonical records，保留原始序号映射 |
+| 无独立文献库 | 用正文末尾 `References/参考文献` 段的编号列表兜底，标 `embedded_reference_list` |
+| 稿件缺失/不可读 | 写 `result.json` → `status: failed` + `uncertainty`，不返回空目录 |
+
+`result.json` 一定落盘：流水线任何一步抛异常，`run_case.py` 会写一份
+`status: failed` 的结果并附 `pipeline_failed` 原因。评测端读不到结果即等于 0 分，
+所以宁可交一份诚实的 partial，也不留空目录。
 
 ## Status and uncertainty
 

@@ -62,7 +62,7 @@ python3 scripts/selftest.py
 
 ```bash
 python3 scripts/run_case.py --case /input/case.json --out /app/output \
-  --manuscript /input/manuscript.docx --library /input/library.bib \
+  --style numeric --target-style gbt   # 材料由 case.json 或目录扫描解析
   --style numeric --target-style gbt
 ```
 
