@@ -1,0 +1,17 @@
+# Metformin and Fasting Glucose: A Cohort Study
+
+## Abstract
+p2_sec1_par1: Metformin lowered fasting glucose in a community cohort with type 2 diabetes.
+
+## Methods
+p2_sec2_par1: We analyzed fasting glucose before and after metformin initiation in 520 patients.
+
+## Results
+p2_sec3_par1: Metformin lowered fasting glucose by 0.8 mmol/L (95% CI 0.5 to 1.1) in 520 patients.
+p2_sec3_par2: The effect was consistent across age groups.
+
+## Discussion
+p2_sec4_par1: Metformin also lowered fasting glucose in our cohort, consistent with prior randomized trials.
+
+## References
+p2_sec5_par1: [1] Wang A. Metformin and fasting glucose. 2024.

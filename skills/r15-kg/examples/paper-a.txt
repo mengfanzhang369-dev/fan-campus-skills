@@ -1,0 +1,21 @@
+# Metformin and HbA1c in Type 2 Diabetes
+
+## Abstract
+p1_sec1_par1: Metformin reduces glycated hemoglobin (HbA1c) in adults with type 2 diabetes.
+
+## Introduction
+p1_sec2_par1: Type 2 diabetes impairs glucose metabolism. HbA1c is a measure of long-term glycemic control.
+
+## Methods
+p1_sec3_par1: We conducted a double-blind randomized controlled trial of metformin versus placebo across 12 centers.
+p1_sec3_par2: The primary endpoint was the change in HbA1c from baseline to week 24.
+
+## Results
+p1_sec4_par1: Metformin reduced HbA1c by 0.9 percentage points (95% CI 0.7 to 1.1) in 1,204 adults with type 2 diabetes.
+p1_sec4_par2: Gastrointestinal adverse events were more frequent with metformin than placebo (18% vs 9%).
+
+## Discussion
+p1_sec5_par1: Metformin lowers HbA1c in adults with type 2 diabetes, consistent with its role as first-line therapy.
+
+## References
+p1_sec6_par1: [1] Li J. Metformin and HbA1c. 2024.

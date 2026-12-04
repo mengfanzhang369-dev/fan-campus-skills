@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-kg-01",
+  "title": "Metformin: two-paper knowledge graph (synthetic)",
+  "papers": [
+    {"source_id": "paper-a", "role": "primary", "file": "paper-a.txt",
+     "doi": "10.0000/example.a", "title": "Metformin and HbA1c in Type 2 Diabetes",
+     "authors": ["Jane Li"]},
+    {"source_id": "paper-b", "role": "secondary", "file": "paper-b.txt",
+     "doi": "10.0000/example.b", "title": "Metformin and Fasting Glucose: A Cohort Study",
+     "authors": ["Alex Wang"]}
+  ],
+  "topic": "metformin effects on glycemic measures",
+  "output_contract": {
+    "case_id": "案例编号",
+    "graph": "实体与关系图",
+    "entities": "实体列表",
+    "relations": "关系列表",
+    "queries": "查询及结果",
+    "evidence": "来源定位",
+    "status": "运行状态",
+    "uncertainty": "不确定性"
+  }
+}
