@@ -3,236 +3,134 @@ name: citation-integrity-manager
 description: Manage references and in-text citations in a manuscript: extract citation markers, parse BibTeX/RIS/JSON libraries, merge duplicate records with explicit criteria, resolve citations to records, renumber numeric citations by first appearance, reformat to GB/T 7714-2015 or APA 7, and report unresolved citations, metadata gaps and claim-level overlap. Use when a case supplies a manuscript plus a bibliography and asks for citation insertion, numbering, deduplication, format conversion or source verification.
 ---
 
-# Citation integrity manager
+# Citation integrity manager（参考文献与引用管理）
 
-Turn a manuscript and a bibliography into a **synchronized, auditable citation
-set**: every marker maps to a record, numbering follows first appearance,
-duplicates are merged with a stated reason, and the reference list is formatted
-without inventing missing fields.
+目标：把一份稿件和一份文献库整理成**正文引用与参考文献表完全同步、可回查**的结果，做到「挂得对、编得顺、收得净、对得上」。
 
-The Skill targets the four failure modes named in the task:
+- **挂得对**：正文每个引用标记都落到一条真实、可定位的文献记录；落不上的标 `missing`，不静默保留。
+- **编得顺**：插入/删除/合并后，数字编号按首次出现重排，参考文献表按同样顺序重建。
+- **收得净**：DOI、标题+年份、作者+年份、预印本/正式版四类重复按明确依据合并，写清合并原因。
+- **对得上**：每条引用保留所在句子与目标记录；元数据缺口、DOI 非法、论断与文献弱匹配都列出来复核。
 
-1. **挂得对** — a marker must resolve to a real record; unresolved markers are
-   reported, not silently kept.
-2. **编得顺** — after insertion/deletion/merge, numbers are reassigned by first
-   appearance and the reference list is rebuilt in the same order.
-3. **收得净** — DOI, title+year, author+year and preprint/published duplicates
-   are clustered with an explicit merge reason.
-4. **对得上** — every citation keeps its sentence and target record; metadata
-   gaps, invalid DOIs and weak lexical claim overlap are listed for review.
+## 工作方式（先读）
 
-## When to use
+**直接产出，不要依赖脚本。** 核心就是两步：
 
-Use for: 引用插入与定位、编号更新、文献去重、BibTeX/RIS/EndNote/CNKI 转换、
-GB/T 7714—2015 或 APA 格式、正文—参考文献一致性、来源核验。
+1. 读稿件与文献库，抽取引用、去重、匹配、重编号、格式化，写出结构化结果 → `/app/output/result.json`
+2. 同时写出改后的稿件 `/app/output/manuscript_cited.md` 与同步的参考文献表 `/app/output/reference_list_gbt.txt`
 
-Do not use for: writing a literature review from scratch without a manuscript or
-library; OCR of a scanned reference list (report the limitation instead).
+（可选）本 Skill 目录附带了抽取/去重/匹配/重编号/格式化/校验/导出脚本，绝对路径 `/skills/weekly-skill/scripts/*.py`；**如果脚本跑不起来，就跳过，按下面规则手工做，不影响主产出。**
 
-## Inputs
+## 一、读输入，定边界
 
-| input | requirement |
-| --- | --- |
-| `/input/case.json` | `case_id`; optional `manuscript`, `bibliography`, `citation_style`, `target_style`, metadata |
-| manuscript | `.docx`, `.md`, `.tex`, `.txt`, `.pdf`; paragraphs and in-text markers |
-| bibliography | `.bib`, `.ris`, `.json`, or `.txt` containing BibTeX/RIS |
-| optional | `output_contract` field names |
+- 读 `/input/case.json` 和 `/input/task.md`；稿件是 `/input` 下的 `.docx/.md/.tex/.txt/.pdf`，文献库是 `.bib/.ris/.json/.txt`（BibTeX/RIS/JSON），路径以 case.json 为准，**不要假设固定文件名**。
+- 稿件缺失文献库时，用正文末尾 `References/参考文献` 段的编号列表兜底，标 `embedded_reference_list`。
+- `.docx` 无 python-docx 时直接读 `word/document.xml`；PDF 用 `pdftotext -layout`。
+- 先确认：**引用风格**（`numeric` 还是 `author_year`）、**目标格式**（GB/T 7714—2015 还是 APA 7，默认 GB/T）、**输出契约**（`output_contract` 字段名 + `case_id`）。
 
-Citation styles: `numeric` (`[1]`, `[2,3]`, `[4-6]`, `\cite{key}`) and
-`author_year` (`(Smith, 2020)`, `(Doe, 2019; Roe, 2021)`).
+引用风格：
 
-## Outputs (under `/app/output`)
+- `numeric`：`[1]`、`[2,3]`、`[4-6]`、`\cite{key}`；
+- `author_year`：`(Smith, 2020)`、`(Doe, 2019; Roe, 2021)`。
 
-| file | content |
-| --- | --- |
-| `result.json` | contract fields, status, evidence, uncertainty, artifacts |
-| `manuscript_cited.md` | renumbered manuscript + synchronized reference list |
-| `manuscript_renumbered.md` / `.json` | renumbered text and paragraph ids |
-| `references.json` | canonical records with number, GB/T, APA, BibTeX, RIS |
-| `reference_list.txt` / `_gbt.txt` / `_apa.txt` | formatted reference lists |
-| `references_bib.txt` / `references_ris.txt` | exportable BibTeX/RIS text |
-| `citation_map.txt` | marker → paragraph → target → status → sentence |
-| `dedupe_report.txt` | duplicate clusters and merge reasons |
-| `issues.txt` | errors, warnings, merge records |
-| `report.md` | QA summary |
-| `manuscript_cited.docx` + `.pdf` + `report_preview-*.png` | editable manuscript with real preview |
-| `extraction/` | paragraphs, citation markers, extraction summary |
+## 二、抽引用标记（挂得对）
 
-All Skill resources are `.md`, `.txt`, `.json` or `.py`; no `.tsv`.
+- 逐段读正文，抽出每个引用点，记 `raw`（原文标记）、所在段落 `paragraph_id`、所在句子 `sentence`。
+- 段落 id 用 `m001, m002, …`；引用 id 用 `c003.1`（第 3 段第 1 个引用点）。
+- 数字编号、`\cite{key}`、作者-年份三种都要抽；抽出的总数要与原文引用点数一致，漏一个就补。
 
-## Workflow
+## 三、解析并去重文献库（收得净）
 
-### 1. Extract paragraphs and citation markers
+- 把 BibTeX/RIS/JSON 逐条解析成统一记录：`key`、`type`、`title`、`authors`、`year`、`journal`、`volume`、`issue`、`pages`、`doi`、`publisher`、`url`。
+- 合并依据按顺序，满足一条就合并并写 `reason`：
 
-```bash
-python3 scripts/extract.py --case /input/case.json --out /app/output
+  1. 归一化 DOI 相同 → `doi_exact`；
+  2. 归一化标题 + 年份相同 → `title_year_exact`；
+  3. 标题相似 ≥ 0.90、第一作者姓相同、年份差 ≤ 2 → `title_author_year`；
+  4. 标题相似 ≥ 0.85、姓相同、至少一条是预印本 → `preprint_published`。
+
+- **不**只因为作者或年份相同就合并；中英文标题对不能仅凭翻译合并，必须有 DOI 或其他标识；拿不准就保留独立记录并加复核注。
+- 合并结果写 `duplicates[]`：`canonical_id`、`members`（成员 key）、`reason`、`title`。
+
+## 四、匹配引用到记录（对得上）
+
+- 数字标记用文献库原始序号映射（`index_map`），合并后的记录仍指向同一 canonical 记录。
+- `\cite{key}` 匹配 BibTeX key 或合并成员 key。
+- 作者-年份匹配第一作者姓 + 年份；多候选时用句子/标题重叠消歧，仍消不掉标 `ambiguous`。
+- 每条引用记 `status`：`matched` / `missing` / `ambiguous`；`targets` 给 canonical 记录 id；保留引用句原文。
+
+## 五、重编号与重建稿件（编得顺）
+
+- 数字编号按**正文首次出现**顺序从 1 重排；合并的重复文献取首次出现的编号。
+- `[4]` 和 `[6]` 若指向同一记录，都改成同一个新编号。
+- 参考文献表只保留**被引用**的 canonical 记录，按新编号顺序排列。
+- `author_year` 不印数字，参考文献表按第一作者姓、年份排序。
+
+## 六、格式化参考文献
+
+- GB/T 7714—2015（`gbt`）：`作者. 题名[J]. 刊名, 年, 卷(期): 页码.`
+- APA 7（`apa`）：`Author, A. A. (Year). Title. Journal, Volume(Issue), pages.`
+- 缺 title/author/year/journal 时用可见占位符 `[缺：字段名]` 并标 flag，**不编造**。
+- DOI 只做语法检查，不做存在性外查；非法 DOI 标 `doi_invalid`。
+
+## 七、输出格式（扁平，照这个写）
+
+写 `/app/output/result.json`：
+
+```json
+{
+  "case_id": "<case.json 的 case_id>",
+  "status": "success | partial | failed",
+  "paper": {"title": "…", "authors": [], "year": 2020, "doi": "…"},
+  "manuscript": "<重编号后的正文>",
+  "citations": [
+    {"citation_id": "c003.1", "paragraph_id": "m003", "raw": "[1]",
+     "status": "matched", "targets": ["r001"],
+     "sentence": "Metformin is recommended as first-line therapy for type 2 diabetes [1]."}
+  ],
+  "references": [
+    {"key": "smith2020", "type": "journal", "number": 1,
+     "title": "…", "authors": [{"family": "Smith", "given": "John"}],
+     "year": 2020, "journal": "…", "volume": "395", "pages": "123-130", "doi": "…",
+     "gbt": "SMITH J, et al. …", "apa": "Smith, J., …"}
+  ],
+  "numbering": {"style": "numeric", "assigned": 5, "continuous": true,
+                "order": ["r001", "r002", "r003", "r004", "r005"],
+                "old_to_new": {"1": 1, "4": 1, "2": 2, "3": 3, "6": 4, "5": 4, "7": 5}},
+  "duplicates": [
+    {"canonical_id": "r001", "members": ["smith2020", "smith2020dup"],
+     "reason": ["doi_exact"], "title": "…"}
+  ],
+  "quality": {"citations": 12, "matched": 12, "missing": 0, "ambiguous": 0,
+              "references": 5, "duplicates_merged": 2, "numbering_continuous": true,
+              "metadata_completeness": 1.0, "claim_support": 0.33},
+  "uncertainty": ["<未解析引用/元数据缺口/弱匹配>"],
+  "change_log": ["<做了什么：抽引用、去重、匹配、重编号、格式化>"],
+  "output_contract": {"<case 声明的字段名>": "<值>"}
+}
 ```
 
-Read `extraction/extraction.json`. Paragraph ids are `m001`, `m002`, ...
-Citations get ids `c001.1`, ... with `paragraph_id`, `sentence`, `raw`, `kind`,
-numbers/keys/author-year, and character offsets.
+- `status`：所有标记 `matched`、编号连续、元数据完整度 ≥ 0.95 → `success`；有 missing/ambiguous/非法 DOI/元数据缺口 → `partial`；无稿件/不可读 → `failed`。
+- `output_contract` 覆盖 case.json 声明的**每个**字段；没有就写 `null` 并注明。
+- `uncertainty` 必须列 unresolved 引用、ambiguous 匹配、uncited 记录、元数据缺口、弱 claim 匹配；不新增文献库里没有的字段。
 
-If `status: failed`, report the missing file; do not invent a manuscript.
+## 八、质量自检（写完逐条过）
 
-### 2. Parse and deduplicate the library
+- 每个引用点是否都有 `citation_id` + `paragraph_id` + `raw` + `sentence` + `status` + `targets`？
+- 每个 `raw` 是否与原文逐字一致、总数是否等于原文引用点数？
+- 去重是否都有 `reason`，有没有只按作者/年份误合并？
+- 编号是否从 1 连续、`old_to_new` 是否覆盖全部旧编号？
+- 参考文献表是否只含被引记录、顺序是否与编号一致、格式是否 GB/T 或 APA？
+- `status` 是否诚实？`result.json` 是否覆盖 `output_contract` + `case_id`？
 
-```bash
-python3 scripts/bib.py --library "$LIB" --out /app/output   # LIB 由 case.json 或材料扫描得到
-```
+## 九、异常与兜底
 
-`library.json` contains canonical records, `index_map` (old record number →
-canonical id), duplicate clusters and reasons. Merge criteria, in order:
+- 无文献库 → 用正文末尾 References 段兜底，`embedded_reference_list` 注明。
+- 扫描件/无文字层 → `status: partial`，`uncertainty` 写 `OCR_required`，不臆造。
+- 文献元数据残缺 → 保留可见占位符 + flag，不补造 DOI/作者/年份。
+- 引用落不到任何记录 → `status: missing`，不硬塞。
+- 时间紧 → 先抽引用 + 匹配 + 编号并落盘，再补格式化；诚实的 `partial` 好过空手。
 
-- same normalized DOI → `doi_exact`;
-- same normalized title and year → `title_year_exact`;
-- title similarity ≥ 0.90, same first-author surname, year within 2 →
-  `title_author_year`;
-- title similarity ≥ 0.85, same surname, at least one record is a preprint →
-  `preprint_published`.
+## 十、可选脚本（时间紧就忽略）
 
-Do **not** merge records only because they share an author or a year. A
-Chinese/English title pair is not merged on translation alone; require a DOI or
-another identifier. When in doubt, leave separate and add a review note.
-
-### 3. Resolve citations
-
-```bash
-python3 scripts/match.py --extraction /app/output/extraction \
-  --library /app/output/library.json --out /app/output
-```
-
-- Numeric markers use the original library index (`index_map`), so a duplicate
-  export still points to the same canonical record.
-- `\cite{key}` matches the BibTeX key or a merged member key.
-- Author-year matches first-author surname and year; if several candidates
-  remain, sentence/title overlap may disambiguate, otherwise `ambiguous`.
-
-`match.json` lists `matched`, `missing`, `ambiguous`, `uncited` and per-marker
-evidence.
-
-### 4. Renumber and rebuild the manuscript
-
-```bash
-python3 scripts/renumber.py --extraction /app/output/extraction \
-  --match /app/output/match.json --library /app/output/library.json \
-  --out /app/output --style numeric
-```
-
-Numbers are assigned by **first appearance** in the manuscript. A merged
-duplicate keeps the number of its first occurrence. `[4]` and `[6]` that resolve
-to the same record both become the same new number. The reference list contains
-only cited canonical records, in the new numeric order.
-
-For `author_year`, markers are left unchanged and the reference list is sorted
-by first author and year; no numbers are printed.
-
-### 5. Format reference lists
-
-```bash
-python3 scripts/format_refs.py --library /app/output/library.json \
-  --renumber /app/output/renumber.json --out /app/output --style gbt
-```
-
-Supported: GB/T 7714—2015 (`gbt`) and APA 7 (`apa`), plus BibTeX/RIS text.
-Missing title/author/year/journal is rendered as a visible placeholder and
-flagged; never fabricate it.
-
-### 6. Validate
-
-```bash
-python3 scripts/validate.py --extraction /app/output/extraction \
-  --library /app/output/library.json --match /app/output/match.json \
-  --renumber /app/output/renumber.json --out /app/output
-```
-
-`validation_report.json` reports:
-
-- `citation_resolution`: matched / all markers;
-- `numbering_integrity`: 1.0 only if numbers are continuous 1..N;
-- `metadata_completeness`: required fields present;
-- `claim_support`: lexical overlap between the citing sentence and target
-  title/abstract (a review heuristic, not a truth judgment).
-
-Hard errors: unresolved/ambiguous citations, invalid DOI syntax, non-continuous
-numbering. Warnings: missing metadata, uncited records, weak claim overlap.
-
-### 7. Export
-
-```bash
-python3 scripts/export.py --case /input/case.json \
-  --extraction /app/output/extraction --library /app/output/library.json \
-  --match /app/output/match.json --renumber /app/output/renumber.json \
-  --validation /app/output/validation_report.json --out /app/output
-```
-
-Or run the whole pipeline:
-
-```bash
-python3 scripts/run_case.py --case /input/case.json --out /app/output \
-  --style numeric --target-style gbt
-```
-
-`run_case.py` accepts `--manuscript` and `--library` when the case paths are
-ambiguous; without them it resolves materials in this order:
-
-1. paths named in `case.json` (`manuscript`, `paper`, `draft`, `bibliography`,
-   `references`, `library`);
-2. files found next to `case.json` — manuscript `.docx/.pdf/.tex/.md/.txt`,
-   library `.bib/.ris/.enw/.nbib/.json`;
-3. a numbered reference list embedded in the manuscript itself.
-
-So do not hard-code `/input/library.bib`: the bibliography may be a `.ris`, an
-`.enw`, a `.json` export, or absent entirely. Pass `--library` only when more
-than one candidate exists.
-
-### 输入形态与兜底
-
-| 形态 | 处理 |
-| --- | --- |
-| `.docx` 稿件 | python-docx 可用时用它；不可用时读 `word/document.xml`（标准库 zip），不因缺包而失败 |
-| `.pdf` 稿件 | `pdftotext -layout`；无文字层则报 `text_layer=false`，不虚构正文 |
-| `.tex` 稿件 | 去注释与 `\cite{}` 保留为标记后分段 |
-| 文献库 `.bib/.ris/.enw/.nbib/.json` | 统一解析为 canonical records，保留原始序号映射 |
-| 无独立文献库 | 用正文末尾 `References/参考文献` 段的编号列表兜底，标 `embedded_reference_list` |
-| 稿件缺失/不可读 | 写 `result.json` → `status: failed` + `uncertainty`，不返回空目录 |
-
-`result.json` 一定落盘：流水线任何一步抛异常，`run_case.py` 会写一份
-`status: failed` 的结果并附 `pipeline_failed` 原因。评测端读不到结果即等于 0 分，
-所以宁可交一份诚实的 partial，也不留空目录。
-
-## Status and uncertainty
-
-| status | meaning |
-| --- | --- |
-| `success` | all markers resolved, numbering continuous, metadata completeness ≥ 0.95, no hard errors |
-| `partial` | missing/ambiguous citations, invalid DOI, incomplete metadata, or no library |
-| `failed` | no manuscript, unreadable file, or no paragraphs |
-
-`uncertainty` must list unresolved citations, ambiguous matches, uncited records,
-metadata gaps, missing case metadata and weak claim-overlap cases. Never claim a
-DOI exists just because its syntax is valid.
-
-## Minimal example
-
-```bash
-python3 scripts/run_case.py --case examples/case.json --out /tmp/cite-demo \
-  --manuscript examples/manuscript.md --library examples/library.txt
-```
-
-Expected: 8 input records → 6 canonical, 2 duplicate clusters; 12 citation
-markers all resolved; 5 cited references, continuous numbering 1–5; `[4]` and
-`[6]` collapse to the same record. This is a **synthetic example**, not an
-official case result.
-
-## Limits
-
-- Deduplication is heuristic; title similarity can miss translated titles and
-  can over-merge very short titles. Review `dedupe_report.txt`.
-- DOI syntax is checked, not existence; external lookup is outside the
-  deterministic scripts.
-- Claim support uses lexical overlap only; semantic entailment needs a human or
-  a separate model judge.
-- Scanned reference lists and image-only tables have no text layer and are
-  reported, not guessed.
-- The Skill does not rewrite the scientific content; it manages citations,
-  numbering, metadata and format.
+`scripts/` 下有 `extract.py`（抽段落与引用标记）、`bib.py`（解析去重）、`match.py`（匹配）、`renumber.py`（重编号）、`format_refs.py`（格式化）、`validate.py`（校验）、`export.py`（导出）与 `run_case.py`（一键流水线）。**走第二～七节的手工路径时忽略脚本即可，第七节的扁平 JSON 就是最终交付物。**
