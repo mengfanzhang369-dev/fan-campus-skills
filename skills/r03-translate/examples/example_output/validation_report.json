@@ -12,6 +12,7 @@
   "rates": {
     "term_consistency": 1.0,
     "number_retention": 1.0,
+    "anchor_verified": 1.0,
     "citation_retention": 1.0,
     "negation_retention": 1.0
   },

@@ -180,6 +180,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 0,
+        "end_char": 76
+      },
       "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
     },
     {
@@ -223,6 +228,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 78,
+        "end_char": 246
+      },
       "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
     },
     {
@@ -266,6 +276,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 248,
+        "end_char": 542
+      },
       "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
     },
     {
@@ -324,6 +339,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 544,
+        "end_char": 932
+      },
       "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
     },
     {
@@ -367,6 +387,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 934,
+        "end_char": 1288
+      },
       "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
     },
     {
@@ -400,6 +425,11 @@
           "present": true
         }
       ],
+      "anchor": {
+        "page": 1,
+        "start_char": 1290,
+        "end_char": 1429
+      },
       "notes": "without increasing 译为“未增加”，保留否定关系。"
     },
     {
@@ -412,6 +442,11 @@
       "status": "translated",
       "flags": [],
       "terms": [],
+      "anchor": {
+        "page": 1,
+        "start_char": 1431,
+        "end_char": 1622
+      },
       "notes": "资助号原样保留；“no role”译为“没有作用”。"
     },
     {
@@ -424,6 +459,11 @@
       "status": "translated",
       "flags": [],
       "terms": [],
+      "anchor": {
+        "page": 1,
+        "start_char": 1624,
+        "end_char": 1634
+      },
       "notes": "章节标题。"
     },
     {
@@ -438,6 +478,11 @@
         "skipped"
       ],
       "terms": [],
+      "anchor": {
+        "page": 1,
+        "start_char": 1636,
+        "end_char": 1763
+      },
       "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
     }
   ],

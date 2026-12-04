@@ -1,187 +1,127 @@
 ---
 name: scientific-paper-translation
-description: Translate a research paper into a verifiable bilingual (source-target) result. Use when a case supplies an English paper or section and asks for a Chinese translation, a bilingual paragraph table, terminology consistency, or a source-anchored translation with numbers, formulas and citations preserved.
+description: Translate a research paper, section or paragraph range into a verifiable bilingual (EN→ZH) result with a locked glossary, paragraph- and sentence-level anchors, preserved numbers/units/formulas/citations, and a mechanically computed QA report. Use when a case supplies an English paper and asks for a Chinese translation, a bilingual paragraph table, terminology consistency, or a source-traceable translation.
 ---
 
 # 科研文献翻译（Bilingual Translation）
 
-目标：把论文（或指定段落区间）翻成**可核验的双语对照结果**，做到「术语稳、段落全、关系准、可复核」——不是只给大意，也不是改写。
+把论文（或题面指定的段落区间）翻成**可核验的双语对照结果**，对应题面的四个问题：术语稳、段落全、关系准、可核验。
 
-## 工作方式（先读）
+本 Skill 以脚本为主路径：抽取、锚点、术语锁定、保真核验、导出都由 `scripts/` 完成，Agent 只负责两件脚本不能代替的事——**写术语表**和**写译文**。核验结论由脚本算出，不手填。
 
-**直接产出，不要依赖脚本。** 核心就是两步：
+## 0. 交付物
 
-1. 读论文，按段翻译，写出 `segments` 数组 → `/app/output/translation.json`
-2. 写出汇总结果 → `/app/output/result.json`
+| 产物 | 位置 | 由谁产生 |
+|-|-|-|
+| 逐段双语 + 锚点 + 术语 | `/app/output/result.json` | `export.py` |
+| 逐段双语明细 | `/app/output/translation.json` | `export.py` |
+| 句级锚点（页/段/字符区间） | `/app/output/anchors.json` | `export.py` |
+| 保真核验（覆盖率、术语、数字、引用、否定、锚点） | `/app/output/validation_report.json` | `validate.py` |
+| 术语表 | `/app/output/glossary.txt` + `glossary.json` | 你写 + `glossary.py` 锁定 |
+| 双语对照（可读版） | `/app/output/bilingual.md` | `export.py` |
 
-（可选）本 Skill 目录附带了抽取/校验/导出脚本，绝对路径 `/skills/weekly-skill/scripts/*.py`；**如果脚本跑不起来，就跳过，按下面规则手工写，不影响主产出。**
+脚本绝对路径：`/skills/weekly-skill/scripts/`。本文件里的命令按此路径书写；在仓库里调试时换成 `scripts/`。
 
-## 一、读输入，定边界
+## 1. 运行顺序（照抄执行）
 
-- 读 `/input/case.json` 和 `/input/task.md`；材料是 `/input` 下的 PDF 或 `.txt/.md` 文本。
-- PDF 用 `pdftotext -layout` 提取（保留分栏/表格的列结构）；没有文字层就按“异常处理”执行。
-- 先确认三件事：**翻什么**（全文/摘要/指定章节/图表题注/表格）、**语言方向**（通常英→中，以题面为准）、**输出契约**（`output_contract` 的字段名 + `case_id`）。
-- 只翻要求的区间，不擅自扩大或缩小；页眉页脚、参考文献条目不混进正文。
+```bash
+S=/skills/weekly-skill/scripts
+# 1) 抽取：页/栏/段 + 字符偏移，同时给出术语候选
+python3 $S/extract.py --case /input/case.json --out /app/output
+python3 $S/terms.py  --extraction /app/output/extraction --out /app/output
 
-## 二、先建术语表（术语稳）
+# 2) 你写术语表 /app/work/glossary.txt（格式见第 2 节），然后锁定
+python3 $S/glossary.py --glossary /app/work/glossary.txt --out /app/work/glossary.json
 
-- 通读时抽取领域术语、专有名词、缩写、化合物/材料/基因/算法名，建立 `glossary`。
-- 每个术语：`source`（原文）、`target`（统一译名）、`page`（首次出现页）。
-- 全篇强制同一译名：标题、摘要、正文、图注、结论必须一致。
-- 缩写首次出现给“中文全称（缩写）”，此后只用缩写；大小写、连字符保持原样。
-- 术语表是**可执行约束**：翻译每段时对照它，译名不一致就改译文或改表，二者必须统一。
+# 3) 你写译文 /app/work/translations.json（惰性格式：{"segments":[{"id","target","notes"}]}）
+python3 $S/validate.py --translations /app/work/translations.json \
+  --extraction /app/output/extraction --glossary /app/work/glossary.json --out /app/output
 
-## 三、按语义边界分段翻译（段落全）
-
-- 按**段/节/句群**切分，不按固定字数硬切。
-- 每段记录 `page`、`paragraph`，做到译文段与原文段一一对应。
-- 跨页/跨栏/跨章节时携带上一段末尾与已定术语作上下文，避免漏段、重复、错位。
-- 公式、图表编号、文献引用标记 `[n]`、上下标在译文中**原样保留**并紧贴对应文字。
-
-## 四、译得准（关系与限定）
-
-- 数字、单位、百分号、数量级**逐字保留**，不四舍五入、不改写。
-- 指代（this/it/they）译成明确的指代对象，不保留模糊代词。
-- 否定范围与限定词（only/unless/except）不得削弱或加强。
-- 因果/让步（because/thus/although/however）逻辑关系保留，不改写成相反或更强。
-- 译不准或有歧义 → 在 `issues` 标注 `[译注：原文模糊，待人工确认]`，不把猜测当译文。
-
-## 五、输出格式（扁平，照这个写）
-
-写 `/app/output/translation.json`：
-
-```json
-{
-  "case_id": "<case.json 的 case_id>",
-  "status": "success",
-  "source_lang": "en",
-  "target_lang": "zh",
-  "glossary": [
-    {"source": "metformin", "target": "二甲双胍", "page": 1},
-    {"source": "HbA1c", "target": "糖化血红蛋白（HbA1c）", "page": 1}
-  ],
-  "segments": [
-    {
-      "id": "s1",
-      "page": 1,
-      "paragraph": 1,
-      "source": "Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001).",
-      "target": "二甲双胍使 1,204 名 2 型糖尿病成人患者在 24 周时 HbA1c 降低 0.9 个百分点（p<0.001）。",
-      "terms_used": ["二甲双胍", "糖化血红蛋白（HbA1c）"],
-      "issues": []
-    }
-  ],
-  "checks": {
-    "numbers_preserved": true,
-    "formulas_preserved": true,
-    "citations_preserved": true,
-    "terms_consistent": true
-  }
-}
+# 4) 有 flag 就改译文后重跑第 3 步；收敛后一次性导出
+python3 $S/run_case.py --case /input/case.json --out /app/output \
+  --translations /app/work/translations.json --glossary /app/work/glossary.txt --no-preview
 ```
 
-字段说明：
+`run_case.py` 是编排入口：等价于 terms → glossary → validate → quality → export，已产出的中间文件会被复用。**先翻译、后导出**，不要跳过第 3 步直接导出。
 
-| 字段 | 含义 |
-| --- | --- |
-| `case_id` / `status` | 案例编号；`success`/`partial`/`failed` |
-| `source_lang` / `target_lang` | 语言方向（通常 `en`→`zh`） |
-| `glossary` | 术语表：原文、统一译名、首次出现页 |
-| `segments[].id` | 段号（`s1`, `s2`, …），唯一 |
-| `segments[].page` / `paragraph` | 原文位置，可逐段回查 |
-| `segments[].source` | 原文段落（逐字，不改写） |
-| `segments[].target` | 对应译文（段落级） |
-| `segments[].terms_used` | 本段用到的术语译名 |
-| `segments[].issues` | 译注/待确认项；没有则 `[]` |
-| `checks` | 数字/公式/引用/术语四项是否通过 |
+判断是否收敛（三个数来自 `validation_report.json`，不是自评）：
 
-## 六、result.json（照这个写）
+- `coverage` = 1.0：每个正文段都有译文，或明确 `skip` 且写了 `skip_reason`；
+- `rates.term_consistency` = 1.0：术语表里每个出现过的术语，译文都用了锁定译名；
+- `rates.number_retention` / `citation_retention` / `negation_retention` = 1.0：数字、引用标记、否定没丢；
+- `rates.anchor_verified` = 1.0：报告声称的页/段/字符区间能从页面原文里原样切回来。
 
-写 `/app/output/result.json`：
+达不到就先改译文，不要靠改 `checks` 字段掩盖。
 
-```json
-{
-  "case_id": "<case.json 的 case_id>",
-  "status": "success | partial | failed",
-  "source_lang": "en",
-  "target_lang": "zh",
-  "glossary": [ "<同 translation.json>" ],
-  "segments": [ "<同 translation.json>" ],
-  "checks": {"numbers_preserved": true, "formulas_preserved": true,
-             "citations_preserved": true, "terms_consistent": true},
-  "counts": {"segments": 2, "glossary_terms": 2, "issues": 0},
-  "sources": {"file": "paper.pdf", "pages": [1, 1]},
-  "uncertainty": ["<未解决项>"],
-  "change_log": ["<做了什么：抽取、建表、分段翻译、核验>"],
-  "output_contract": {"<case 声明的字段名>": "<值>", "...": "..."}
-}
+## 2. 术语表（术语稳）
+
+`/app/work/glossary.txt`，一行一条，制表符或 `=>` 分隔：
+
+```
+metformin	二甲双胍
+HbA1c	糖化血红蛋白（HbA1c）
+type 2 diabetes	2型糖尿病
 ```
 
-- `status`：全文/指定区间都翻完且四项 checks 通过 → `success`；部分完成或有问题 → `partial`；无材料/无法翻译 → `failed`。
-- `output_contract` 覆盖 `case.json.output_contract` 声明的**每个**字段；没有就写 `null` 并在 `uncertainty` 说明。
-- 不新增原文没有的事实；不确定就写 `issues` 或 `uncertainty`。
+规则：
 
-## 七、完整示例（2 段，照格式写）
+- 覆盖领域术语、专有名词、缩写、材料/基因/算法名；缩写首次出现写「中文全称（缩写）」，其后只用缩写。
+- 一个原文只允许一个译名（`glossary.py` 会拒绝同源多译）。
+- 标题、摘要、正文、图注、结论用同一译名；改译名必须改表并全篇重跑 `validate.py`。
+- 代码名、基因名、化学式、单位符号（如 `p53`、`CO2`、`mg/kg`）不译，原样保留。
+- 表里没有但正文反复出现的词，补进表；不要只写在提示里。
 
-原文（合成示例，仅示意）：
+## 3. 译文怎么写（段落全、关系准）
 
-> Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001). Gastrointestinal events were more frequent with metformin (18% vs 9%).
+- 一段原文对应一段译文，`id` 用抽取给的 `p{页}.b{块}.{段}`；**不新增、不改号、不合并**。跨页/跨栏被切成两段时，两段各自翻译，在 `notes` 写「与 pX.bY 续接」。
+- 数字、单位、百分号、数量级、样本量、p 值逐字保留（`1,204`、`0.9`、`p<0.001`、`95% CI`）。
+- 公式、图表编号、文献标记 `[n]`、`Fig. 2`、`Table 3`、`Eq. (4)` 原样保留并紧贴对应文字。
+- 否定与限定（not / only / unless / except / no evidence of）不得削弱或加强；`may / suggest` 不译成「证明」。
+- 指代（this / it / they / the former）译成明确对象，不留模糊代词。
+- 译不准或原文本身模糊：译出最保守的读法，并在 `notes` 写 `[译注：原文模糊，待人工确认]`，不把猜测写成事实。
+- 参考文献条目、页眉页脚、页码：`skip: true` + `skip_reason`，不硬译、不静默丢弃。
 
-输出 `translation.json`：
+## 4. 输出契约
 
-```json
-{
-  "case_id": "demo-001",
-  "status": "success",
-  "source_lang": "en",
-  "target_lang": "zh",
-  "glossary": [
-    {"source": "metformin", "target": "二甲双胍", "page": 1},
-    {"source": "HbA1c", "target": "糖化血红蛋白（HbA1c）", "page": 1},
-    {"source": "gastrointestinal events", "target": "胃肠道事件", "page": 1}
-  ],
-  "segments": [
-    {
-      "id": "s1",
-      "page": 1,
-      "paragraph": 1,
-      "source": "Metformin reduced HbA1c by 0.9 percentage points at 24 weeks in 1,204 adults with type 2 diabetes (p<0.001).",
-      "target": "二甲双胍使 1,204 名 2 型糖尿病成人患者在 24 周时 HbA1c 降低 0.9 个百分点（p<0.001）。",
-      "terms_used": ["二甲双胍", "糖化血红蛋白（HbA1c）"],
-      "issues": []
-    },
-    {
-      "id": "s2",
-      "page": 1,
-      "paragraph": 1,
-      "source": "Gastrointestinal events were more frequent with metformin (18% vs 9%).",
-      "target": "二甲双胍组的胃肠道事件更常见（18% vs 9%）。",
-      "terms_used": ["二甲双胍", "胃肠道事件"],
-      "issues": []
-    }
-  ],
-  "checks": {"numbers_preserved": true, "formulas_preserved": true,
-             "citations_preserved": true, "terms_consistent": true}
-}
+`/app/output/result.json` 由 `export.py` 生成，含 `case_id`、`status`、`paper`、`translation[]`、`glossary[]`、`evidence[]`、`quality`、`validation`、`uncertainty`、`changes`、`output_contract`。
+
+- `output_contract.declared` 取自 `case.json.output_contract` 的字段名，`filled` 给出对应值，`unmapped` 列出脚本无法自动映射的字段。
+- 交付前读一遍 `unmapped`：非空就手工补进 `result.json`，并在 `changes` 加一条说明；`case.json` 没声明契约时，保留默认结构并在 `uncertainty` 注明 `output_contract_absent`。
+- `status`：全文/指定区间译完且第 1 节四个数达标 → `success`；有未译段、OCR 缺口、`anchor_verified` < 1 → `partial`；无材料/无法读入 → `failed`。**状态由核验结果决定，不由乐观决定。**
+
+## 5. 逐句回查（可核验）
+
+`anchors.json` 给每段记了页号、段号、`start_char`/`end_char` 和句级切分。评审或你可以直接在原文上复核：
+
+```bash
+python3 $S/locate.py --verify                        # 全部锚点能否切回原文
+python3 $S/locate.py --id p3.b2.1 --sentence 2       # 看某段第 2 句的原文区间与所在段译文
+python3 $S/locate.py --grep metformin                # 哪些段出现该术语
 ```
 
-## 八、质量自检（写完逐条过）
+`anchor_verified < 1` 说明抽取或改稿时动了原文，先修数据再谈译文。
 
-- 每段是否有 `source` + `target` + `page` + `paragraph`，且一一对应？
-- 术语表是否覆盖所有专业词，全篇译名是否一致？
-- 数字/单位/百分号/数量级是否与原文逐字一致？
-- 公式、图表编号、`[n]` 引用是否原样保留、没有错号漏号？
-- 指代是否明确、否定范围/限定词是否保留、因果/让步是否没被改写？
-- `status` 是否诚实？`result.json` 是否覆盖 `output_contract` + `case_id`？
+## 6. 异常处理
 
-## 九、异常与兜底
+| 情况 | 处置 |
+|-|-|
+| PDF 无文字层 / 扫描件 | `extract.py` 会标 `text_layer=false` 并渲染页图；`status: partial`，`uncertainty` 写 `OCR_required`，未识别处标 `[无法识别]`，不虚构 |
+| 双栏/多栏错序 | 抽取按块坐标排序；发现串行错乱时用 `locate.py --id` 核对页内顺序，必要时在 `notes` 标「栏序待核」 |
+| 公式/表格是图片 | 保留位置并标「公式/表格为图片，未转写」，不猜内容 |
+| 参考文献无法解析 | 原样保留 `[n]`，标「文献元数据无法解析」 |
+| 超时或篇幅过大 | 先译摘要、方法、结果并落盘（`status: partial`），剩余段落写进 `uncertainty`；诚实降级优于空手 |
+| 脚本无法运行 | 才走手工路径：按第 3 节规则逐段翻译并手写 `result.json`，同时在 `uncertainty` 写明 `scripts_unavailable` 与原因 |
 
-- 无文字层/扫描件 → `status: partial`，`uncertainty` 写 `OCR_required`，读不出的标 `[无法识别]`。
-- 公式/表格是图片 → 保留原图并标“公式/表格为图片，未转写”，不虚构。
-- 参考文献无法解析 → 原样保留 `[n]`，标“该文献元数据无法解析”。
-- 原文残缺/语言混杂 → 记录残缺位置，翻译可翻部分，其余标 `[缺失]`。
-- 时间紧 → 先译摘要/前几段并落盘，再续；诚实的 `partial` 好过空手。
+## 7. 交付前自检
 
-## 十、可选资源（时间紧就忽略）
+- [ ] `validation_report.json` 的 `coverage`、`term_consistency`、`number_retention`、`citation_retention`、`negation_retention`、`anchor_verified` 是否都看了，而不是假设？
+- [ ] `flag_counts` 里的每一项是否都处理或解释了？
+- [ ] 术语表是否覆盖全文高频专业词，全篇译名是否一致？
+- [ ] `skip` 段是否都有 `skip_reason`？漏译是否进了 `uncertainty`？
+- [ ] `status` 是否与核验结果一致？`output_contract.unmapped` 是否已清空或说明？
 
-`scripts/` 下有抽取、术语候选、术语锁定、译文校验、导出脚本，使用更详细的内部格式（含列感知抽取与字符偏移），适合批量处理。**走第五～七节的手工路径时忽略脚本即可，第五节的扁平 JSON 就是最终交付物。**
+## 8. 依赖与边界
+
+- 运行时依赖：Python 3.9+，`pdftotext`/`pdftoppm`（poppler-utils）。脚本不联网、不调用模型、不含随机性。
+- 脚本能验证**保真与完整**，不能验证文风与领域洞见；译文质量仍由翻译者负责。
+- 本地 `quality_report.json` 的 `local_quality_index` 是回归用的启发式指标，不是官方分数。

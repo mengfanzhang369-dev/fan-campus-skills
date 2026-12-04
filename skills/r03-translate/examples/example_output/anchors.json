@@ -1,0 +1,233 @@
+{
+  "case_id": "synthetic-translation-01",
+  "segments": [
+    {
+      "id": "p1.b1.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 0,
+      "end_char": 76,
+      "sentence_count": 1,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 76,
+          "text": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial"
+        }
+      ]
+    },
+    {
+      "id": "p1.b2.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 78,
+      "end_char": 246,
+      "sentence_count": 2,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 79,
+          "text": "Background: Metformin is recommended as first-line therapy for type 2 diabetes."
+        },
+        {
+          "i": 2,
+          "start": 80,
+          "end": 168,
+          "text": "However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1]."
+        }
+      ]
+    },
+    {
+      "id": "p1.b3.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 248,
+      "end_char": 542,
+      "sentence_count": 3,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 84,
+          "text": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers."
+        },
+        {
+          "i": 2,
+          "start": 85,
+          "end": 192,
+          "text": "A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602)."
+        },
+        {
+          "i": 3,
+          "start": 193,
+          "end": 294,
+          "text": "The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1)."
+        }
+      ]
+    },
+    {
+      "id": "p1.b4.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 544,
+      "end_char": 932,
+      "sentence_count": 4,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 96,
+          "text": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo."
+        },
+        {
+          "i": 2,
+          "start": 97,
+          "end": 187,
+          "text": "Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group."
+        },
+        {
+          "i": 3,
+          "start": 188,
+          "end": 287,
+          "text": "Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo."
+        },
+        {
+          "i": 4,
+          "start": 288,
+          "end": 388,
+          "text": "There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38)."
+        }
+      ]
+    },
+    {
+      "id": "p1.b5.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 934,
+      "end_char": 1288,
+      "sentence_count": 4,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 92,
+          "text": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production."
+        },
+        {
+          "i": 2,
+          "start": 93,
+          "end": 148,
+          "text": "Metformin did not increase the risk of lactic acidosis."
+        },
+        {
+          "i": 3,
+          "start": 149,
+          "end": 290,
+          "text": "These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1)."
+        },
+        {
+          "i": 4,
+          "start": 291,
+          "end": 354,
+          "text": "These findings are consistent with prior work \\cite{smith2020}."
+        }
+      ]
+    },
+    {
+      "id": "p1.b6.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 1290,
+      "end_char": 1429,
+      "sentence_count": 2,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 90,
+          "text": "Conclusion: Metformin improved glycemic control without increasing serious adverse events."
+        },
+        {
+          "i": 2,
+          "start": 91,
+          "end": 139,
+          "text": "Further trials with longer follow-up are needed."
+        }
+      ]
+    },
+    {
+      "id": "p1.b7.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 1431,
+      "end_char": 1622,
+      "sentence_count": 3,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 66,
+          "text": "Acknowledgments: We thank the study coordinators and participants."
+        },
+        {
+          "i": 2,
+          "start": 67,
+          "end": 132,
+          "text": "This work was supported by a research grant (grant no. 2024-001)."
+        },
+        {
+          "i": 3,
+          "start": 133,
+          "end": 191,
+          "text": "The funding source had no role in the design of the study."
+        }
+      ]
+    },
+    {
+      "id": "p1.b8.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 1624,
+      "end_char": 1634,
+      "sentence_count": 1,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 10,
+          "text": "References"
+        }
+      ]
+    },
+    {
+      "id": "p1.b9.1",
+      "page": 1,
+      "paragraph": 1,
+      "start_char": 1636,
+      "end_char": 1763,
+      "sentence_count": 3,
+      "sentences": [
+        {
+          "i": 1,
+          "start": 0,
+          "end": 54,
+          "text": "[1] Smith J, Doe A. Metformin and cardiovascular risk."
+        },
+        {
+          "i": 2,
+          "start": 55,
+          "end": 82,
+          "text": "Journal of Clinical Trials."
+        },
+        {
+          "i": 3,
+          "start": 83,
+          "end": 127,
+          "text": "2020;12(3):145-152. doi:10.1000/jct.2020.145"
+        }
+      ]
+    }
+  ]
+}
