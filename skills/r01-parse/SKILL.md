@@ -9,12 +9,13 @@ description: Parse scientific PDF papers into complete, structured and source-ve
 
 ## 工作方式（先读）
 
-**直接产出，不要依赖脚本。** 核心就是两步：
+**先用审计脚本拿确定性布局证据，再对照它产出结构化结果。** 三步：
 
-1. 读 PDF（`pdftotext -layout` 提取），按页/栏/章节解析，写出带来源锚点的结构化结果 → `/app/output/result.json`
-2. 写出核对后的阅读顺序全文 → `/app/output/document.md`，并回答案例问题
+1. 运行 `/skills/weekly-skill/scripts/pdf_layout_audit.py <pdf> /app/work/layout-audit`，生成 `blocks.jsonl`（区块 id/页码/坐标/栏位）与 `audit.json`（页覆盖/工具版本/命令/耗时）；
+2. 用 `pdftotext -layout` 文本 + `blocks.jsonl` + 渲染页三者对照，按页/栏/章节解析，写出 `result.json` 与 `document.md`；
+3. 每个结构化单元的 `block_id` 尽量直接取自 `blocks.jsonl`，或经渲染页核对；这就是「核得回」的证据，不是自述。
 
-（可选）本 Skill 目录附带版式审计脚本，绝对路径 `/skills/weekly-skill/scripts/pdf_layout_audit.py`；**如果脚本跑不起来，就跳过，按下面规则手工做，不影响主产出。**
+**脚本跑不起来才手工兜底**：直接用 `pdftotext -layout` + 渲染页，`source_excerpt` 逐字抄原文片段，`bbox` 写 `null` 并在 `uncertainties` 注明「未经坐标审计」。
 
 ## 一、读输入，定边界
 
@@ -110,6 +111,11 @@ description: Parse scientific PDF papers into complete, structured and source-ve
 - 印刷页码读不出 → 写 `null`，不猜。
 - 时间紧 → 先做页覆盖 + 正文段落 + 题面问题并落盘，再补表格/公式/参考文献；诚实的 `partial` 好过空手。
 
-## 八、可选脚本（时间紧就忽略）
+## 八、审计脚本与产出的证据
 
-`scripts/pdf_layout_audit.py` 用 Poppler 生成 `pdfinfo.txt`、`layout.txt`、`plain.txt`、`blocks.jsonl`、`audit.json` 与预览页，是**定位辅助**，不保证阅读顺序、不推断表格单元格或公式语义。**走第一～六节的手工路径时忽略脚本即可，第五节的扁平 JSON 就是最终交付物。**
+`scripts/pdf_layout_audit.py` 用 Poppler 生成 `pdfinfo.txt`、`layout.txt`、`plain.txt`、`blocks.jsonl`、`audit.json` 与预览页：
+
+- `blocks.jsonl`：每行一个区块的 `block_id`、PDF 页码、坐标、栏位、初步阅读顺序与 `needs_visual_review` 标记；
+- `audit.json`：`parsed_pages`、区块统计、真实命令、耗时、工具版本与警告。
+
+脚本**不保证阅读顺序、不推断表格单元格或公式语义**——坐标和顺序是定位辅助，最终文本须与渲染页、`plain.txt`、`layout.txt` 对照。结构化结果的 `block_id` 应取自 `blocks.jsonl` 或在渲染页核对后自编并注明。
