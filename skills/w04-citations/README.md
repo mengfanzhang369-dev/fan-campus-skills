@@ -60,19 +60,17 @@ python3 scripts/selftest.py
 
 ## Quick start
 
-主路径是**直接产出**：读稿件与文献库，按 `SKILL.md` 第二～七节的规则手写
-`result.json`（附 `manuscript_cited.md` 与 `reference_list_gbt.txt`）。
-
-脚本是可选的加速通道：
+**一条命令跑完整流水线**，产出可编辑稿件 + 同步文献表 + 证据：
 
 ```bash
 python3 scripts/run_case.py --case /input/case.json --out /app/output \
   --style numeric --target-style gbt   # 材料由 case.json 或目录扫描解析
 ```
 
-脚本跑不起来不影响手工产出。`run_case.py` 会从 `case.json` 或目录扫描解析
-manuscript/library，并在无独立文献库时回退到正文末尾的编号文献表。
-provided.
+脚本从 `case.json` 或目录扫描解析 manuscript/library，无独立文献库时回退到
+正文末尾的编号文献表；任何一步失败都留 `status: failed` 的 `result.json`。
+主交付物是 `manuscript_cited.md`/`.docx`（可编辑稿件）与 `manuscript_cited.pdf`
++ 预览 PNG；`result.json` 是证据层。脚本跑不通才走 `SKILL.md` 的手工兜底。
 
 ## Outputs
 
