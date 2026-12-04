@@ -9,12 +9,13 @@ description: Write the methods and experiments section of a paper from scattered
 
 ## 工作方式（先读）
 
-**直接产出，不要依赖脚本。** 核心就是两步：
+**直接产出 + 脚本必跑核验。** 三步：
 
 1. 读材料，整理成结构化结果 → `/app/output/methods.json`
 2. 写出汇总结果 → `/app/output/result.json`
+3. **写完必跑** `/skills/weekly-skill/scripts/check_completeness.py --result /app/output/result.json --out /app/output`：核验六要素齐全、每个参数/数据集/步骤都有 `source`；**缺什么回补什么，补完再查一遍**，直到报告无缺口或缺口已显式列入 `uncertainty`。
 
-（可选）`scripts/check_completeness.py` 可核对六要素与参数来源是否齐全，绝对路径 `/skills/weekly-skill/scripts/check_completeness.py`；**跑不起来就跳过，按下面规则手工核对，不影响主产出。**
+脚本跑不起来才按下面各节规则手工核对，不影响主产出。
 
 ## 一、读输入，定边界
 
@@ -223,10 +224,10 @@ description: Write the methods and experiments section of a paper from scattered
 - 权限不足/文件读不到 → 记录到 `uncertainty`，可写的部分先落盘。
 - 时间紧 → 先写 `steps` + `parameters` + `datasets` 落盘，再补其余要素；诚实的 `partial` 好过空手。
 
-## 十三、可选脚本（时间紧就忽略）
+## 十三、核验脚本（写完必跑）
 
 ```bash
 python3 /skills/weekly-skill/scripts/check_completeness.py --result /app/output/result.json --out /app/output
 ```
 
-脚本只做**六要素与来源完整性核对**（是否缺要素、是否有参数无来源），输出 `completeness_report.json`；章节本身仍需你按上面规则写。脚本失败不影响手工产出。
+脚本做**六要素与来源完整性核对**：`missing_elements`（缺哪个要素）、`parameters_without_source`、`datasets_without_source`、`steps_without_source`，输出 `completeness_report.json`。报告里的每个缺口要么回补，要么显式写进 `result.json` 的 `uncertainty` 并保留 `status: partial`。章节正文仍需你按上面规则写，脚本失败才手工核对。
