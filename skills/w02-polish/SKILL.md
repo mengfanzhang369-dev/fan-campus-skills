@@ -7,6 +7,16 @@ description: Polish academic prose while preserving meaning, scope and citations
 
 目标：把学术文本润色得**正确、地道、不失真**，做到"改得对、说得像、没改坏、讲得清"。
 
+## 工作方式（先读）
+
+**直接产出 + 脚本必跑核验。** 三步：
+
+1. 逐段润色，写润色稿 + `edits` 修订记录（原文/改文/类型/理由）→ `/app/output/result.json`
+2. **写完必跑** `/skills/weekly-skill/scripts/check_preservation.py --original <原文文件> --revised <润色稿文件> --out /app/output`：核验数字、引用编号 `[n]`、图表指向（Fig./Table）、限定词（may/might/suggest）、否定词（not/unless/only）是否原样保留
+3. 报告里有丢失就回补，直到通过或把无法保留的项显式列入 `uncertainty`
+
+脚本跑不起来才按下面各节手工核对，不影响主产出。
+
 ## 一、读输入，定边界
 
 1. 读取 `/input/case.json`（底稿、目标文体与语域、`output_contract` 字段）和 `task.md`。
