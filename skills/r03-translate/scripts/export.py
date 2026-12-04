@@ -155,21 +155,10 @@ def main() -> int:
         v = vby.get(s["id"], {})
         flags = list(v.get("flags") or [])
         terms = v.get("terms") or []
-        anchor = {"page": s["page"], "start_char": s.get("start_char"),
-                  "end_char": s.get("end_char")}
         rows.append({"id": s["id"], "page": s["page"], "paragraph": s["paragraph"],
                      "column": s.get("column", "unknown"), "source": s["text"],
                      "target": target, "status": status, "flags": flags,
-                     "terms": terms, "anchor": anchor,
-                     "notes": C.norm_ws(t.get("notes") or "")})
-
-    # sentence-level anchors, written next to result.json so the file stays readable
-    anchors = []
-    for s in segs:
-        spans = C.sentence_spans(s.get("text") or "")
-        anchors.append({"id": s["id"], "page": s["page"], "paragraph": s["paragraph"],
-                        "start_char": s.get("start_char"), "end_char": s.get("end_char"),
-                        "sentence_count": len(spans), "sentences": spans})
+                     "terms": terms, "notes": C.norm_ws(t.get("notes") or "")})
 
     summary = {
         "segments": len(rows),
@@ -283,10 +272,6 @@ def main() -> int:
             if os.path.exists(os.path.splitext(docx_path)[0] + ".pdf"):
                 artifacts["pdf"] = "bilingual_report.pdf"
 
-    C.write_json(os.path.join(args.out, "anchors.json"),
-                 {"case_id": translation["case_id"], "segments": anchors})
-    artifacts["anchors_json"] = "anchors.json"
-
     # result.json
     result = {
         "case_id": translation["case_id"], "status": status, "schema_version": SCHEMA_VERSION,
@@ -294,9 +279,6 @@ def main() -> int:
         "translation": rows, "bilingual": rows, "segments": rows,
         "glossary": entries,
         "evidence": [{"segment_id": r["id"], "page": r["page"], "paragraph": r["paragraph"],
-                      "start_char": r["anchor"]["start_char"], "end_char": r["anchor"]["end_char"],
-                      "sentence_count": next((a["sentence_count"] for a in anchors
-                                              if a["id"] == r["id"]), None),
                       "source_span": r["source"]} for r in rows],
         "quality": {"summary": summary, "local_quality_index": quality.get("local_quality_index"),
                     "report": quality},

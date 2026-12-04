@@ -239,25 +239,6 @@ def main() -> int:
     term_rate = totals["term_hits"] / glossary_total if glossary_total else 1.0
     negation_rate = totals["negation_hits"] / totals["negation_total"] if totals["negation_total"] else 1.0
     coverage = translated / max(1, len(segments) - skipped)
-
-    # anchor integrity: cut the claimed span out of the page text again
-    pages = C.read_json(os.path.join(args.extraction, "pages.json"), []) or []
-    page_text = {int(p.get("page", i + 1)): p.get("text", "") for i, p in enumerate(pages)}
-    anchor_total = anchor_hits = 0
-    for seg in segments:
-        start, end = seg.get("start_char"), seg.get("end_char")
-        if seg.get("page") is None or start is None or end is None or not page_text:
-            continue
-        text = page_text.get(int(seg["page"]))
-        if text is None:
-            continue
-        anchor_total += 1
-        if C.norm_ws(text[int(start):int(end)]) == C.norm_ws(seg["text"]):
-            anchor_hits += 1
-        else:
-            warnings.append({"id": seg["id"], "warning": "anchor_unresolved"})
-    anchor_rate = anchor_hits / anchor_total if anchor_total else None
-
     report = {
         "schema_version": "1.0",
         "segment_count": len(segments), "translated": translated, "skipped": skipped,
@@ -267,7 +248,6 @@ def main() -> int:
         "flag_counts": flag_counts,
         "rates": {"term_consistency": round(term_rate, 4),
                   "number_retention": round(number_rate, 4),
-                  "anchor_verified": round(anchor_rate, 4) if anchor_rate is not None else None,
                   "citation_retention": round(citation_rate, 4),
                   "negation_retention": round(negation_rate, 4)},
         "totals": totals,

@@ -56,40 +56,6 @@ def split_sentences(text: str) -> list[str]:
     return [s for s in out if s]
 
 
-def sentence_spans(text: str) -> list[dict]:
-    """Sentence boundaries with character offsets inside ``text``.
-
-    Same boundary rules as :func:`split_sentences`, but every span keeps its
-    [start, end) offsets so a reader can cut the exact sentence out of the
-    source page text and compare it with what the report shows.
-    """
-    raw = strip_control(text or "")
-    spans: list[dict] = []
-
-    def push(a: int, b: int) -> None:
-        chunk = raw[a:b]
-        lead = len(chunk) - len(chunk.lstrip())
-        body = chunk.strip()
-        if body:
-            start = a + lead
-            spans.append({"i": len(spans) + 1, "start": start,
-                          "end": start + len(body), "text": body})
-
-    start = 0
-    for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z0-9\"'“(])", raw):
-        before = raw[max(0, m.start() - 8):m.start()]
-        pm = re.search(r"([A-Za-z]+)\.\s*$", before)
-        if pm:
-            token = pm.group(1).lower()
-            is_initial = len(token) == 1 and (pm.start() == 0 or before[pm.start() - 1].isspace())
-            if token in _ABBREV or is_initial:
-                continue
-        push(start, m.start())
-        start = m.end()
-    push(start, len(raw))
-    return spans
-
-
 def read_json(path: str, default: Any = None) -> Any:
     try:
         with open(path, encoding="utf-8") as fh:
@@ -119,9 +85,6 @@ def _walk_values(node: Any) -> list[tuple[str, Any]]:
     return out
 
 
-_NON_MATERIAL = {"task.md", "task.txt", "readme.md", "skill.md", "case.json"}
-
-
 def find_materials(case: dict, base: str) -> tuple[list[str], dict[str, str]]:
     hints: dict[str, str] = {}
     for key, value in _walk_values(case):
@@ -135,22 +98,14 @@ def find_materials(case: dict, base: str) -> tuple[list[str], dict[str, str]]:
     for cur, dirs, files in os.walk(base):
         dirs[:] = [d for d in dirs if d not in {".git", "__pycache__", "output", "outputs", "build"}]
         for name in files:
-            if name.lower() in _NON_MATERIAL:
-                continue
             p = os.path.abspath(os.path.join(cur, name))
             ext = os.path.splitext(name)[1].lower()
             if ext == ".pdf":
                 pdfs.append(p)
             elif ext in {".txt", ".md", ".markdown", ".tex", ".jsonl"}:
                 texts.append(p)
-    # A material the case names explicitly is the source even when it lives
-    # outside the case directory; walking the directory alone would miss it and
-    # silently fall back to whatever text file happens to be nearby.
-    named = sorted(hints)
-    named_pdf = [p for p in named if p.lower().endswith(".pdf")]
-    named_text = [p for p in named if p not in named_pdf]
-    pdfs = named_pdf + sorted(set(pdfs) - set(named), key=lambda p: hints.get(p, ""))
-    texts = named_text + sorted(set(texts) - set(named), key=lambda p: hints.get(p, ""))
+    pdfs = sorted(set(pdfs), key=lambda p: hints.get(p, ""))
+    texts = sorted(set(texts), key=lambda p: hints.get(p, ""))
     return pdfs + texts, hints
 
 

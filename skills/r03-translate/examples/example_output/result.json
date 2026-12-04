@@ -46,11 +46,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 0,
-        "end_char": 76
-      },
       "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
     },
     {
@@ -94,11 +89,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 78,
-        "end_char": 246
-      },
       "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
     },
     {
@@ -142,11 +132,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 248,
-        "end_char": 542
-      },
       "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
     },
     {
@@ -205,11 +190,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 544,
-        "end_char": 932
-      },
       "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
     },
     {
@@ -253,11 +233,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 934,
-        "end_char": 1288
-      },
       "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
     },
     {
@@ -291,11 +266,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 1290,
-        "end_char": 1429
-      },
       "notes": "without increasing 译为“未增加”，保留否定关系。"
     },
     {
@@ -308,11 +278,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1431,
-        "end_char": 1622
-      },
       "notes": "资助号原样保留；“no role”译为“没有作用”。"
     },
     {
@@ -325,11 +290,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1624,
-        "end_char": 1634
-      },
       "notes": "章节标题。"
     },
     {
@@ -344,11 +304,6 @@
         "skipped"
       ],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1636,
-        "end_char": 1763
-      },
       "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
     }
   ],
@@ -379,11 +334,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 0,
-        "end_char": 76
-      },
       "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
     },
     {
@@ -427,11 +377,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 78,
-        "end_char": 246
-      },
       "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
     },
     {
@@ -475,11 +420,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 248,
-        "end_char": 542
-      },
       "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
     },
     {
@@ -538,11 +478,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 544,
-        "end_char": 932
-      },
       "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
     },
     {
@@ -586,11 +521,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 934,
-        "end_char": 1288
-      },
       "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
     },
     {
@@ -624,11 +554,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 1290,
-        "end_char": 1429
-      },
       "notes": "without increasing 译为“未增加”，保留否定关系。"
     },
     {
@@ -641,11 +566,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1431,
-        "end_char": 1622
-      },
       "notes": "资助号原样保留；“no role”译为“没有作用”。"
     },
     {
@@ -658,11 +578,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1624,
-        "end_char": 1634
-      },
       "notes": "章节标题。"
     },
     {
@@ -677,11 +592,6 @@
         "skipped"
       ],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1636,
-        "end_char": 1763
-      },
       "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
     }
   ],
@@ -712,11 +622,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 0,
-        "end_char": 76
-      },
       "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
     },
     {
@@ -760,11 +665,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 78,
-        "end_char": 246
-      },
       "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
     },
     {
@@ -808,11 +708,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 248,
-        "end_char": 542
-      },
       "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
     },
     {
@@ -871,11 +766,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 544,
-        "end_char": 932
-      },
       "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
     },
     {
@@ -919,11 +809,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 934,
-        "end_char": 1288
-      },
       "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
     },
     {
@@ -957,11 +842,6 @@
           "present": true
         }
       ],
-      "anchor": {
-        "page": 1,
-        "start_char": 1290,
-        "end_char": 1429
-      },
       "notes": "without increasing 译为“未增加”，保留否定关系。"
     },
     {
@@ -974,11 +854,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1431,
-        "end_char": 1622
-      },
       "notes": "资助号原样保留；“no role”译为“没有作用”。"
     },
     {
@@ -991,11 +866,6 @@
       "status": "translated",
       "flags": [],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1624,
-        "end_char": 1634
-      },
       "notes": "章节标题。"
     },
     {
@@ -1010,11 +880,6 @@
         "skipped"
       ],
       "terms": [],
-      "anchor": {
-        "page": 1,
-        "start_char": 1636,
-        "end_char": 1763
-      },
       "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
     }
   ],
@@ -1145,81 +1010,54 @@
       "segment_id": "p1.b1.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 0,
-      "end_char": 76,
-      "sentence_count": 1,
       "source_span": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial"
     },
     {
       "segment_id": "p1.b2.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 78,
-      "end_char": 246,
-      "sentence_count": 2,
       "source_span": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1]."
     },
     {
       "segment_id": "p1.b3.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 248,
-      "end_char": 542,
-      "sentence_count": 3,
       "source_span": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1)."
     },
     {
       "segment_id": "p1.b4.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 544,
-      "end_char": 932,
-      "sentence_count": 4,
       "source_span": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38)."
     },
     {
       "segment_id": "p1.b5.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 934,
-      "end_char": 1288,
-      "sentence_count": 4,
       "source_span": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}."
     },
     {
       "segment_id": "p1.b6.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 1290,
-      "end_char": 1429,
-      "sentence_count": 2,
       "source_span": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed."
     },
     {
       "segment_id": "p1.b7.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 1431,
-      "end_char": 1622,
-      "sentence_count": 3,
       "source_span": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study."
     },
     {
       "segment_id": "p1.b8.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 1624,
-      "end_char": 1634,
-      "sentence_count": 1,
       "source_span": "References"
     },
     {
       "segment_id": "p1.b9.1",
       "page": 1,
       "paragraph": 1,
-      "start_char": 1636,
-      "end_char": 1763,
-      "sentence_count": 3,
       "source_span": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145"
     }
   ],
@@ -1293,7 +1131,6 @@
     "rates": {
       "term_consistency": 1.0,
       "number_retention": 1.0,
-      "anchor_verified": 1.0,
       "citation_retention": 1.0,
       "negation_retention": 1.0
     }
@@ -1319,7 +1156,7 @@
     },
     {
       "action": "exported",
-      "at": "2026-12-04T02:25:48.968692+00:00"
+      "at": "2026-11-29T12:07:11.966875+00:00"
     }
   ],
   "artifacts": {
@@ -1329,12 +1166,16 @@
     "glossary_txt": "glossary.txt",
     "report_md": "translation_report.md",
     "docx": "bilingual_report.docx",
-    "anchors_json": "anchors.json"
+    "previews": [
+      "report_preview-1.png",
+      "report_preview-2.png"
+    ],
+    "pdf": "bilingual_report.pdf"
   },
   "runtime": {
-    "seconds": 0.13,
+    "seconds": 8.3,
     "model_calls": 0,
-    "generated_at": "2026-12-04T02:25:49.099504+00:00"
+    "generated_at": "2026-11-29T12:07:20.263302+00:00"
   },
   "output_contract": {
     "declared": {
@@ -1374,11 +1215,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 0,
-            "end_char": 76
-          },
           "notes": "标题按中文论文标题习惯处理，保留药物、疾病与心血管结局三个核心信息。"
         },
         {
@@ -1422,11 +1258,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 78,
-            "end_char": 246
-          },
           "notes": "MACE 首次出现保留英文缩写并括注中文全称。"
         },
         {
@@ -1470,11 +1301,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 248,
-            "end_char": 542
-          },
           "notes": "随机对照试验、糖化血红蛋白按术语表锁定；图号改为中文“图1”。"
         },
         {
@@ -1533,11 +1359,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 544,
-            "end_char": 932
-          },
           "notes": "数字、单位、公式与置信区间逐项保留；HR 首次出现给出中文“风险比”。"
         },
         {
@@ -1581,11 +1402,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 934,
-            "end_char": 1288
-          },
           "notes": "保留原文的推测语气“可能”；否定“未增加”与文献引用标记原样保留。"
         },
         {
@@ -1619,11 +1435,6 @@
               "present": true
             }
           ],
-          "anchor": {
-            "page": 1,
-            "start_char": 1290,
-            "end_char": 1429
-          },
           "notes": "without increasing 译为“未增加”，保留否定关系。"
         },
         {
@@ -1636,11 +1447,6 @@
           "status": "translated",
           "flags": [],
           "terms": [],
-          "anchor": {
-            "page": 1,
-            "start_char": 1431,
-            "end_char": 1622
-          },
           "notes": "资助号原样保留；“no role”译为“没有作用”。"
         },
         {
@@ -1653,11 +1459,6 @@
           "status": "translated",
           "flags": [],
           "terms": [],
-          "anchor": {
-            "page": 1,
-            "start_char": 1624,
-            "end_char": 1634
-          },
           "notes": "章节标题。"
         },
         {
@@ -1672,11 +1473,6 @@
             "skipped"
           ],
           "terms": [],
-          "anchor": {
-            "page": 1,
-            "start_char": 1636,
-            "end_char": 1763
-          },
           "notes": "参考文献条目不做翻译，避免作者名、期刊名与 DOI 被改写。"
         }
       ],
@@ -1807,81 +1603,54 @@
           "segment_id": "p1.b1.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 0,
-          "end_char": 76,
-          "sentence_count": 1,
           "source_span": "Metformin and Cardiovascular Outcomes in Type 2 Diabetes: A Randomized Trial"
         },
         {
           "segment_id": "p1.b2.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 78,
-          "end_char": 246,
-          "sentence_count": 2,
           "source_span": "Background: Metformin is recommended as first-line therapy for type 2 diabetes. However, its effect on major adverse cardiovascular events (MACE) remains uncertain [1]."
         },
         {
           "segment_id": "p1.b3.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 248,
-          "end_char": 542,
-          "sentence_count": 3,
           "source_span": "Methods: We conducted a double-blind, randomized controlled trial across 12 centers. A total of 1,204 patients with type 2 diabetes were randomized to metformin (n = 602) or placebo (n = 602). The primary endpoint was the change in glycated hemoglobin (HbA1c) from baseline to week 24 (Fig. 1)."
         },
         {
           "segment_id": "p1.b4.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 544,
-          "end_char": 932,
-          "sentence_count": 4,
           "source_span": "Results: Metformin reduced HbA1c by 0.9% (95% CI 0.7 to 1.1; $p < 0.001$) compared with placebo. Body weight decreased by 2.1 kg in the metformin group and by 0.4 kg in the placebo group. Serious adverse events occurred in 3.2% of patients receiving metformin and 3.4% receiving placebo. There was no significant difference in all-cause mortality (HR 0.94, 95% CI 0.82 to 1.08; p = 0.38)."
         },
         {
           "segment_id": "p1.b5.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 934,
-          "end_char": 1288,
-          "sentence_count": 4,
           "source_span": "Discussion: The reduction in HbA1c may be explained by decreased hepatic glucose production. Metformin did not increase the risk of lactic acidosis. These findings suggest that metformin remains a reasonable first-line option, although the follow-up duration was relatively short (Table 1). These findings are consistent with prior work \\cite{smith2020}."
         },
         {
           "segment_id": "p1.b6.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 1290,
-          "end_char": 1429,
-          "sentence_count": 2,
           "source_span": "Conclusion: Metformin improved glycemic control without increasing serious adverse events. Further trials with longer follow-up are needed."
         },
         {
           "segment_id": "p1.b7.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 1431,
-          "end_char": 1622,
-          "sentence_count": 3,
           "source_span": "Acknowledgments: We thank the study coordinators and participants. This work was supported by a research grant (grant no. 2024-001). The funding source had no role in the design of the study."
         },
         {
           "segment_id": "p1.b8.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 1624,
-          "end_char": 1634,
-          "sentence_count": 1,
           "source_span": "References"
         },
         {
           "segment_id": "p1.b9.1",
           "page": 1,
           "paragraph": 1,
-          "start_char": 1636,
-          "end_char": 1763,
-          "sentence_count": 3,
           "source_span": "[1] Smith J, Doe A. Metformin and cardiovascular risk. Journal of Clinical Trials. 2020;12(3):145-152. doi:10.1000/jct.2020.145"
         }
       ],
@@ -1894,5 +1663,7 @@
       ]
     },
     "unmapped": []
-  }
+  },
+  "_note": "EXAMPLE ONLY: output on the synthetic paper examples/sample_paper.txt. Not an official case, answer or score.",
+  "artifacts_note": "bilingual_report.docx/.pdf and report_preview-*.png were generated locally but are omitted from this text-only Skill resource; the runtime output directory retains them."
 }
