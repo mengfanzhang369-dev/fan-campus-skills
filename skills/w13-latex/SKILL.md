@@ -44,7 +44,8 @@ description: Compile, diagnose and repair a LaTeX manuscript and deliver an edit
 2. **表格**：三线表、列宽与对齐、合并单元格、宽表跨页；溢出就调整列宽/换行，**不靠 `\resizebox` 缩小掩盖**。
 3. **引用**：`\cite/\ref` 的键与 `.bib` 条目、`\label` 一一对应；重编序号后交叉引用同步；重复 `\label` 要改。
 4. **模板**：`\documentclass`、`\begin{document}`、`\end{document}`、`\title`、`\author`、摘要、参考文献样式等必填项逐项覆盖。
-5. 不为了消掉报错而删除内容；用正确写法替换。缺宏包/缺字体时如实报告，不伪造文件。
+5. **修复纪律**：每次只改一处根因，改完立即重新编译验证；不要一次改多处导致新错误无法定位。`\label`/`\cite` 键除非它本身就是错误，否则不动。
+6. 不为了消掉报错而删除内容；用正确写法替换。缺宏包/缺字体时如实报告，不伪造文件。
 
 ## 四、交得可用
 
