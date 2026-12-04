@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_anchors import check  # noqa: E402
+from check_anchors import check, detect_sections, read_material  # noqa: E402
 
 A = {"section": "Results", "paragraph": 1, "page": 3}
 FULL = {
@@ -23,28 +23,72 @@ FULL = {
     "notes": [{"id": "n1", "anchor": A}],
 }
 
-CASES = [
-    ("full", FULL, True),
-    ("note_without_anchor", {**FULL, "notes": [{"id": "n1", "anchor": {}}]}, False),
-    ("missing_limitations", {**FULL, "card": {k: v for k, v in FULL["card"].items()
-                                              if k != "limitations"}}, False),
-    ("card_field_no_anchor", {**FULL, "card": {**FULL["card"],
-                                               "data": {"text": "d", "anchor": {}}}}, False),
-]
+# A material whose sections each contain exactly one paragraph.
+SAMPLE = """Introduction
+A background sentence about the problem.
+
+Methods
+A methods paragraph.
+
+Results
+A results paragraph.
+
+Discussion
+A discussion paragraph.
+"""
 
 
 def main() -> int:
     results = []
-    for name, data, expect_ok in CASES:
+    sections = detect_sections(SAMPLE)
+
+    presence_cases = [
+        ("full", FULL, True),
+        ("note_without_anchor", {**FULL, "notes": [{"id": "n1", "anchor": {}}]}, False),
+        ("missing_limitations", {**FULL, "card": {k: v for k, v in FULL["card"].items()
+                                                  if k != "limitations"}}, False),
+        ("card_field_no_anchor", {**FULL, "card": {**FULL["card"],
+                                                   "data": {"text": "d", "anchor": {}}}}, False),
+    ]
+    for name, data, expect_ok in presence_cases:
         rep = check(data)
-        passed = rep["ok"] == expect_ok
-        results.append({"case": name, "expected_ok": expect_ok, "got_ok": rep["ok"],
-                        "pass": passed,
-                        "detail": {k: rep[k] for k in
-                                   ("missing_card_fields", "unanchored_notes")}})
-    ok = all(r["pass"] for r in results)
+        results.append({"case": name, "passed": rep["ok"] == expect_ok,
+                        "detail": (rep["missing_card_fields"], rep["unanchored_notes"])})
+
+    # Resolution: same anchors, now resolved against SAMPLE.
+    # The reference anchors point at "Results" which exists; build a passing one.
+    ok_anchor = {"section": "Results", "paragraph": 1}
+    full_resolved = json.loads(json.dumps(FULL))
+    for o in full_resolved["outline"]:
+        o["anchor"] = ok_anchor
+    for k in ("research_question", "data", "methods", "conclusions"):
+        full_resolved["card"][k]["anchor"] = ok_anchor
+    for f in full_resolved["card"]["findings"]:
+        f["anchor"] = ok_anchor
+    for l in full_resolved["card"]["limitations"]:
+        l["anchor"] = ok_anchor
+    for n in full_resolved["notes"]:
+        n["anchor"] = ok_anchor
+
+    bad_section = json.loads(json.dumps(full_resolved))
+    bad_section["outline"][0]["anchor"] = {"section": "Conclusion", "paragraph": 1}
+    bad_para = json.loads(json.dumps(full_resolved))
+    bad_para["notes"][0]["anchor"] = {"section": "Results", "paragraph": 9}
+
+    resolution_cases = [
+        ("anchor_resolves", full_resolved, True),
+        ("anchor_section_missing", bad_section, False),
+        ("anchor_paragraph_out_of_range", bad_para, False),
+    ]
+    for name, data, expect_ok in resolution_cases:
+        rep = check(data, sections, None)
+        results.append({"case": name, "passed": rep["ok"] == expect_ok,
+                        "detail": rep["resolution"]["anchor_verified"]
+                        if rep["resolution"] else None})
+
+    ok = all(r["passed"] for r in results)
     print(json.dumps({"status": "PASS" if ok else "FAIL", "checks": len(results),
-                      "failed": [r["case"] for r in results if not r["pass"]],
+                      "failed": [r["case"] for r in results if not r["passed"]],
                       "results": results,
                       "note": "synthetic regression only; no official score claimed"},
                      ensure_ascii=False, indent=2))

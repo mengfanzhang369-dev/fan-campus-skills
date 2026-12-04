@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "ok": true,
+  "missing_card_fields": [],
+  "unanchored_outline": [],
+  "unanchored_card": [],
+  "unanchored_notes": [],
+  "counts": {
+    "outline": 4,
+    "notes": 3
+  },
+  "resolution": {
+    "resolved": 15,
+    "unresolved": 0,
+    "anchor_verified": 1.0,
+    "section_count": 4,
+    "per_item": [
+      {
+        "item": "outline:o1",
+        "status": "ok",
+        "anchor": {
+          "section": "Introduction",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "outline:o2",
+        "status": "ok",
+        "anchor": {
+          "section": "Methods",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "outline:o3",
+        "status": "ok",
+        "anchor": {
+          "section": "Results",
+          "paragraph": 1,
+          "page": 1,
+          "table": "Table 1"
+        }
+      },
+      {
+        "item": "outline:o4",
+        "status": "ok",
+        "anchor": {
+          "section": "Discussion",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:research_question",
+        "status": "ok",
+        "anchor": {
+          "section": "Introduction",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:data",
+        "status": "ok",
+        "anchor": {
+          "section": "Methods",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:methods",
+        "status": "ok",
+        "anchor": {
+          "section": "Methods",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:findings[0]",
+        "status": "ok",
+        "anchor": {
+          "section": "Results",
+          "paragraph": 1,
+          "page": 1,
+          "table": "Table 1"
+        }
+      },
+      {
+        "item": "card:findings[1]",
+        "status": "ok",
+        "anchor": {
+          "section": "Results",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:conclusions",
+        "status": "ok",
+        "anchor": {
+          "section": "Discussion",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:limitations[0]",
+        "status": "ok",
+        "anchor": {
+          "section": "Discussion",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "card:limitations[1]",
+        "status": "ok",
+        "anchor": {
+          "section": "Discussion",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "note:n1",
+        "status": "ok",
+        "anchor": {
+          "section": "Results",
+          "paragraph": 1,
+          "page": 1,
+          "table": "Table 1"
+        }
+      },
+      {
+        "item": "note:n2",
+        "status": "ok",
+        "anchor": {
+          "section": "Results",
+          "paragraph": 1,
+          "page": 1
+        }
+      },
+      {
+        "item": "note:n3",
+        "status": "ok",
+        "anchor": {
+          "section": "Discussion",
+          "paragraph": 1,
+          "page": 1
+        }
+      }
+    ]
+  },
+  "note": "anchor presence is always checked; resolution (section/paragraph/page must exist in the material) is checked when --material is supplied."
+}

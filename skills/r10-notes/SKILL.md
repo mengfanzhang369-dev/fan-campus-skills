@@ -9,12 +9,22 @@ description: Produce structured, reusable reading notes for a scientific paper. 
 
 ## 工作方式（先读）
 
-**直接产出，不要依赖脚本。** 核心就是两步：
+**脚本是主路径，手工是兜底。** 运行顺序：
 
-1. 读论文，写出结构化笔记 → `/app/output/notes.json`
-2. 写出汇总结果 → `/app/output/result.json`
+```bash
+S=/skills/weekly-skill/scripts
+# 1) 你读论文，按第三～五节写 notes.json
+# 2) 用脚本核对锚点：存在 + 能解析回原文
+python3 $S/check_anchors.py --notes /app/output/notes.json \
+  --material /input/<论文文件> --out /app/output
+# 3) 读 anchor_report.json 的 anchor_verified，把 unresolved 逐条改掉后重跑
+# 4) 收敛后写 result.json（counts 里的 anchored_notes/anchor_verified 取自报告，不手填）
+```
 
-（可选）`scripts/check_anchors.py` 可核对每条笔记是否都有锚点，绝对路径 `/skills/weekly-skill/scripts/check_anchors.py`；**跑不起来就跳过，按下面规则手工核对，不影响主产出。**
+- `check_anchors.py` 做两级核对：**存在**（每条 outline/card 字段/note 都有非空锚点）与**解析**（锚点的 section 在论文里真实存在、paragraph 序号在范围内、PDF 的 page 在页码内）。
+- 收敛判据不是自评：`anchor_verified = 1.0` 且 `missing_card_fields` 为空，才算锚点部分通过。
+- **脚本失败不影响手工产出**：材料读不了、脚本崩了时，写 honest 的 `partial`，`uncertainty` 注明 `anchor_check_unavailable` 与原因；不得因为脚本不可用就跳过锚点核对这一环节。
+- 笔记本身仍由你写；脚本只核对锚点，不代写内容、不核对文风。
 
 ## 一、读输入，定边界
 
@@ -115,7 +125,8 @@ description: Produce structured, reusable reading notes for a scientific paper. 
   "outline": [ "..." ],
   "card": { "...": "..." },
   "notes": [ "..." ],
-  "counts": {"sections": 5, "notes": 12, "anchored_notes": 12, "unanchored": 0},
+  "counts": {"sections": 5, "notes": 12, "anchored_notes": 12, "unanchored": 0,
+             "anchor_verified": 1.0},
   "sources": {"file": "paper.pdf", "pages": [1, 8]},
   "uncertainty": ["<未报告/无法判断/材料冲突项>"],
   "change_log": ["<做了什么：识别章节、逐节总结、建卡片、抽知识点、锚点校验>"],
@@ -123,7 +134,8 @@ description: Produce structured, reusable reading notes for a scientific paper. 
 }
 ```
 
-- `status`：主要章节都覆盖、卡片六项齐全、关键笔记有锚点 → `success`；有缺口 → `partial`；无材料 → `failed`。
+- `status`：主要章节都覆盖、卡片六项齐全、`anchor_verified = 1.0` → `success`；有缺口 → `partial`；无材料 → `failed`。
+- `counts.anchor_verified` 取自 `anchor_report.json`，不是估算；脚本未运行时写 `null` 并在 `uncertainty` 说明。
 - `output_contract` 覆盖 `case.json.output_contract` 声明的**每个**字段；没有就写 `null` 并注明。
 - 不编造论文未报告的数据；找不到锚点就标 `null` + `uncertainty`。
 
@@ -182,6 +194,7 @@ description: Produce structured, reusable reading notes for a scientific paper. 
 - `outline` 是否与论文章节一一对应，是否保留了章节承接？
 - 卡片六项（问题/数据/方法/发现/结论/局限）是否齐全，局限是否具体？
 - 每条关键笔记是否有锚点（section/paragraph/page，必要时 figure/table）？
+- `anchor_report.json` 的 `anchor_verified` 是否为 1.0？`unresolved` 是否逐条清零或注明原因？
 - 论断、数值、变量、方法条件是否与原文一致？有没有编造未报告的数据？
 - 知识点是否去重、术语是否统一、缩写首现是否给全称？
 - `status` 是否诚实？`result.json` 是否覆盖 `output_contract` + `case_id`？
@@ -194,10 +207,26 @@ description: Produce structured, reusable reading notes for a scientific paper. 
 - 超长文 → 按章节分批，先落盘 outline + card，再补 notes。
 - 权限受限/打不开 → 记录 `uncertainty`，可写的部分先落盘。
 
-## 十一、可选脚本（时间紧就忽略）
+## 十一、锚点核对脚本（主路径）
 
 ```bash
-python3 /skills/weekly-skill/scripts/check_anchors.py --notes /app/output/notes.json --out /app/output
+python3 /skills/weekly-skill/scripts/check_anchors.py \
+  --notes /app/output/notes.json --material /input/<论文文件> --out /app/output
 ```
 
-脚本只做**锚点完整性核对**（每条 outline/card 字段/note 是否都有非空锚点），输出 `anchor_report.json`；笔记本身仍需你按上面规则写。脚本失败不影响手工产出。
+脚本做两级核对并输出 `anchor_report.json`：
+
+- **存在核对**：每条 outline、卡片六项、每条 note 都有非空 `section`；
+- **解析核对**（给 `--material` 时）：锚点的 section 能在论文里检测到、paragraph 序号在范围内、PDF 的 page 在页码内。
+
+回查单条：
+
+```bash
+python3 /skills/weekly-skill/scripts/check_anchors.py \
+  --notes /app/output/notes.json --material /input/<论文文件> --out /app/output --locate o3
+```
+
+`--locate` 打印某条 outline/note 锚点实际指向的原文段落，供人工核对「笔记是否真对得上那一处」。
+
+- 给不出 `--material`（材料只有 PDF 且 pdftotext 不可用）→ 只做存在核对，`anchor_verified` 记 `null`，`uncertainty` 写 `anchor_check_degraded`。
+- 脚本崩了 → 手工按第四、九节核对锚点，`uncertainty` 写 `anchor_check_unavailable`；不静默跳过。
